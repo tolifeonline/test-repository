@@ -1481,3 +1481,860 @@ let mode4NormalButton = null;
 let mode4HolographicButton = null;
 let mode4HolographicLoading = false;
 
+function setMode4HolographicLoading(loading) {
+
+    mode4HolographicLoading = loading;
+
+    if (!mode4HolographicButton) return;
+
+    const image = mode4HolographicButton.querySelector('img');
+    const spinner = mode4HolographicButton.querySelector('.hologram-loader');
+
+    if (image) {
+        image.style.visibility = loading ? 'hidden' : 'visible';
+    }
+
+    if (spinner) {
+        spinner.style.display = loading ? 'block' : 'none';
+    }
+
+    mode4HolographicButton.disabled = loading;
+    mode4HolographicButton.style.cursor =
+        loading ? 'wait' : 'pointer';
+}
+
+
+function updateMode4PresentationButtons() {
+
+    if (!mode4NormalButton || !mode4HolographicButton) return;
+
+    const normalSelected =
+        currentMode4Presentation === 'normal';
+
+    [mode4NormalButton, mode4HolographicButton].forEach(
+        button => {
+            button.style.background = '#000000';
+            button.style.border = '1px solid transparent';
+        }
+    );
+
+    mode4NormalButton.style.borderColor = normalSelected
+        ? '#888888'
+        : 'transparent';
+
+    mode4HolographicButton.style.borderColor = !normalSelected
+        ? '#888888'
+        : 'transparent';
+
+    mode4NormalButton.setAttribute(
+        'aria-pressed',
+        String(normalSelected)
+    );
+
+    mode4HolographicButton.setAttribute(
+        'aria-pressed',
+        String(!normalSelected)
+    );
+}
+
+
+
+function createMode4PresentationSelector() {
+    if (mode4PresentationSelector) return;
+
+    const container = document.getElementById('mode4Display');
+    if (!container) {
+        console.error('Mode 4 presentation selector: #mode4Display not found.');
+        return;
+    }
+
+    mode4PresentationSelector = document.createElement('div');
+    mode4PresentationSelector.id = 'mode4PresentationSelector';
+
+    Object.assign(mode4PresentationSelector.style, {
+        position: 'fixed',
+        top: '14px',
+        right: '14px',
+        zIndex: '10000',
+        display: 'flex',
+        gap: '4px',
+        padding: '4px',
+        border: 'none',
+        borderRadius: '6px',
+        background: 'rgba(2, 5, 10, 0.88)',
+        backdropFilter: 'blur(8px)',
+        fontFamily: 'Arial, sans-serif'
+    });
+
+    
+function makeImageButton(label, imageSrc, holographic = false) {
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+
+    Object.assign(button.style, {
+        width: '36px',
+        height: '36px',
+        padding: '5px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        border: '1px solid transparent',
+        borderRadius: '6px',
+        background: 'rgba(2, 5, 10, 0.8)',
+        cursor: 'pointer',
+        touchAction: 'manipulation',
+        transition: 'background 0.2s, border-color 0.2s'
+    });
+
+    const image = document.createElement('img');
+
+    image.src = imageSrc;
+    image.alt = '';
+
+    Object.assign(image.style, {
+        width: '24px',
+        height: '24px',
+        objectFit: 'cover',
+        borderRadius: '50%',
+        pointerEvents: 'none',
+        filter: holographic
+            ? 'grayscale(1) sepia(1) hue-rotate(140deg) saturate(5) brightness(1.4)'
+            : 'none',
+        boxShadow: holographic
+            ? '0 0 6px rgba(0, 210, 255, 0.8), 0 0 12px rgba(0, 160, 255, 0.35)'
+            : '0 0 5px rgba(50, 130, 190, 0.35)'
+    });
+
+    button.appendChild(image);
+	
+	if (holographic) {
+
+    button.style.position = 'relative';
+
+    const spinner = document.createElement('div');
+
+    spinner.className = 'hologram-loader';
+
+    Object.assign(spinner.style, {
+        display: 'none',
+        position: 'absolute',
+        width: '19px',
+        height: '19px',
+        border: '2px solid rgba(180, 180, 180, 0.25)',
+        borderTop: '2px solid #cccccc',
+        borderRadius: '50%',
+        animation: 'hologramSpin 0.8s linear infinite'
+    });
+
+    button.appendChild(spinner);
+}
+
+    return button;
+}
+
+mode4NormalButton = makeImageButton(
+    'Normal Earth',
+    'earthActual.jpg'
+);
+
+mode4HolographicButton = makeImageButton(
+    'Holographic Earth',
+    'earthHologram.jpg',
+    true
+);
+
+
+    mode4NormalButton.addEventListener('click', () => {
+        setMode4Presentation('normal');
+    });
+
+    mode4HolographicButton.addEventListener('click', () => {
+        setMode4Presentation('holographic');
+    });
+
+    mode4PresentationSelector.append(
+        mode4NormalButton,
+        mode4HolographicButton
+    );
+
+    // Keep the selector outside #mode4Scene so the holographic
+    // renderer cannot cover or remove it.
+    container.appendChild(mode4PresentationSelector);
+	
+	// ============================================================
+// MODE 4 — HIDE PRESENTATION SELECTOR DURING FOCUS VIEWS
+// ============================================================
+
+function updateMode4PresentationSelectorVisibility() {
+
+    const backToOrbitButton =
+        document.getElementById('mode4BackToOrbit');
+
+    if (!mode4PresentationSelector || !backToOrbitButton) {
+        return;
+    }
+
+    const focusActive =
+        getComputedStyle(backToOrbitButton).display !== 'none';
+
+    mode4PresentationSelector.style.display =
+        focusActive ? 'none' : 'flex';
+}
+
+// Monitor the existing Mode 4 focus-state button.
+const mode4FocusObserver = new MutationObserver(() => {
+    updateMode4PresentationSelectorVisibility();
+});
+
+const mode4BackToOrbitButton =
+    document.getElementById('mode4BackToOrbit');
+
+if (mode4BackToOrbitButton) {
+
+    mode4FocusObserver.observe(
+        mode4BackToOrbitButton,
+        {
+            attributes: true,
+            attributeFilter: ['style', 'class']
+        }
+    );
+}
+
+// Set the correct initial visibility.
+updateMode4PresentationSelectorVisibility();
+
+    updateMode4PresentationButtons();
+}
+
+function setMode4Presentation(presentation) {
+    if (!['normal', 'holographic'].includes(presentation)) return;
+
+    currentMode4Presentation = presentation;
+    updateMode4PresentationButtons();
+
+    if (currentMode === 4) {
+        syncMode4Presentation();
+    }
+}
+
+
+
+// ---------------------------------------------------------
+// Selector inactivity timer
+// ---------------------------------------------------------
+
+let modeSelectorHideTimer = null;
+
+const MODE_SELECTOR_HIDE_DELAY = 5000;
+
+
+
+// ---------------------------------------------------------
+// Hide selector
+// ---------------------------------------------------------
+
+function hideModeSelector() {
+
+    if (!modeSelector) return;
+
+    modeSelector.classList.add('hidden');
+}
+
+
+// ---------------------------------------------------------
+// Reset inactivity timer
+// ---------------------------------------------------------
+
+function resetModeSelectorTimer() {
+
+    clearTimeout(modeSelectorHideTimer);
+
+    modeSelectorHideTimer =
+        setTimeout(
+            hideModeSelector,
+            MODE_SELECTOR_HIDE_DELAY
+        );
+}
+
+
+// ---------------------------------------------------------
+// Update active button
+// ---------------------------------------------------------
+
+function updateModeButtons() {
+
+    modeButtons.forEach(button => {
+
+        const mode =
+            Number(button.dataset.mode);
+
+        button.classList.toggle(
+            'active',
+            mode === currentMode
+        );
+
+    });
+}
+
+
+// ---------------------------------------------------------
+// Central mode controller
+//
+// Phase 1 deliberately does NOT implement Mode 2/3/4.
+// They only change the selected mode state.
+// ---------------------------------------------------------
+
+function enterMode2Fullscreen() {
+
+    if (document.fullscreenElement) {
+        return;
+    }
+
+    if (
+        document.documentElement.requestFullscreen
+    ) {
+        document.documentElement
+            .requestFullscreen()
+            .catch(err => {
+                console.log(
+                    'Fullscreen request failed:',
+                    err.message
+                );
+            });
+    }
+}
+
+function exitMode2Fullscreen() {
+
+    if (
+        document.fullscreenElement &&
+        document.exitFullscreen
+    ) {
+        document.exitFullscreen()
+            .catch(() => {});
+    }
+}
+
+// ---------------------------------------------------------
+// Mode 4 holographic presentation controller
+// ---------------------------------------------------------
+
+function setMode(mode) {
+
+    if (!Number.isInteger(mode)) {
+        return;
+    }
+
+    if (mode < 1 || mode > 4) {
+        return;
+    }
+
+const previousMode = currentMode;
+
+currentMode = mode;
+
+if (currentMode !== 4) {
+    syncMode4Presentation();
+}
+
+    updateModeButtons();
+
+
+    // ------------------------------------------
+    // Always reset Mode 3 and Mode 4 first
+    // ------------------------------------------
+
+    if (mode3Display) {
+        mode3Display.classList.remove(
+            'active'
+        );
+    }
+
+    if (mode4Display) {
+        mode4Display.style.display =
+            'none';
+    }
+
+
+    // ------------------------------------------
+    // Leave Mode 2 fullscreen when necessary
+    // ------------------------------------------
+
+    if (
+        previousMode === 2 &&
+        currentMode !== 2
+    ) {
+        exitMode2Fullscreen();
+    }
+
+
+    // ------------------------------------------
+    // Mode 2
+    // ------------------------------------------
+
+    if (currentMode === 2) {
+
+    document.body.classList.add(
+        'mode2Minimal'
+    );
+
+
+    // ------------------------------------------
+    // Mode 2 attribution
+    // ------------------------------------------
+
+    let mode2Attribution =
+        document.getElementById(
+            'mode2Attribution'
+        );
+
+    if (!mode2Attribution) {
+
+        mode2Attribution =
+            document.createElement('div');
+
+        mode2Attribution.id =
+            'mode2Attribution';
+
+        mode2Attribution.textContent =
+            'Sun image: NASA/GSFC/SDO · Earth image: NASA/GSFC';
+
+        document.body.appendChild(
+            mode2Attribution
+        );
+    }
+
+
+    // ------------------------------------------
+    // Mode 2 lock button
+    // ------------------------------------------
+
+    let mode2Lock =
+        document.getElementById(
+            'mode2Lock'
+        );
+
+    if (!mode2Lock) {
+
+        mode2Lock =
+            document.createElement('button');
+
+        mode2Lock.id =
+            'mode2Lock';
+
+        mode2Lock.type =
+            'button';
+
+        mode2Lock.setAttribute(
+            'aria-label',
+            mode2Locked
+                ? 'Unlock Mode 2'
+                : 'Lock Mode 2'
+        );
+
+        mode2Lock.setAttribute(
+            'title',
+            mode2Locked
+                ? 'Unlock Mode 2'
+                : 'Lock Mode 2'
+        );
+
+        mode2Lock.textContent =
+            mode2Locked
+                ? '🔒'
+                : '🔓';
+
+        mode2Lock.addEventListener(
+            'click',
+            event => {
+
+                event.stopPropagation();
+
+                setMode2Lock(
+                    !mode2Locked
+                );
+            }
+        );
+
+        document.body.appendChild(
+            mode2Lock
+        );
+    }
+
+
+    // ------------------------------------------
+    // Mode 2
+    // ------------------------------------------
+
+    if (mode1Content) {
+        mode1Content.style.display =
+            'none';
+    }
+
+    openMode2();
+
+    enterMode2Fullscreen();
+}
+
+
+    // ------------------------------------------
+    // Mode 3
+    // ------------------------------------------
+
+    else if (currentMode === 3) {
+
+        document.body.classList.remove(
+            'mode2Minimal'
+        );
+
+        if (mode1Content) {
+            mode1Content.style.display =
+                'none';
+        }
+
+        closeMode2();
+
+        if (mode3Display) {
+
+            mode3Display.classList.add(
+                'active'
+            );
+
+            loadMode3Sandbox();
+
+            updateMode3();
+        }
+    }
+
+
+    // ------------------------------------------
+    // Mode 4
+    // ------------------------------------------
+
+else if (currentMode === 4) {
+    document.body.classList.remove('mode2Minimal');
+
+    if (mode1Content) {
+        mode1Content.style.display = 'none';
+    }
+
+    closeMode2();
+
+    if (mode4Display) {
+        mode4Display.style.display = 'block';
+    }
+
+    createMode4PresentationSelector();
+    syncMode4Presentation();
+}
+
+
+    // ------------------------------------------
+    // Mode 1
+    // ------------------------------------------
+
+    else {
+
+        document.body.classList.remove(
+            'mode2Minimal'
+        );
+
+        if (mode1Content) {
+            mode1Content.style.display =
+                '';
+        }
+
+        closeMode2();
+    }
+
+
+    // ------------------------------------------
+    // Selector
+    // ------------------------------------------
+
+    showModeSelector();
+
+    console.log(
+        'Display mode:',
+        currentMode
+    );
+}
+
+
+// ---------------------------------------------------------
+// Button events
+// ---------------------------------------------------------
+
+modeButtons.forEach(button => {
+
+    button.addEventListener(
+        'click',
+        event => {
+
+            event.stopPropagation();
+
+            const mode =
+                Number(button.dataset.mode);
+
+            setMode(mode);
+        }
+    );
+
+});
+
+
+// ---------------------------------------------------------
+// User activity
+// ---------------------------------------------------------
+
+document.addEventListener(
+    'mousemove',
+    showModeSelector
+);
+
+document.addEventListener(
+    'touchstart',
+    showModeSelector,
+    { passive: true }
+);
+
+document.addEventListener(
+    'pointerdown',
+    showModeSelector
+);
+
+document.addEventListener(
+    'keydown',
+    showModeSelector
+);
+
+const mode2Display =
+    document.getElementById('mode2Display');
+
+const mode2Visual =
+    document.getElementById('mode2Visual');
+
+const mode2Earth =
+    document.getElementById('mode2Earth');
+
+const mode2ResizeHandle =
+    document.getElementById('mode2ResizeHandle');
+
+const mode2Buttons =
+    document.querySelectorAll('.mode2Button');
+	
+const mode1Content =
+    document.getElementById('mode1Content');	
+	
+const mode2ProgressValue =
+    document.getElementById(
+        'mode2ProgressValue'
+    );
+
+const MODE2_SETTINGS_KEY =
+    'astronomicalTimeMode2Settings';
+
+const MODE2_DEFAULT = {
+    width: 300,
+    height: 300,
+    left: null,
+    top: null
+};
+
+const MODE2_LOCK_KEY =
+    'astronomicalTimeMode2Locked';
+
+let mode2Locked = false;	
+
+const mode3Display =
+    document.getElementById('mode3Display');
+
+const mode3Visual =
+    document.getElementById('mode3Visual');
+
+const mode3Orbit =
+    document.getElementById('mode3Orbit');
+
+const mode3Earth =
+    document.getElementById('mode3Earth');
+
+const mode3ProgressValue =
+    document.getElementById(
+        'mode3ProgressValue'
+    );
+	
+const mode3Fullscreen =
+    document.getElementById(
+        'mode3Fullscreen'
+    );
+
+if (mode3Fullscreen) {
+
+    mode3Fullscreen.addEventListener(
+        'click',
+        event => {
+
+            event.stopPropagation();
+
+            if (!document.fullscreenElement) {
+
+                document.documentElement
+                    .requestFullscreen()
+                    .catch(() => {});
+
+            } else {
+
+                document.exitFullscreen()
+                    .catch(() => {});
+            }
+        }
+    );
+}
+
+const mode4Display =
+        document.getElementById(
+            'mode4Display'
+        );
+
+// ---------------------------------------------------------
+// Initial state
+// ---------------------------------------------------------
+
+mode2Locked =
+    localStorage.getItem(
+        MODE2_LOCK_KEY
+    ) === 'true';
+
+if (mode2Locked) {
+    setMode(2);
+} else {
+    setMode(1);
+}
+resetModeSelectorTimer();
+
+
+
+document.addEventListener(
+    'fullscreenchange',
+    () => {
+
+        if (!mode3Fullscreen) {
+            return;
+        }
+
+        mode3Fullscreen.textContent =
+            document.fullscreenElement
+                ? '⛶'
+                : '⛶';
+    }
+);
+
+
+// =========================================================
+// MODE 2
+// Phase 2
+//
+// IMPORTANT:
+//
+// Mode 2 does NOT fetch astronomical data.
+//
+// It uses the same data already obtained by app.js.
+//
+// This is intentionally independent from:
+//   /api/earth
+//   astronomy.js
+//   server.js
+//   worker.js
+// =========================================================
+
+
+
+
+// ---------------------------------------------------------
+// Mode 2 state
+// ---------------------------------------------------------
+
+let mode2Dragging = false;
+
+let mode2Resizing = false;
+
+let mode2PointerId = null;
+
+let mode2StartPointerX = 0;
+let mode2StartPointerY = 0;
+
+let mode2StartLeft = 0;
+let mode2StartTop = 0;
+
+let mode2StartWidth = 300;
+let mode2StartHeight = 300;
+
+
+// ---------------------------------------------------------
+// Minimum / maximum size
+// ---------------------------------------------------------
+
+const MODE2_MIN_SIZE = 140;
+const MODE2_MAX_SIZE = 700;
+
+
+function openFitsViewer(fitsUrl) {
+
+    const overlay =
+        document.getElementById('fitsViewerOverlay');
+
+    const frame =
+        document.getElementById('fitsViewerFrame');
+
+    if (!overlay || !frame) {
+        console.error('FITS viewer elements are unavailable.');
+        return;
+    }
+
+    frame.src =
+        `/fits-test.html?url=${encodeURIComponent(fitsUrl)}`;
+
+    overlay.classList.add('active');
+}
+
+// Expose function to other JavaScript files.
+window.openFitsViewer = openFitsViewer;
+
+function closeFitsViewer() {
+
+    const overlay =
+        document.getElementById('fitsViewerOverlay');
+
+    const frame =
+        document.getElementById('fitsViewerFrame');
+
+    if (overlay) {
+        overlay.classList.remove('active');
+    }
+
+    if (frame) {
+        frame.src = '';
+    }
+}
+
+window.closeFitsViewer = closeFitsViewer;
+
+document.getElementById('closeFitsViewer')
+    .addEventListener('click', closeFitsViewer);
+
+// Optional: allow Escape to close the viewer.
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeFitsViewer();
+    }
+});
+
+
+// ---------------------------------------------------------
+// Show selector
+// ---------------------------------------------------------
+	
