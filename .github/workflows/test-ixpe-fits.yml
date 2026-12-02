@@ -1,5 +1,5 @@
 
-name: Test IXPE FITS Downloads
+name: Test IXPE FITS Downloads and Preview Generation
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  inspect:
+  inspect-and-generate:
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -37,7 +37,7 @@ jobs:
           OBS_ID="05100401"
           BASE="https://heasarc.gsfc.nasa.gov/FTP/ixpe/data/obs/05/${OBS_ID}/event_l2"
 
-          mkdir -p ixpe-data reports
+          mkdir -p ixpe-data reports previews
 
           for DET in 1 2 3; do
             FILE="ixpe${OBS_ID}_det${DET}_evt2_v01.fits.gz"
@@ -106,13 +106,11 @@ jobs:
                           "columns": [],
                       }
 
-                      # Report WCS-related header keywords.
                       for key in header:
                           if key.startswith(wcs_prefixes):
                               print(f"WCS {key}: {header[key]}")
                               hdu_info["header"][key] = header[key]
 
-                      # Report relevant FITS metadata.
                       for key in (
                           "OBS_ID", "DETNAM", "XPFLGBGD",
                           "RA_OBJ", "DEC_OBJ", "RA_PNT", "DEC_PNT",
@@ -124,7 +122,6 @@ jobs:
                               print(f"{key}: {value}")
                               hdu_info["header"][key] = value
 
-                      # Inspect table columns.
                       if getattr(hdu, "columns", None) is not None:
                           for column in hdu.columns:
                               print(
@@ -134,7 +131,6 @@ jobs:
                               )
                               hdu_info["columns"].append(column.name)
 
-                      # Inspect EVENTS extension.
                       if extname == "EVENTS":
                           print(
                               f"\n--- DU{detector} EVENTS WCS ---"
@@ -156,10 +152,7 @@ jobs:
                               "STATUS2" in names
                           )
 
-                          # Validate required event columns.
-                          required_columns = {"X", "Y"}
-
-                          missing = required_columns - names
+                          missing = {"X", "Y"} - names
 
                           if missing:
                               raise RuntimeError(
@@ -167,12 +160,10 @@ jobs:
                                   f"columns: {sorted(missing)}"
                               )
 
-                          # Read actual event coordinates.
                           x = np.asarray(
                               hdu.data["X"],
                               dtype=np.float64
                           )
-
                           y = np.asarray(
                               hdu.data["Y"],
                               dtype=np.float64
@@ -183,8 +174,6 @@ jobs:
                               & np.isfinite(y)
                           )
 
-                          # Expected detector sky grid:
-                          # X and Y coordinates from 1 to 600.
                           in_range = (
                               finite
                               & (x >= 1)
@@ -211,7 +200,6 @@ jobs:
                               "y": {},
                           }
 
-                          # Coordinate distributions.
                           for name, values in (
                               ("x", x),
                               ("y", y)
@@ -244,37 +232,32 @@ jobs:
 
               report.append(item)
 
-          # Save complete inspection report.
-          Path("reports/ixpe-fits-inspection.json").write_text(
-              json.dumps(report, indent=2, default=str),
-              encoding="utf-8",
-          )
-
-          # Validate DU1 EVENTS extension.
-          du1 = report[0]
-
-          events = next(
-              (h for h in du1["hdus"] if h["name"] == "EVENTS"),
+          # Validate DU1 EVENTS metadata.
+          du1_events = next(
+              (
+                  h for h in report[0]["hdus"]
+                  if h["name"] == "EVENTS"
+              ),
               None,
           )
 
-          if not events:
+          if du1_events is None:
               raise RuntimeError("DU1 EVENTS extension not found")
 
-          if events["header"].get("XPFLGBGD") is not True:
+          if du1_events["header"].get("XPFLGBGD") is not True:
               raise RuntimeError(
                   "DU1 EVENTS XPFLGBGD is not True"
               )
 
           if (
-              not events.get("has_STATUS")
-              or not events.get("has_STATUS2")
+              not du1_events.get("has_STATUS")
+              or not du1_events.get("has_STATUS2")
           ):
               raise RuntimeError(
                   "DU1 EVENTS STATUS/STATUS2 columns missing"
               )
 
-          # Validate coordinate statistics for every detector.
+          # Validate coordinate statistics for all detectors.
           for item in report:
               events = next(
                   (
@@ -308,8 +291,14 @@ jobs:
 
               if stats["insideExpectedGrid"] == 0:
                   raise RuntimeError(
-                      f"{item['detector']} has no X/Y coordinates "
+                      f"{item['detector']} has no coordinates "
                       "inside the expected 1–600 grid"
+                  )
+
+              if stats["outsideExpectedGrid"] != 0:
+                  raise RuntimeError(
+                      f"{item['detector']} has coordinates "
+                      "outside the expected grid"
                   )
 
               print(
@@ -331,22 +320,291 @@ jobs:
                   f"{stats['outsideExpectedGrid']:,}"
               )
 
-          print("\n" + "=" * 65)
-          print("IXPE FITS INSPECTION SUCCESSFUL")
-          print("=" * 65)
-          print("DU1 EVENTS XPFLGBGD: True")
-          print("DU1 STATUS column: Present")
-          print("DU1 STATUS2 column: Present")
-          print("DU1, DU2 and DU3 coordinate validation passed.")
-          print("Inspection report generated successfully.")
-          print("\nAll validation checks passed.")
+          Path("reports/ixpe-fits-inspection.json").write_text(
+              json.dumps(report, indent=2, default=str),
+              encoding="utf-8",
+          )
+
+          print("\nAll FITS inspection and coordinate checks passed.")
           PY
 
-      - name: Upload inspection report
+      - name: Generate detector and combined event-count previews
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from astropy.io import fits
+          from PIL import Image, ImageOps
+          import numpy as np
+          import json
+
+          OBS_ID = "05100401"
+
+          FITS_DIR = Path("ixpe-data")
+          PREVIEW_DIR = Path("previews")
+          REPORT_DIR = Path("reports")
+
+          PREVIEW_DIR.mkdir(exist_ok=True)
+          REPORT_DIR.mkdir(exist_ok=True)
+
+          # FITS event coordinates use pixel-centre coordinates.
+          # The bin edges therefore run from 0.5 to 600.5.
+          edges = np.arange(0.5, 601.5, 1.0)
+
+          detector_images = {}
+          generation_report = {
+              "obsId": OBS_ID,
+              "imageSize": [600, 600],
+              "coordinateColumns": ["X", "Y"],
+              "coordinateRange": [1, 600],
+              "binEdges": [0.5, 600.5],
+              "energySelection": "All PI channels",
+              "weighting": "Unweighted event counts",
+              "exposureCorrection": False,
+              "imageType": "Raw event counts",
+              "detectors": {},
+          }
+
+          for detector in (1, 2, 3):
+              filename = (
+                  f"ixpe{OBS_ID}_det{detector}_evt2_v01.fits.gz"
+              )
+              path = FITS_DIR / filename
+
+              print(f"\nReading DU{detector}: {filename}")
+
+              with fits.open(path, memmap=False) as hdul:
+                  events = hdul["EVENTS"].data
+
+                  x = np.asarray(
+                      events["X"],
+                      dtype=np.float64
+                  )
+                  y = np.asarray(
+                      events["Y"],
+                      dtype=np.float64
+                  )
+
+                  finite = (
+                      np.isfinite(x)
+                      & np.isfinite(y)
+                  )
+
+                  in_range = (
+                      finite
+                      & (x >= 1)
+                      & (x <= 600)
+                      & (y >= 1)
+                      & (y <= 600)
+                  )
+
+                  if not np.all(in_range):
+                      raise RuntimeError(
+                          f"DU{detector} contains invalid "
+                          "or out-of-grid coordinates"
+                      )
+
+                  # Rows correspond to Y; columns correspond to X.
+                  counts, _, _ = np.histogram2d(
+                      y,
+                      x,
+                      bins=(edges, edges)
+                  )
+
+                  counts = counts.astype(np.uint32)
+
+              detector_images[detector] = counts
+
+              generation_report["detectors"][
+                  f"DU{detector}"
+              ] = {
+                  "eventCount": int(counts.sum()),
+                  "nonzeroPixels": int(np.count_nonzero(counts)),
+                  "maximumPixelCount": int(counts.max()),
+                  "totalPixels": int(counts.size),
+              }
+
+              print(
+                  f"DU{detector} event count: "
+                  f"{int(counts.sum()):,}"
+              )
+              print(
+                  f"DU{detector} nonzero pixels: "
+                  f"{int(np.count_nonzero(counts)):,}"
+              )
+              print(
+                  f"DU{detector} maximum pixel count: "
+                  f"{int(counts.max()):,}"
+              )
+
+          # All three detectors use the same sky grid.
+          combined = (
+              detector_images[1].astype(np.uint64)
+              + detector_images[2].astype(np.uint64)
+              + detector_images[3].astype(np.uint64)
+          )
+
+          generation_report["combined"] = {
+              "eventCount": int(combined.sum()),
+              "nonzeroPixels": int(np.count_nonzero(combined)),
+              "maximumPixelCount": int(combined.max()),
+              "totalPixels": int(combined.size),
+          }
+
+          expected_total = sum(
+              generation_report["detectors"][f"DU{d}"]["eventCount"]
+              for d in (1, 2, 3)
+          )
+
+          if int(combined.sum()) != expected_total:
+              raise RuntimeError(
+                  "Combined image event count does not match "
+                  "the sum of the three detectors"
+              )
+
+          print("\nCombined event count:")
+          print(f"{int(combined.sum()):,}")
+
+          def save_preview(counts, output_path):
+              # Logarithmic stretch makes faint structures visible.
+              nonzero = counts[counts > 0]
+
+              if len(nonzero) == 0:
+                  raise RuntimeError(
+                      f"No events available for {output_path}"
+                  )
+
+              upper = float(np.percentile(nonzero, 99.7))
+
+              if upper <= 0:
+                  raise RuntimeError(
+                      "Invalid image stretch percentile"
+                  )
+
+              stretched = (
+                  np.log1p(counts.astype(np.float64))
+                  / np.log1p(upper)
+                  * 255.0
+              )
+
+              stretched = np.clip(
+                  stretched,
+                  0,
+                  255
+              ).astype(np.uint8)
+
+              # Higher Y (north) is displayed at the top.
+              # X is not flipped.
+              display = np.flipud(stretched)
+
+              grayscale = Image.fromarray(
+                  display,
+                  mode="L"
+              )
+
+              # Dark astronomical background with a warm
+              # brightness progression.
+              colored = ImageOps.colorize(
+                  grayscale,
+                  black="#050814",
+                  mid="#704080",
+                  white="#FFE0A0",
+                  midpoint=128
+              )
+
+              colored.save(
+                  output_path,
+                  format="PNG",
+                  optimize=True
+              )
+
+              print(
+                  f"Saved {output_path} "
+                  f"({colored.width}x{colored.height})"
+              )
+
+          # Each detector and the combined image use their
+          # own display stretch. Pixel counts remain unchanged.
+          for detector in (1, 2, 3):
+              save_preview(
+                  detector_images[detector],
+                  PREVIEW_DIR / (
+                      f"ixpe-{OBS_ID}-du{detector}.png"
+                  )
+              )
+
+          save_preview(
+              combined,
+              PREVIEW_DIR / f"ixpe-{OBS_ID}-combined.png"
+          )
+
+          Path(
+              "reports/ixpe-preview-generation.json"
+          ).write_text(
+              json.dumps(
+                  generation_report,
+                  indent=2
+              ),
+              encoding="utf-8",
+          )
+
+          print("\nAll four preview images generated.")
+          print("Combined event-count validation passed.")
+          PY
+
+      - name: Validate generated PNG files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          preview_dir = Path("previews")
+
+          expected = [
+              "ixpe-05100401-du1.png",
+              "ixpe-05100401-du2.png",
+              "ixpe-05100401-du3.png",
+              "ixpe-05100401-combined.png",
+          ]
+
+          for filename in expected:
+              path = preview_dir / filename
+
+              if not path.exists():
+                  raise RuntimeError(
+                      f"Preview missing: {filename}"
+                  )
+
+              with Image.open(path) as image:
+                  image.verify()
+
+              with Image.open(path) as image:
+                  if image.size != (600, 600):
+                      raise RuntimeError(
+                          f"Incorrect dimensions for {filename}: "
+                          f"{image.size}"
+                      )
+
+                  if image.format != "PNG":
+                      raise RuntimeError(
+                          f"Incorrect image format: {filename}"
+                      )
+
+              print(
+                  f"Validated: {filename} "
+                  f"(600 x 600 PNG, "
+                  f"{path.stat().st_size:,} bytes)"
+              )
+
+          print("\nAll generated PNG files passed validation.")
+          PY
+
+      - name: Upload IXPE inspection and preview artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ixpe-fits-inspection
-          path: reports/
+          name: ixpe-preview-test-05100401
+          path: |
+            reports/
+            previews/
           if-no-files-found: warn
           retention-days: 3
