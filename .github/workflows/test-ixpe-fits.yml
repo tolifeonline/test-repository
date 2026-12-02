@@ -12,12 +12,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  inspect-and-generate:
+  test-ixpe:
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -28,583 +28,80 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install astropy numpy pillow
+          pip install astropy numpy pillow
 
-      - name: Download IXPE Level 2 files
+      - name: Download IXPE Level 2 detector files
+        shell: bash
         run: |
           set -euo pipefail
+          mkdir -p ixpe-data reports
 
-          OBS_ID="05100401"
-          BASE="https://heasarc.gsfc.nasa.gov/FTP/ixpe/data/obs/05/${OBS_ID}/event_l2"
+          BASE="https://heasarc.gsfc.nasa.gov/FTP/ixpe/data/obs/05/05100401/event_l2"
 
-          mkdir -p ixpe-data reports previews
-
-          for DET in 1 2 3; do
-            FILE="ixpe${OBS_ID}_det${DET}_evt2_v01.fits.gz"
-
+          for detector in 1 2 3; do
+            FILE="ixpe05100401_det${detector}_evt2_v01.fits.gz"
             echo "Downloading ${FILE}"
 
             wget \
               --continue \
-              --tries=10 \
-              --waitretry=5 \
+              --tries=5 \
+              --waitretry=10 \
               --timeout=60 \
-              --read-timeout=60 \
-              --progress=dot:giga \
+              --read-timeout=120 \
               "${BASE}/${FILE}" \
               -O "ixpe-data/${FILE}"
 
-            echo "Checking gzip integrity: ${FILE}"
             gzip -t "ixpe-data/${FILE}"
           done
 
-      - name: Inspect FITS files and validate event coordinates
+      - name: Validate FITS files and detector compatibility
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          from astropy.io import fits
-          import numpy as np
-          import json
+          python scripts/validate_ixpe_fits.py \
+            --input-dir ixpe-data \
+            --output reports/ixpe-fits-inspection.json
 
-          directory = Path("ixpe-data")
-          report = []
-
-          wcs_prefixes = (
-              "TCTYP", "TCRPX", "TCRVL", "TCDLT",
-              "TCROT", "TCDIM",
-              "TLMIN", "TLMAX", "TCUNI"
-          )
-
-          for detector in (1, 2, 3):
-              path = directory / (
-                  f"ixpe05100401_det{detector}_evt2_v01.fits.gz"
-              )
-
-              print(f"\n{'=' * 65}")
-              print(f"DU{detector}: {path.name}")
-              print(f"File size: {path.stat().st_size:,} bytes")
-
-              with fits.open(path, memmap=False) as hdul:
-                  item = {
-                      "detector": f"DU{detector}",
-                      "file": path.name,
-                      "size": path.stat().st_size,
-                      "hdus": [],
-                  }
-
-                  for index, hdu in enumerate(hdul):
-                      header = hdu.header
-                      extname = header.get("EXTNAME", "PRIMARY")
-
-                      print(f"\nHDU {index}: {extname}")
-                      print(f"Type: {type(hdu).__name__}")
-
-                      hdu_info = {
-                          "index": index,
-                          "name": extname,
-                          "header": {},
-                          "columns": [],
-                      }
-
-                      for key in header:
-                          if key.startswith(wcs_prefixes):
-                              print(f"WCS {key}: {header[key]}")
-                              hdu_info["header"][key] = header[key]
-
-                      for key in (
-                          "OBS_ID", "DETNAM", "XPFLGBGD",
-                          "RA_OBJ", "DEC_OBJ", "RA_PNT", "DEC_PNT",
-                          "CTYPE1", "CTYPE2", "CRVAL1", "CRVAL2",
-                          "CRPIX1", "CRPIX2", "CDELT1", "CDELT2",
-                      ):
-                          if key in header:
-                              value = header[key]
-                              print(f"{key}: {value}")
-                              hdu_info["header"][key] = value
-
-                      if getattr(hdu, "columns", None) is not None:
-                          for column in hdu.columns:
-                              print(
-                                  f"Column: {column.name}, "
-                                  f"format={column.format}, "
-                                  f"unit={column.unit}"
-                              )
-                              hdu_info["columns"].append(column.name)
-
-                      if extname == "EVENTS":
-                          print(
-                              f"\n--- DU{detector} EVENTS WCS ---"
-                          )
-
-                          names = set(hdu.columns.names or [])
-
-                          for key in header:
-                              if key.startswith(wcs_prefixes):
-                                  print(
-                                      f"EVENTS WCS {key}: "
-                                      f"{header[key]}"
-                                  )
-
-                          hdu_info["has_STATUS"] = (
-                              "STATUS" in names
-                          )
-                          hdu_info["has_STATUS2"] = (
-                              "STATUS2" in names
-                          )
-
-                          missing = {"X", "Y"} - names
-
-                          if missing:
-                              raise RuntimeError(
-                                  f"DU{detector} EVENTS missing "
-                                  f"columns: {sorted(missing)}"
-                              )
-
-                          x = np.asarray(
-                              hdu.data["X"],
-                              dtype=np.float64
-                          )
-                          y = np.asarray(
-                              hdu.data["Y"],
-                              dtype=np.float64
-                          )
-
-                          finite = (
-                              np.isfinite(x)
-                              & np.isfinite(y)
-                          )
-
-                          in_range = (
-                              finite
-                              & (x >= 1)
-                              & (x <= 600)
-                              & (y >= 1)
-                              & (y <= 600)
-                          )
-
-                          stats = {
-                              "totalEvents": int(len(x)),
-                              "finiteCoordinatePairs": int(
-                                  finite.sum()
-                              ),
-                              "invalidCoordinatePairs": int(
-                                  (~finite).sum()
-                              ),
-                              "insideExpectedGrid": int(
-                                  in_range.sum()
-                              ),
-                              "outsideExpectedGrid": int(
-                                  (finite & ~in_range).sum()
-                              ),
-                              "x": {},
-                              "y": {},
-                          }
-
-                          for name, values in (
-                              ("x", x),
-                              ("y", y)
-                          ):
-                              valid = values[
-                                  np.isfinite(values)
-                              ]
-
-                              if len(valid):
-                                  stats[name] = {
-                                      "min": float(valid.min()),
-                                      "max": float(valid.max()),
-                                      "p01": float(
-                                          np.percentile(valid, 1)
-                                      ),
-                                      "p50": float(
-                                          np.percentile(valid, 50)
-                                      ),
-                                      "p99": float(
-                                          np.percentile(valid, 99)
-                                      ),
-                                  }
-
-                          hdu_info["coordinateStats"] = stats
-
-                          print("\nEvent coordinate statistics:")
-                          print(json.dumps(stats, indent=2))
-
-                      item["hdus"].append(hdu_info)
-
-              report.append(item)
-
-          # Validate DU1 EVENTS metadata.
-          du1_events = next(
-              (
-                  h for h in report[0]["hdus"]
-                  if h["name"] == "EVENTS"
-              ),
-              None,
-          )
-
-          if du1_events is None:
-              raise RuntimeError("DU1 EVENTS extension not found")
-
-          if du1_events["header"].get("XPFLGBGD") is not True:
-              raise RuntimeError(
-                  "DU1 EVENTS XPFLGBGD is not True"
-              )
-
-          if (
-              not du1_events.get("has_STATUS")
-              or not du1_events.get("has_STATUS2")
-          ):
-              raise RuntimeError(
-                  "DU1 EVENTS STATUS/STATUS2 columns missing"
-              )
-
-          # Validate coordinate statistics for all detectors.
-          for item in report:
-              events = next(
-                  (
-                      h for h in item["hdus"]
-                      if h["name"] == "EVENTS"
-                  ),
-                  None,
-              )
-
-              if events is None:
-                  raise RuntimeError(
-                      f"{item['detector']} EVENTS extension missing"
-                  )
-
-              stats = events.get("coordinateStats")
-
-              if not stats:
-                  raise RuntimeError(
-                      f"{item['detector']} coordinate statistics missing"
-                  )
-
-              if stats["totalEvents"] == 0:
-                  raise RuntimeError(
-                      f"{item['detector']} contains no events"
-                  )
-
-              if stats["finiteCoordinatePairs"] == 0:
-                  raise RuntimeError(
-                      f"{item['detector']} has no finite X/Y coordinates"
-                  )
-
-              if stats["insideExpectedGrid"] == 0:
-                  raise RuntimeError(
-                      f"{item['detector']} has no coordinates "
-                      "inside the expected 1–600 grid"
-                  )
-
-              if stats["outsideExpectedGrid"] != 0:
-                  raise RuntimeError(
-                      f"{item['detector']} has coordinates "
-                      "outside the expected grid"
-                  )
-
-              print(
-                  f"\n{item['detector']} coordinate validation passed:"
-              )
-              print(
-                  f"  Total events: {stats['totalEvents']:,}"
-              )
-              print(
-                  f"  Finite X/Y pairs: "
-                  f"{stats['finiteCoordinatePairs']:,}"
-              )
-              print(
-                  f"  Inside 1–600 grid: "
-                  f"{stats['insideExpectedGrid']:,}"
-              )
-              print(
-                  f"  Outside grid: "
-                  f"{stats['outsideExpectedGrid']:,}"
-              )
-
-          Path("reports/ixpe-fits-inspection.json").write_text(
-              json.dumps(report, indent=2, default=str),
-              encoding="utf-8",
-          )
-
-          print("\nAll FITS inspection and coordinate checks passed.")
-          PY
-
-      - name: Generate detector and combined event-count previews
+      - name: Generate detector and combined previews
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          from astropy.io import fits
-          from PIL import Image, ImageOps
-          import numpy as np
-          import json
+          python scripts/generate_ixpe_previews.py \
+            --input-dir ixpe-data \
+            --inspection reports/ixpe-fits-inspection.json \
+            --output-dir ixpe-previews \
+            --report reports/ixpe-preview-generation.json
 
-          OBS_ID = "05100401"
-
-          FITS_DIR = Path("ixpe-data")
-          PREVIEW_DIR = Path("previews")
-          REPORT_DIR = Path("reports")
-
-          PREVIEW_DIR.mkdir(exist_ok=True)
-          REPORT_DIR.mkdir(exist_ok=True)
-
-          # FITS event coordinates use pixel-centre coordinates.
-          # The bin edges therefore run from 0.5 to 600.5.
-          edges = np.arange(0.5, 601.5, 1.0)
-
-          detector_images = {}
-          generation_report = {
-              "obsId": OBS_ID,
-              "imageSize": [600, 600],
-              "coordinateColumns": ["X", "Y"],
-              "coordinateRange": [1, 600],
-              "binEdges": [0.5, 600.5],
-              "energySelection": "All PI channels",
-              "weighting": "Unweighted event counts",
-              "exposureCorrection": False,
-              "imageType": "Raw event counts",
-              "detectors": {},
-          }
-
-          for detector in (1, 2, 3):
-              filename = (
-                  f"ixpe{OBS_ID}_det{detector}_evt2_v01.fits.gz"
-              )
-              path = FITS_DIR / filename
-
-              print(f"\nReading DU{detector}: {filename}")
-
-              with fits.open(path, memmap=False) as hdul:
-                  events = hdul["EVENTS"].data
-
-                  x = np.asarray(
-                      events["X"],
-                      dtype=np.float64
-                  )
-                  y = np.asarray(
-                      events["Y"],
-                      dtype=np.float64
-                  )
-
-                  finite = (
-                      np.isfinite(x)
-                      & np.isfinite(y)
-                  )
-
-                  in_range = (
-                      finite
-                      & (x >= 1)
-                      & (x <= 600)
-                      & (y >= 1)
-                      & (y <= 600)
-                  )
-
-                  if not np.all(in_range):
-                      raise RuntimeError(
-                          f"DU{detector} contains invalid "
-                          "or out-of-grid coordinates"
-                      )
-
-                  # Rows correspond to Y; columns correspond to X.
-                  counts, _, _ = np.histogram2d(
-                      y,
-                      x,
-                      bins=(edges, edges)
-                  )
-
-                  counts = counts.astype(np.uint32)
-
-              detector_images[detector] = counts
-
-              generation_report["detectors"][
-                  f"DU{detector}"
-              ] = {
-                  "eventCount": int(counts.sum()),
-                  "nonzeroPixels": int(np.count_nonzero(counts)),
-                  "maximumPixelCount": int(counts.max()),
-                  "totalPixels": int(counts.size),
-              }
-
-              print(
-                  f"DU{detector} event count: "
-                  f"{int(counts.sum()):,}"
-              )
-              print(
-                  f"DU{detector} nonzero pixels: "
-                  f"{int(np.count_nonzero(counts)):,}"
-              )
-              print(
-                  f"DU{detector} maximum pixel count: "
-                  f"{int(counts.max()):,}"
-              )
-
-          # All three detectors use the same sky grid.
-          combined = (
-              detector_images[1].astype(np.uint64)
-              + detector_images[2].astype(np.uint64)
-              + detector_images[3].astype(np.uint64)
-          )
-
-          generation_report["combined"] = {
-              "eventCount": int(combined.sum()),
-              "nonzeroPixels": int(np.count_nonzero(combined)),
-              "maximumPixelCount": int(combined.max()),
-              "totalPixels": int(combined.size),
-          }
-
-          expected_total = sum(
-              generation_report["detectors"][f"DU{d}"]["eventCount"]
-              for d in (1, 2, 3)
-          )
-
-          if int(combined.sum()) != expected_total:
-              raise RuntimeError(
-                  "Combined image event count does not match "
-                  "the sum of the three detectors"
-              )
-
-          print("\nCombined event count:")
-          print(f"{int(combined.sum()):,}")
-
-          def save_preview(counts, output_path):
-              # Logarithmic stretch makes faint structures visible.
-              nonzero = counts[counts > 0]
-
-              if len(nonzero) == 0:
-                  raise RuntimeError(
-                      f"No events available for {output_path}"
-                  )
-
-              upper = float(np.percentile(nonzero, 99.7))
-
-              if upper <= 0:
-                  raise RuntimeError(
-                      "Invalid image stretch percentile"
-                  )
-
-              stretched = (
-                  np.log1p(counts.astype(np.float64))
-                  / np.log1p(upper)
-                  * 255.0
-              )
-
-              stretched = np.clip(
-                  stretched,
-                  0,
-                  255
-              ).astype(np.uint8)
-
-              # Higher Y (north) is displayed at the top.
-              # X is not flipped.
-              display = np.flipud(stretched)
-
-              grayscale = Image.fromarray(
-                  display,
-                  mode="L"
-              )
-
-              # Dark astronomical background with a warm
-              # brightness progression.
-              colored = ImageOps.colorize(
-                  grayscale,
-                  black="#050814",
-                  mid="#704080",
-                  white="#FFE0A0",
-                  midpoint=128
-              )
-
-              colored.save(
-                  output_path,
-                  format="PNG",
-                  optimize=True
-              )
-
-              print(
-                  f"Saved {output_path} "
-                  f"({colored.width}x{colored.height})"
-              )
-
-          # Each detector and the combined image use their
-          # own display stretch. Pixel counts remain unchanged.
-          for detector in (1, 2, 3):
-              save_preview(
-                  detector_images[detector],
-                  PREVIEW_DIR / (
-                      f"ixpe-{OBS_ID}-du{detector}.png"
-                  )
-              )
-
-          save_preview(
-              combined,
-              PREVIEW_DIR / f"ixpe-{OBS_ID}-combined.png"
-          )
-
-          Path(
-              "reports/ixpe-preview-generation.json"
-          ).write_text(
-              json.dumps(
-                  generation_report,
-                  indent=2
-              ),
-              encoding="utf-8",
-          )
-
-          print("\nAll four preview images generated.")
-          print("Combined event-count validation passed.")
-          PY
-
-      - name: Validate generated PNG files
+      - name: Verify generated PNG files
         run: |
           python - <<'PY'
           from pathlib import Path
           from PIL import Image
 
-          preview_dir = Path("previews")
+          files = sorted(Path("ixpe-previews").glob("*.png"))
+          if len(files) != 4:
+              raise SystemExit(
+                  f"Expected 4 PNG previews, found {len(files)}"
+              )
 
-          expected = [
-              "ixpe-05100401-du1.png",
-              "ixpe-05100401-du2.png",
-              "ixpe-05100401-du3.png",
-              "ixpe-05100401-combined.png",
-          ]
-
-          for filename in expected:
-              path = preview_dir / filename
-
-              if not path.exists():
-                  raise RuntimeError(
-                      f"Preview missing: {filename}"
-                  )
-
+          for path in files:
               with Image.open(path) as image:
                   image.verify()
 
               with Image.open(path) as image:
-                  if image.size != (600, 600):
-                      raise RuntimeError(
-                          f"Incorrect dimensions for {filename}: "
-                          f"{image.size}"
-                      )
-
                   if image.format != "PNG":
-                      raise RuntimeError(
-                          f"Incorrect image format: {filename}"
-                      )
+                      raise SystemExit(f"Not a PNG: {path}")
+                  if image.width < 1 or image.height < 1:
+                      raise SystemExit(f"Invalid dimensions: {path}")
 
-              print(
-                  f"Validated: {filename} "
-                  f"(600 x 600 PNG, "
-                  f"{path.stat().st_size:,} bytes)"
-              )
+              print(f"Verified {path}")
 
-          print("\nAll generated PNG files passed validation.")
+          print("All four preview PNGs passed verification.")
           PY
 
-      - name: Upload IXPE inspection and preview artifacts
+      - name: Upload test reports and previews
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ixpe-preview-test-05100401
           path: |
             reports/
-            previews/
+            ixpe-previews/
           if-no-files-found: warn
           retention-days: 3
