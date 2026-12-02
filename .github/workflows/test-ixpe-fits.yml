@@ -1,0 +1,164 @@
+
+name: Test IXPE FITS Downloads
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ixpe-fits-download-test
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install astropy numpy pillow
+
+      - name: Download IXPE Level 2 files
+        run: |
+          set -euo pipefail
+
+          OBS_ID="05100401"
+          BASE="https://heasarc.gsfc.nasa.gov/FTP/ixpe/data/obs/05/${OBS_ID}/event_l2"
+
+          mkdir -p ixpe-data reports
+
+          for DET in 1 2 3; do
+            FILE="ixpe${OBS_ID}_det${DET}_evt2_v01.fits.gz"
+
+            echo "Downloading ${FILE}"
+
+            wget \
+              --continue \
+              --tries=10 \
+              --waitretry=5 \
+              --timeout=60 \
+              --read-timeout=60 \
+              --progress=dot:giga \
+              "${BASE}/${FILE}" \
+              -O "ixpe-data/${FILE}"
+
+            echo "Checking gzip integrity: ${FILE}"
+            gzip -t "ixpe-data/${FILE}"
+          done
+
+      - name: Inspect FITS files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from astropy.io import fits
+          import json
+
+          directory = Path("ixpe-data")
+          report = []
+
+          for detector in (1, 2, 3):
+              path = directory / (
+                  f"ixpe05100401_det{detector}_evt2_v01.fits.gz"
+              )
+
+              print(f"\n{'=' * 65}")
+              print(f"DU{detector}: {path.name}")
+              print(f"File size: {path.stat().st_size:,} bytes")
+
+              with fits.open(path, memmap=False) as hdul:
+                  item = {
+                      "detector": f"DU{detector}",
+                      "file": path.name,
+                      "size": path.stat().st_size,
+                      "hdus": [],
+                  }
+
+                  for index, hdu in enumerate(hdul):
+                      header = hdu.header
+                      extname = header.get("EXTNAME", "PRIMARY")
+
+                      print(f"\nHDU {index}: {extname}")
+                      print(f"Type: {type(hdu).__name__}")
+
+                      hdu_info = {
+                          "index": index,
+                          "name": extname,
+                          "header": {},
+                          "columns": [],
+                      }
+
+                      for key in (
+                          "OBS_ID", "DETNAM", "XPFLGBGD",
+                          "RA_OBJ", "DEC_OBJ", "RA_PNT", "DEC_PNT",
+                          "CTYPE1", "CTYPE2", "CRVAL1", "CRVAL2",
+                          "CRPIX1", "CRPIX2", "CDELT1", "CDELT2",
+                      ):
+                          if key in header:
+                              value = header[key]
+                              print(f"{key}: {value}")
+                              hdu_info["header"][key] = value
+
+                      if getattr(hdu, "columns", None) is not None:
+                          for column in hdu.columns:
+                              print(
+                                  f"Column: {column.name}, "
+                                  f"format={column.format}, "
+                                  f"unit={column.unit}"
+                              )
+                              hdu_info["columns"].append(column.name)
+
+                      if extname == "EVENTS":
+                          names = set(hdu.columns.names or [])
+                          hdu_info["has_STATUS"] = "STATUS" in names
+                          hdu_info["has_STATUS2"] = "STATUS2" in names
+
+                      item["hdus"].append(hdu_info)
+
+                  report.append(item)
+
+          Path("reports/ixpe-fits-inspection.json").write_text(
+              json.dumps(report, indent=2, default=str),
+              encoding="utf-8",
+          )
+
+          du1 = report[0]
+          primary = du1["hdus"][0]["header"]
+
+          events = next(
+              (h for h in du1["hdus"] if h["name"] == "EVENTS"),
+              None,
+          )
+
+          if primary.get("XPFLGBGD") is not True:
+              raise RuntimeError("DU1 XPFLGBGD is not True")
+
+          if not events:
+              raise RuntimeError("DU1 EVENTS extension not found")
+
+          if not events.get("has_STATUS") or not events.get("has_STATUS2"):
+              raise RuntimeError("DU1 STATUS/STATUS2 columns missing")
+
+          print("\nDU1 background-flag and event-column checks passed.")
+          print("All three FITS files opened successfully.")
+          PY
+
+      - name: Upload inspection report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ixpe-fits-inspection
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 3
