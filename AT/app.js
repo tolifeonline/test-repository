@@ -862,3 +862,622 @@ synopsisOverlay.addEventListener(
         if(
             e.target === synopsisOverlay
         ){
+
+            synopsisOverlay.classList.remove(
+                'open'
+            );
+
+            synopsisOverlay.setAttribute(
+                'aria-hidden',
+                'true'
+            );
+
+        }
+
+    }
+);
+
+
+// Escape key
+
+document.addEventListener(
+    'keydown',
+    e => {
+
+        if(e.key === 'Escape'){
+
+            synopsisOverlay.classList.remove(
+                'open'
+            );
+
+            synopsisOverlay.setAttribute(
+                'aria-hidden',
+                'true'
+            );
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   COSMIC EVENT ALERTS — MODE 1
+   Independent of astronomical refresh()
+   ========================================== */
+
+const cosmicAlerts = $('cosmicAlerts');
+const cosmicFeatured = $('cosmicFeatured');
+const cosmicAlertCategory = $('cosmicAlertCategory');
+const cosmicAlertStatus = $('cosmicAlertStatus');
+const cosmicAlertTitle = $('cosmicAlertTitle');
+const cosmicAlertDescription = $('cosmicAlertDescription');
+const cosmicAlertSource = $('cosmicAlertSource');
+const cosmicAlertLink = $('cosmicAlertLink');
+
+const cosmicAlertList = $('cosmicAlertList');
+const cosmicAlertCount = $('cosmicAlertCount');
+const cosmicAlertItems = $('cosmicAlertItems');
+
+
+// ------------------------------------------
+// Format an event for display
+// ------------------------------------------
+
+function cosmicEventTitle(event) {
+
+    const type = String(
+        event.type ||
+        event.category ||
+        event.kind ||
+        event.eventType ||
+        ''
+    ).toUpperCase();
+
+    const titles = {
+        GRAVITATIONAL_WAVE: 'Gravitational-wave alert',
+        CORE_COLLAPSE_SUPERNOVA: 'Supernova alert',
+        HIGH_ENERGY_TRANSIENT: 'High-energy transient'
+    };
+
+    return event.title ||
+        titles[type] ||
+        'Cosmic event alert';
+}
+
+
+function cosmicEventId(event) {
+
+    return String(
+        event.id ||
+        event.eventId ||
+        event.supereventId ||
+        'Unidentified event'
+    );
+}
+
+
+function cosmicEventSource(event) {
+
+    const source = event.source;
+
+    if (source && typeof source === 'object') {
+        return String(
+            source.facility ||
+            source.name ||
+            'GCN'
+        );
+    }
+
+    return String(
+        event.sourceFacility ||
+        event.facility ||
+        source ||
+        'GCN'
+    );
+}
+
+
+function cosmicEventDescription(event) {
+
+    if (event.description || event.summary || event.message) {
+        return String(
+            event.description ||
+            event.summary ||
+            event.message
+        );
+    }
+
+    const classification =
+        event.classification;
+
+    if (
+        classification &&
+        typeof classification === 'object'
+    ) {
+        const labels = Object.entries(classification)
+            .filter(([, value]) =>
+                typeof value === 'number' &&
+                value > 0
+            )
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 2)
+            .map(([name]) => name);
+
+        if (labels.length) {
+            return 'Classification: ' + labels.join(', ');
+        }
+    }
+
+    if (typeof classification === 'string') {
+        return 'Classification: ' + classification;
+    }
+
+    return 'A qualified astronomical alert has been received.';
+}
+
+
+function cosmicEventTime(event) {
+
+    const value =
+        event.receivedAtUtc ||
+        event.receivedAt ||
+        event.timeReceivedUtc ||
+        event.updatedAtUtc ||
+        event.time_created;
+
+    if (!value) {
+        return '';
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return '';
+    }
+
+    return date.toLocaleString();
+}
+
+
+// ------------------------------------------
+// Only allow HTTPS links to trusted sources
+// ------------------------------------------
+
+function cosmicSafeUrl(event) {
+
+    const candidate =
+        event.url ||
+        event.sourceUrl ||
+        event.urls?.gracedb ||
+        '';
+
+    if (!candidate) {
+        return null;
+    }
+
+    try {
+
+        const url = new URL(candidate);
+
+        const trustedHosts = [
+            'gracedb.ligo.org',
+            'gracedb-playground.ligo.org',
+            'gcn.nasa.gov',
+            'gcn.gsfc.nasa.gov'
+        ];
+
+        if (
+            url.protocol !== 'https:' ||
+            !trustedHosts.includes(url.hostname)
+        ) {
+            return null;
+        }
+
+        return url.href;
+
+    } catch {
+
+        return null;
+    }
+}
+
+
+// ------------------------------------------
+// Create an additional-alert list item
+// ------------------------------------------
+
+function createCosmicAlertItem(event) {
+
+    const item = document.createElement('article');
+    item.className = 'cosmic-alert-item';
+
+    const title = document.createElement('strong');
+
+    title.textContent =
+        cosmicEventTitle(event) +
+        ' · ' +
+        cosmicEventId(event);
+
+    const description = document.createElement('span');
+
+    const details = [
+        cosmicEventSource(event),
+        cosmicEventTime(event),
+        event.status || event.alertType || ''
+    ].filter(Boolean);
+
+    description.textContent = details.join(' · ');
+
+    item.appendChild(title);
+    item.appendChild(description);
+
+    const url = cosmicSafeUrl(event);
+
+    if (url) {
+
+        const link = document.createElement('a');
+
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'View source';
+
+        link.style.display = 'block';
+        link.style.marginTop = '5px';
+
+        item.appendChild(link);
+    }
+
+    return item;
+}
+
+
+// ------------------------------------------
+// Render the latest event and other events
+// ------------------------------------------
+// Temporarily brighten cosmic alerts when tapped/clicked.
+
+let cosmicAlertOpacityTimer = null;
+
+if (cosmicAlerts) {
+
+    cosmicAlerts.addEventListener('click', () => {
+
+        // Cancel any previous reset timer.
+        clearTimeout(cosmicAlertOpacityTimer);
+
+        // Set full opacity immediately.
+        cosmicAlerts.style.opacity = '1';
+
+        // Restore the original opacity after 10 seconds.
+        cosmicAlertOpacityTimer = setTimeout(() => {
+
+            cosmicAlerts.style.opacity = '0.3';
+
+            cosmicAlertOpacityTimer = null;
+
+        }, 10000);
+    });
+}
+
+
+let lastCosmicAlertSignature = null;
+
+
+function renderCosmicAlerts(state) {
+
+    if (!cosmicAlerts) {
+        return;
+    }
+
+    let events = Array.isArray(state?.events)
+        ? state.events
+        : state?.event
+            ? [state.event]
+            : [];
+
+    // Defensive filtering: the server should already
+    // return only active, qualified notifications.
+
+    events = events.filter(event => {
+
+        if (!event || typeof event !== 'object') {
+            return false;
+        }
+
+        const status = String(
+            event.status ||
+            event.alertType ||
+            ''
+        ).toUpperCase();
+
+        return (
+            event.active !== false &&
+            !['RETRACTED', 'RETRACTION', 'EXPIRED'].includes(status)
+        );
+    });
+
+    // The featured alert is the most recently received
+    // qualified event, not necessarily the highest priority.
+
+    events.sort((a, b) => {
+
+        const timeA = Date.parse(
+            a.receivedAtUtc ||
+            a.receivedAt ||
+            a.timeReceivedUtc ||
+            a.updatedAtUtc ||
+            a.time_created ||
+            ''
+        ) || 0;
+
+        const timeB = Date.parse(
+            b.receivedAtUtc ||
+            b.receivedAt ||
+            b.timeReceivedUtc ||
+            b.updatedAtUtc ||
+            b.time_created ||
+            ''
+        ) || 0;
+
+        return timeB - timeA;
+    });
+	
+	
+	    // Pulse only when the active alert data changes.
+
+    const signature = JSON.stringify(
+        events.map(event => ({
+            id: cosmicEventId(event),
+            status: event.status || event.alertType || '',
+            receivedAt:
+                event.receivedAtUtc ||
+                event.receivedAt ||
+                event.timeReceivedUtc ||
+                event.updatedAtUtc ||
+                event.time_created ||
+                '',
+            title: cosmicEventTitle(event),
+            description: cosmicEventDescription(event)
+        }))
+    );
+
+    if (signature !== lastCosmicAlertSignature) {
+
+        lastCosmicAlertSignature = signature;
+
+        // Restart the animation, including when alerts
+        // update before the previous animation finishes.
+
+        cosmicAlerts.classList.remove('cosmicAlertPulse');
+
+        void cosmicAlerts.offsetWidth;
+
+        cosmicAlerts.classList.add('cosmicAlertPulse');
+    }
+
+    // Hide the entire section when there are no active alerts.
+
+    if (events.length === 0) {
+
+        cosmicAlerts.hidden = true;
+
+        if (cosmicAlertItems) {
+            cosmicAlertItems.replaceChildren();
+        }
+
+        return;
+    }
+
+    cosmicAlerts.hidden = false;
+
+    const featured = events[0];
+
+    // Featured alert
+
+    if (cosmicAlertCategory) {
+        cosmicAlertCategory.textContent =
+            cosmicEventTitle(featured).toUpperCase();
+    }
+
+    if (cosmicAlertStatus) {
+        cosmicAlertStatus.textContent =
+            String(
+                featured.status ||
+                featured.alertType ||
+                'ACTIVE'
+            ).toUpperCase();
+    }
+
+    if (cosmicAlertTitle) {
+        cosmicAlertTitle.textContent =
+            cosmicEventId(featured);
+    }
+
+    if (cosmicAlertDescription) {
+        cosmicAlertDescription.textContent =
+            cosmicEventDescription(featured);
+    }
+
+    if (cosmicAlertSource) {
+
+        const received = cosmicEventTime(featured);
+
+        cosmicAlertSource.textContent =
+            cosmicEventSource(featured) +
+            (received ? ' · ' + received : '');
+    }
+
+    if (cosmicAlertLink) {
+
+        const url = cosmicSafeUrl(featured);
+
+        cosmicAlertLink.hidden = !url;
+
+        if (url) {
+            cosmicAlertLink.href = url;
+        } else {
+            cosmicAlertLink.removeAttribute('href');
+        }
+    }
+
+    // Other ongoing notifications
+
+    const others = events.slice(1);
+
+    if (cosmicAlertCount) {
+        cosmicAlertCount.textContent =
+            String(others.length);
+    }
+
+    if (cosmicAlertList) {
+        cosmicAlertList.hidden = others.length === 0;
+    }
+
+    if (cosmicAlertItems) {
+
+        cosmicAlertItems.replaceChildren();
+
+        others.forEach(event => {
+
+            cosmicAlertItems.appendChild(
+                createCosmicAlertItem(event)
+            );
+        });
+    }
+}
+
+
+// ------------------------------------------
+// Initial state
+// ------------------------------------------
+
+async function refreshCosmicAlerts() {
+
+    try {
+
+        const response = await fetch(
+            '/api/cosmic?t=' + Date.now(),
+            {
+                cache: 'no-store'
+            }
+        );
+
+        const state = await response.json();
+
+        if (!response.ok || state.ok === false) {
+            throw new Error(
+                state.error || 'Cosmic alert request failed'
+            );
+        }
+
+        renderCosmicAlerts(state);
+
+    } catch (error) {
+
+        console.warn(
+            'Cosmic alerts unavailable:',
+            error.message
+        );
+    }
+}
+
+
+// ------------------------------------------
+// Live updates using Server-Sent Events
+// ------------------------------------------
+
+let cosmicEventStream = null;
+
+function connectCosmicEventStream() {
+
+    if (!('EventSource' in window)) {
+
+        console.warn(
+            'This browser does not support live cosmic alerts.'
+        );
+
+        return;
+    }
+
+    if (cosmicEventStream) {
+        cosmicEventStream.close();
+    }
+
+    cosmicEventStream = new EventSource(
+        '/api/cosmic/events'
+    );
+
+    cosmicEventStream.onmessage = event => {
+
+        try {
+
+            const state = JSON.parse(event.data);
+
+            renderCosmicAlerts(state);
+
+        } catch (error) {
+
+            console.warn(
+                'Invalid cosmic alert update:',
+                error.message
+            );
+        }
+    };
+
+    cosmicEventStream.onerror = () => {
+
+        // EventSource automatically attempts to reconnect.
+        // Avoid creating another connection here.
+
+        console.warn(
+            'Cosmic alert stream interrupted; reconnecting.'
+        );
+    };
+}
+
+
+// Start independently of the Earth ephemeris refresh.
+
+refreshCosmicAlerts();
+connectCosmicEventStream();
+
+
+
+// =========================================================
+// DISPLAY MODES
+// Phase 1
+//
+// IMPORTANT:
+// This controls ONLY the UI mode selection.
+// It does NOT touch the astronomy API,
+// astronomical calculations, polling,
+// caching, or rendering.
+// =========================================================
+
+const modeSelector =
+    document.getElementById('modeSelector');
+
+const modeButtons =
+    document.querySelectorAll('.modeButton');
+
+
+// ---------------------------------------------------------
+// Current display mode
+// ---------------------------------------------------------
+
+let currentMode = 1;
+
+
+// ---------------------------------------------------------
+// Mode 4 presentation
+// ---------------------------------------------------------
+
+let currentMode4Presentation = 'normal';
+
+let mode4PresentationSelector = null;
+let mode4NormalButton = null;
+let mode4HolographicButton = null;
+let mode4HolographicLoading = false;
+
