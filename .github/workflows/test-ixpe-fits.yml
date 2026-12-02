@@ -133,25 +133,40 @@ jobs:
               encoding="utf-8",
           )
 
+          # Validate DU1 EVENTS extension.
+          # XPFLGBGD is stored in the EVENTS header, not PRIMARY.
+
           du1 = report[0]
-          primary = du1["hdus"][0]["header"]
 
           events = next(
               (h for h in du1["hdus"] if h["name"] == "EVENTS"),
               None,
           )
 
-          if primary.get("XPFLGBGD") is not True:
-              raise RuntimeError("DU1 XPFLGBGD is not True")
-
           if not events:
               raise RuntimeError("DU1 EVENTS extension not found")
 
-          if not events.get("has_STATUS") or not events.get("has_STATUS2"):
-              raise RuntimeError("DU1 STATUS/STATUS2 columns missing")
+          if events["header"].get("XPFLGBGD") is not True:
+              raise RuntimeError(
+                  "DU1 EVENTS XPFLGBGD is not True"
+              )
 
-          print("\nDU1 background-flag and event-column checks passed.")
-          print("All three FITS files opened successfully.")
+          if not events.get("has_STATUS") or not events.get("has_STATUS2"):
+              raise RuntimeError(
+                  "DU1 EVENTS STATUS/STATUS2 columns missing"
+              )
+
+          print("\n" + "=" * 65)
+          print("IXPE FITS INSPECTION SUCCESSFUL")
+          print("=" * 65)
+          print("DU1 EVENTS XPFLGBGD: True")
+          print("DU1 STATUS column: Present")
+          print("DU1 STATUS2 column: Present")
+          print("DU2 FITS: Opened successfully")
+          print("DU3 FITS: Opened successfully")
+          print("Inspection report generated successfully.")
+          print("\nAll validation checks passed.")
+
           PY
 
       - name: Upload inspection report
