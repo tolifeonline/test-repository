@@ -85,15 +85,17 @@ jobs:
                       "hdus": [],
                   }
 
-                  for index, hdu in enumerate(hdul):
-                      header = hdu.header
-                      for key in header:
-                      if key.startswith((
-                          "TCTYP", "TCRPX", "TCRVL", "TCDLT",
-                          "TLMIN", "TLMAX", "TCUNI"
-                      )):
-                          print(f"WCS {key}: {header[key]}")
-                      extname = header.get("EXTNAME", "PRIMARY")
+for index, hdu in enumerate(hdul):
+    header = hdu.header
+
+    for key in header:
+        if key.startswith((
+            "TCTYP", "TCRPX", "TCRVL", "TCDLT",
+            "TLMIN", "TLMAX", "TCUNI"
+        )):
+            print(f"WCS {key}: {header[key]}")
+
+    extname = header.get("EXTNAME", "PRIMARY")
 
                       print(f"\nHDU {index}: {extname}")
                       print(f"Type: {type(hdu).__name__}")
