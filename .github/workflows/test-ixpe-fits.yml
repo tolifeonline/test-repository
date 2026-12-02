@@ -68,6 +68,12 @@ jobs:
           directory = Path("ixpe-data")
           report = []
 
+          wcs_prefixes = (
+              "TCTYP", "TCRPX", "TCRVL", "TCDLT",
+              "TCROT", "TCDIM",
+              "TLMIN", "TLMAX", "TCUNI"
+          )
+
           for detector in (1, 2, 3):
               path = directory / (
                   f"ixpe05100401_det{detector}_evt2_v01.fits.gz"
@@ -101,13 +107,11 @@ jobs:
 
                       # Report WCS-related header keywords.
                       for key in header:
-                          if key.startswith((
-                              "TCTYP", "TCRPX", "TCRVL", "TCDLT",
-                              "TLMIN", "TLMAX", "TCUNI"
-                          )):
+                          if key.startswith(wcs_prefixes):
                               print(f"WCS {key}: {header[key]}")
                               hdu_info["header"][key] = header[key]
 
+                      # Report relevant FITS metadata.
                       for key in (
                           "OBS_ID", "DETNAM", "XPFLGBGD",
                           "RA_OBJ", "DEC_OBJ", "RA_PNT", "DEC_PNT",
@@ -119,6 +123,7 @@ jobs:
                               print(f"{key}: {value}")
                               hdu_info["header"][key] = value
 
+                      # Inspect table columns.
                       if getattr(hdu, "columns", None) is not None:
                           for column in hdu.columns:
                               print(
@@ -128,15 +133,33 @@ jobs:
                               )
                               hdu_info["columns"].append(column.name)
 
+                      # Explicitly report EVENTS extension WCS.
                       if extname == "EVENTS":
+                          print(
+                              f"\n--- DU{detector} EVENTS WCS ---"
+                          )
+
                           names = set(hdu.columns.names or [])
-                          hdu_info["has_STATUS"] = "STATUS" in names
-                          hdu_info["has_STATUS2"] = "STATUS2" in names
+
+                          for key in header:
+                              if key.startswith(wcs_prefixes):
+                                  print(
+                                      f"EVENTS WCS {key}: "
+                                      f"{header[key]}"
+                                  )
+
+                          hdu_info["has_STATUS"] = (
+                              "STATUS" in names
+                          )
+                          hdu_info["has_STATUS2"] = (
+                              "STATUS2" in names
+                          )
 
                       item["hdus"].append(hdu_info)
 
               report.append(item)
 
+          # Save complete inspection report.
           Path("reports/ixpe-fits-inspection.json").write_text(
               json.dumps(report, indent=2, default=str),
               encoding="utf-8",
@@ -160,7 +183,10 @@ jobs:
                   "DU1 EVENTS XPFLGBGD is not True"
               )
 
-          if not events.get("has_STATUS") or not events.get("has_STATUS2"):
+          if (
+              not events.get("has_STATUS")
+              or not events.get("has_STATUS2")
+          ):
               raise RuntimeError(
                   "DU1 EVENTS STATUS/STATUS2 columns missing"
               )
