@@ -85,17 +85,9 @@ jobs:
                       "hdus": [],
                   }
 
-for index, hdu in enumerate(hdul):
-    header = hdu.header
-
-    for key in header:
-        if key.startswith((
-            "TCTYP", "TCRPX", "TCRVL", "TCDLT",
-            "TLMIN", "TLMAX", "TCUNI"
-        )):
-            print(f"WCS {key}: {header[key]}")
-
-    extname = header.get("EXTNAME", "PRIMARY")
+                  for index, hdu in enumerate(hdul):
+                      header = hdu.header
+                      extname = header.get("EXTNAME", "PRIMARY")
 
                       print(f"\nHDU {index}: {extname}")
                       print(f"Type: {type(hdu).__name__}")
@@ -106,6 +98,15 @@ for index, hdu in enumerate(hdul):
                           "header": {},
                           "columns": [],
                       }
+
+                      # Report WCS-related header keywords.
+                      for key in header:
+                          if key.startswith((
+                              "TCTYP", "TCRPX", "TCRVL", "TCDLT",
+                              "TLMIN", "TLMAX", "TCUNI"
+                          )):
+                              print(f"WCS {key}: {header[key]}")
+                              hdu_info["header"][key] = header[key]
 
                       for key in (
                           "OBS_ID", "DETNAM", "XPFLGBGD",
@@ -134,7 +135,7 @@ for index, hdu in enumerate(hdul):
 
                       item["hdus"].append(hdu_info)
 
-                  report.append(item)
+              report.append(item)
 
           Path("reports/ixpe-fits-inspection.json").write_text(
               json.dumps(report, indent=2, default=str),
@@ -174,7 +175,6 @@ for index, hdu in enumerate(hdul):
           print("DU3 FITS: Opened successfully")
           print("Inspection report generated successfully.")
           print("\nAll validation checks passed.")
-
           PY
 
       - name: Upload inspection report
