@@ -58,11 +58,12 @@ jobs:
             gzip -t "ixpe-data/${FILE}"
           done
 
-      - name: Inspect FITS files
+      - name: Inspect FITS files and validate event coordinates
         run: |
           python - <<'PY'
           from pathlib import Path
           from astropy.io import fits
+          import numpy as np
           import json
 
           directory = Path("ixpe-data")
@@ -133,7 +134,7 @@ jobs:
                               )
                               hdu_info["columns"].append(column.name)
 
-                      # Explicitly report EVENTS extension WCS.
+                      # Inspect EVENTS extension.
                       if extname == "EVENTS":
                           print(
                               f"\n--- DU{detector} EVENTS WCS ---"
@@ -155,6 +156,90 @@ jobs:
                               "STATUS2" in names
                           )
 
+                          # Validate required event columns.
+                          required_columns = {"X", "Y"}
+
+                          missing = required_columns - names
+
+                          if missing:
+                              raise RuntimeError(
+                                  f"DU{detector} EVENTS missing "
+                                  f"columns: {sorted(missing)}"
+                              )
+
+                          # Read actual event coordinates.
+                          x = np.asarray(
+                              hdu.data["X"],
+                              dtype=np.float64
+                          )
+
+                          y = np.asarray(
+                              hdu.data["Y"],
+                              dtype=np.float64
+                          )
+
+                          finite = (
+                              np.isfinite(x)
+                              & np.isfinite(y)
+                          )
+
+                          # Expected detector sky grid:
+                          # X and Y coordinates from 1 to 600.
+                          in_range = (
+                              finite
+                              & (x >= 1)
+                              & (x <= 600)
+                              & (y >= 1)
+                              & (y <= 600)
+                          )
+
+                          stats = {
+                              "totalEvents": int(len(x)),
+                              "finiteCoordinatePairs": int(
+                                  finite.sum()
+                              ),
+                              "invalidCoordinatePairs": int(
+                                  (~finite).sum()
+                              ),
+                              "insideExpectedGrid": int(
+                                  in_range.sum()
+                              ),
+                              "outsideExpectedGrid": int(
+                                  (finite & ~in_range).sum()
+                              ),
+                              "x": {},
+                              "y": {},
+                          }
+
+                          # Coordinate distributions.
+                          for name, values in (
+                              ("x", x),
+                              ("y", y)
+                          ):
+                              valid = values[
+                                  np.isfinite(values)
+                              ]
+
+                              if len(valid):
+                                  stats[name] = {
+                                      "min": float(valid.min()),
+                                      "max": float(valid.max()),
+                                      "p01": float(
+                                          np.percentile(valid, 1)
+                                      ),
+                                      "p50": float(
+                                          np.percentile(valid, 50)
+                                      ),
+                                      "p99": float(
+                                          np.percentile(valid, 99)
+                                      ),
+                                  }
+
+                          hdu_info["coordinateStats"] = stats
+
+                          print("\nEvent coordinate statistics:")
+                          print(json.dumps(stats, indent=2))
+
                       item["hdus"].append(hdu_info)
 
               report.append(item)
@@ -166,8 +251,6 @@ jobs:
           )
 
           # Validate DU1 EVENTS extension.
-          # XPFLGBGD is stored in the EVENTS header, not PRIMARY.
-
           du1 = report[0]
 
           events = next(
@@ -191,14 +274,70 @@ jobs:
                   "DU1 EVENTS STATUS/STATUS2 columns missing"
               )
 
+          # Validate coordinate statistics for every detector.
+          for item in report:
+              events = next(
+                  (
+                      h for h in item["hdus"]
+                      if h["name"] == "EVENTS"
+                  ),
+                  None,
+              )
+
+              if events is None:
+                  raise RuntimeError(
+                      f"{item['detector']} EVENTS extension missing"
+                  )
+
+              stats = events.get("coordinateStats")
+
+              if not stats:
+                  raise RuntimeError(
+                      f"{item['detector']} coordinate statistics missing"
+                  )
+
+              if stats["totalEvents"] == 0:
+                  raise RuntimeError(
+                      f"{item['detector']} contains no events"
+                  )
+
+              if stats["finiteCoordinatePairs"] == 0:
+                  raise RuntimeError(
+                      f"{item['detector']} has no finite X/Y coordinates"
+                  )
+
+              if stats["insideExpectedGrid"] == 0:
+                  raise RuntimeError(
+                      f"{item['detector']} has no X/Y coordinates "
+                      "inside the expected 1–600 grid"
+                  )
+
+              print(
+                  f"\n{item['detector']} coordinate validation passed:"
+              )
+              print(
+                  f"  Total events: {stats['totalEvents']:,}"
+              )
+              print(
+                  f"  Finite X/Y pairs: "
+                  f"{stats['finiteCoordinatePairs']:,}"
+              )
+              print(
+                  f"  Inside 1–600 grid: "
+                  f"{stats['insideExpectedGrid']:,}"
+              )
+              print(
+                  f"  Outside grid: "
+                  f"{stats['outsideExpectedGrid']:,}"
+              )
+
           print("\n" + "=" * 65)
           print("IXPE FITS INSPECTION SUCCESSFUL")
           print("=" * 65)
           print("DU1 EVENTS XPFLGBGD: True")
           print("DU1 STATUS column: Present")
           print("DU1 STATUS2 column: Present")
-          print("DU2 FITS: Opened successfully")
-          print("DU3 FITS: Opened successfully")
+          print("DU1, DU2 and DU3 coordinate validation passed.")
           print("Inspection report generated successfully.")
           print("\nAll validation checks passed.")
           PY
