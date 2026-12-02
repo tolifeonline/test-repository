@@ -56,13 +56,16 @@ def validate_detector(path, detector):
 
         instrument = str(
             header.get("DETNAM", header.get("DETECTOR", ""))
-        ).upper()
+        ).strip().upper()
 
         expected_detector = f"DU{detector}"
+
         require(
-            expected_detector in instrument
-            or instrument in ("", "UNKNOWN"),
-            f"{path.name}: unexpected detector identity {instrument!r}",
+            instrument == expected_detector,
+            (
+                f"{path.name}: expected {expected_detector}, "
+                f"found {instrument!r}"
+            ),
         )
 
         x_column = get_column_number(events, "X")
