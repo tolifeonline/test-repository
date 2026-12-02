@@ -2337,4 +2337,700 @@ document.addEventListener('keydown', (event) => {
 // ---------------------------------------------------------
 // Show selector
 // ---------------------------------------------------------
+
+function showModeSelector(event) {
 	
+    if (
+        event?.target?.closest('#mode3Fullscreen')
+    ) {
+        return;
+    }
+	
+	if (!modeSelector) return;
+
+    modeSelector.classList.remove('hidden');
+
+    resetModeSelectorTimer();
+}
+
+
+// ---------------------------------------------------------
+// Open Mode 2
+// ---------------------------------------------------------
+
+function openMode2() {
+
+    if (!mode2Display) return;
+
+    mode2Display.classList.add('active');
+
+    updateMode2Buttons();
+
+    // Immediately show the latest available position
+    if (
+        data &&
+        data.combined &&
+        Number.isFinite(
+            data.combined.orbitalProgressDeg
+        )
+    ) {
+        updateMode2Position(data);
+    }
+	
+	if (mode2Locked) {
+    applyMode2Settings();
+}
+}
+
+
+// ---------------------------------------------------------
+// Close Mode 2
+// ---------------------------------------------------------
+
+function closeMode2() {
+
+    if (!mode2Display) return;
+
+    mode2Display.classList.remove('active');
+}
+
+
+// ---------------------------------------------------------
+// Update Mode 2 buttons
+// ---------------------------------------------------------
+
+function updateMode2Buttons() {
+
+    mode2Buttons.forEach(button => {
+
+        const mode =
+            Number(button.dataset.mode);
+
+        button.classList.toggle(
+            'active',
+            mode === 2
+        );
+
+    });
+}
+
+
+// =========================================================
+// EARTH POSITION
+// =========================================================
+//
+// Uses:
+//
+// combined.orbitalProgressDeg
+//
+// from the existing /api/earth response.
+// =========================================================
+
+function updateMode2Position(data) {
+
+    if (!mode2Earth) return;
+
+    if (!data) return;
+
+    if (
+        !data.combined ||
+        !Number.isFinite(
+            data.combined.orbitalProgressDeg
+        )
+    ) {
+        return;
+    }
+
+
+    const progressDeg =
+        data.combined.orbitalProgressDeg;
+
+
+    /*
+     * 0 degrees = 12 o'clock
+     *
+     * clockwise movement:
+     *
+     * x = sin(angle)
+     * y = -cos(angle)
+     */
+
+    const angle =
+        progressDeg * Math.PI / 180;
+
+
+    const radius = 50;
+
+
+    const x =
+        50 + Math.sin(angle) * radius;
+
+    const y =
+        50 - Math.cos(angle) * radius;
+
+
+    mode2Earth.style.left =
+        x + '%';
+
+    mode2Earth.style.top =
+        y + '%';
+		
+		
+	if (
+    mode2ProgressValue &&
+    data &&
+    data.combined &&
+    Number.isFinite(
+        data.combined.orbitalProgressPercent
+    )
+) {
+
+    mode2ProgressValue.textContent =
+        data.combined.orbitalProgressPercent
+            .toFixed(2) + '%';
+}
+}
+
+function getMode2Settings() {
+
+    try {
+
+        const saved =
+            localStorage.getItem(
+                MODE2_SETTINGS_KEY
+            );
+
+        if (!saved) {
+            return null;
+        }
+
+        return JSON.parse(saved);
+
+    } catch (e) {
+
+        return null;
+    }
+}
+
+
+function saveMode2Settings() {
+
+    const el =
+        document.getElementById(
+            'mode2Display'
+        );
+
+    if (!el) {
+        return;
+    }
+
+    const rect =
+        el.getBoundingClientRect();
+
+    const settings = {
+        width: rect.width,
+        height: rect.height,
+        left: rect.left,
+        top: rect.top
+    };
+
+    localStorage.setItem(
+        MODE2_SETTINGS_KEY,
+        JSON.stringify(settings)
+    );
+}
+
+
+function applyMode2Settings() {
+
+    const el =
+        document.getElementById(
+            'mode2Display'
+        );
+
+    if (!el) {
+        return;
+    }
+
+    const settings =
+        getMode2Settings();
+
+    if (!settings) {
+        return;
+    }
+
+    el.style.width =
+        settings.width + 'px';
+
+    el.style.height =
+        settings.height + 'px';
+
+    el.style.left =
+        settings.left + 'px';
+
+    el.style.top =
+        settings.top + 'px';
+
+    el.style.transform =
+        'none';
+}
+
+
+function resetMode2Settings() {
+
+    const el =
+        document.getElementById(
+            'mode2Display'
+        );
+
+    if (!el) {
+        return;
+    }
+
+    localStorage.removeItem(
+        MODE2_SETTINGS_KEY
+    );
+
+    el.style.width = '';
+    el.style.height = '';
+    el.style.left = '';
+    el.style.top = '';
+    el.style.transform = '';
+}
+
+function setMode2Lock(locked) {
+
+    mode2Locked = locked;
+
+    localStorage.setItem(
+        MODE2_LOCK_KEY,
+        locked ? 'true' : 'false'
+    );
+
+    const button =
+        document.getElementById(
+            'mode2Lock'
+        );
+
+    if (locked) {
+
+        saveMode2Settings();
+
+        if (button) {
+            button.textContent = '🔒';
+
+            button.setAttribute(
+                'aria-label',
+                'Unlock Mode 2'
+            );
+
+            button.setAttribute(
+                'title',
+                'Unlock Mode 2'
+            );
+        }
+
+    } else {
+
+        localStorage.removeItem(
+            MODE2_SETTINGS_KEY
+        );
+
+        if (button) {
+            button.textContent = '🔓';
+
+            button.setAttribute(
+                'aria-label',
+                'Lock Mode 2'
+            );
+
+            button.setAttribute(
+                'title',
+                'Lock Mode 2'
+            );
+        }
+
+        resetMode2Settings();
+
+        openMode2();
+    }
+}
+
+function updateMode3() {
+
+    if (!data) {
+        return;
+    }
+
+    const p =
+        data.combined.orbitalProgressDeg;
+
+    const pc =
+        data.combined.orbitalProgressPercent;
+
+    setMode3EarthPosition(p);
+
+    mode3ProgressValue.textContent =
+        pc.toFixed(3) + '%';
+}
+
+let mode3Designs = [];
+let mode3Index = 0;
+let mode3Timer = null;
+
+async function loadMode3Sandbox() {
+
+    const frame =
+        document.getElementById('mode3SandboxFrame');
+
+    if (!frame) {
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch('mode3-designs.json');
+
+        if (!response.ok) {
+            throw new Error(
+                'Failed to load mode3designs.json'
+            );
+        }
+
+        const data =
+            await response.json();
+
+        mode3Designs = data.designs || [];
+
+        if (!mode3Designs.length) {
+            throw new Error(
+                'No Mode 3 designs found'
+            );
+        }
+
+        const interval =
+            data.interval || 10000;
+
+        function showDesign() {
+
+            frame.src =
+                mode3Designs[mode3Index];
+
+            mode3Index++;
+
+            if (
+                mode3Index >=
+                mode3Designs.length
+            ) {
+                mode3Index = 0;
+            }
+        }
+
+        // Stop previous timer
+        if (mode3Timer) {
+            clearInterval(mode3Timer);
+        }
+
+        // Show first design immediately
+        showDesign();
+
+        // Rotate designs
+        mode3Timer =
+            setInterval(
+                showDesign,
+                interval
+            );
+
+    } catch (error) {
+
+        console.error(
+            'Mode 3:',
+            error
+        );
+
+    }
+}
+
+// =========================================================
+// DRAGGING
+// =========================================================
+
+mode2Display.addEventListener(
+    'pointerdown',
+    event => {
+
+        /*
+         * Don't start dragging when interacting
+         * with buttons or resize handle.
+         */
+
+        if (
+            event.target.closest('#mode2Selector') ||
+            event.target.closest('#mode2ResizeHandle')
+        ) {
+            return;
+        }
+
+
+        mode2Dragging = true;
+
+        mode2PointerId =
+            event.pointerId;
+
+        mode2StartPointerX =
+            event.clientX;
+
+        mode2StartPointerY =
+            event.clientY;
+
+
+        const rect =
+            mode2Display.getBoundingClientRect();
+
+
+        mode2StartLeft =
+            rect.left;
+
+        mode2StartTop =
+            rect.top;
+
+
+        mode2Display.setPointerCapture(
+            event.pointerId
+        );
+
+        event.preventDefault();
+    }
+);
+
+
+mode2Display.addEventListener(
+    'pointermove',
+    event => {
+
+        if (
+            !mode2Dragging ||
+            event.pointerId !== mode2PointerId
+        ) {
+            return;
+        }
+
+
+        const dx =
+            event.clientX -
+            mode2StartPointerX;
+
+        const dy =
+            event.clientY -
+            mode2StartPointerY;
+
+
+        mode2Display.style.left =
+            (mode2StartLeft + dx) + 'px';
+
+        mode2Display.style.top =
+            (mode2StartTop + dy) + 'px';
+
+        /*
+         * Remove the centering transform once
+         * the user starts dragging.
+         */
+
+        mode2Display.style.transform =
+            'none';
+    }
+);
+
+
+function stopMode2Dragging() {
+
+    mode2Dragging = false;
+
+    mode2PointerId = null;
+	
+	if (mode2Locked) {
+    saveMode2Settings();
+}
+}
+
+
+mode2Display.addEventListener(
+    'pointerup',
+    stopMode2Dragging
+);
+
+mode2Display.addEventListener(
+    'pointercancel',
+    stopMode2Dragging
+);
+
+
+// =========================================================
+// RESIZING
+// =========================================================
+
+mode2ResizeHandle.addEventListener(
+    'pointerdown',
+    event => {
+
+        mode2Resizing = true;
+
+        mode2PointerId =
+            event.pointerId;
+
+        mode2StartPointerX =
+            event.clientX;
+
+        mode2StartPointerY =
+            event.clientY;
+
+
+        const rect =
+            mode2Display.getBoundingClientRect();
+
+
+        mode2StartWidth =
+            rect.width;
+
+        mode2StartHeight =
+            rect.height;
+
+
+        mode2ResizeHandle.setPointerCapture(
+            event.pointerId
+        );
+
+        event.preventDefault();
+
+        event.stopPropagation();
+    }
+);
+
+
+mode2ResizeHandle.addEventListener(
+    'pointermove',
+    event => {
+
+        if (
+            !mode2Resizing ||
+            event.pointerId !== mode2PointerId
+        ) {
+            return;
+        }
+
+
+        const dx =
+            event.clientX -
+            mode2StartPointerX;
+
+        const dy =
+            event.clientY -
+            mode2StartPointerY;
+
+
+        /*
+         * Keep the object square.
+         */
+
+        const delta =
+            Math.max(dx, dy);
+
+
+        let size =
+            mode2StartWidth + delta;
+
+
+        size =
+            Math.max(
+                MODE2_MIN_SIZE,
+                Math.min(
+                    MODE2_MAX_SIZE,
+                    size
+                )
+            );
+
+
+        mode2Display.style.width =
+            size + 'px';
+
+        mode2Display.style.height =
+            size + 'px';
+    }
+);
+
+
+function stopMode2Resizing() {
+
+    mode2Resizing = false;
+
+    mode2PointerId = null;
+	
+	if (mode2Locked) {
+    saveMode2Settings();
+}
+}
+
+
+mode2ResizeHandle.addEventListener(
+    'pointerup',
+    stopMode2Resizing
+);
+
+mode2ResizeHandle.addEventListener(
+    'pointercancel',
+    stopMode2Resizing
+);
+
+
+// =========================================================
+// MODE 2 BUTTONS
+// =========================================================
+
+mode2Buttons.forEach(button => {
+
+    button.addEventListener(
+        'click',
+        event => {
+
+            event.stopPropagation();
+
+            const mode =
+                Number(button.dataset.mode);
+
+
+            if (mode === 1) {
+
+                setMode(1);
+
+                return;
+            }
+
+
+            if (mode === 2) {
+
+                setMode(2);
+
+                return;
+            }
+
+
+            if (mode === 3) {
+
+                setMode(3);
+
+                return;
+            }
+
+
+            if (mode === 4) {
+
+                setMode(4);
+
+                return;
+            }
+
+        }
+    );
+
+});
