@@ -652,6 +652,20 @@ function validatePresentationConfig(config) {
       }
 
       if (
+        action.frameSelector !== undefined &&
+        (
+          !["waitForElement", "scrollIntoView", "click",
+            "selectOption"].includes(action.type) ||
+          !validText(action.frameSelector, 300)
+        )
+      ) {
+        addError(
+          `${actionPath}.frameSelector`,
+          "Frame selector must be a non-empty string of at most 300 characters and can only be used with element actions."
+        );
+      }
+
+      if (
         action.type === "wait" &&
         (
           !Number.isInteger(action.milliseconds) ||
