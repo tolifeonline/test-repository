@@ -131,6 +131,23 @@ async function acknowledgeCommand(commandId) {
   });
 }
 
+function getActionLocator(page, action) {
+  if (action.frameSelector !== undefined) {
+    if (
+      typeof action.frameSelector !== "string" ||
+      !action.frameSelector.trim()
+    ) {
+      throw new Error("Invalid frameSelector.");
+    }
+
+    return page
+      .frameLocator(action.frameSelector)
+      .locator(action.selector);
+  }
+
+  return page.locator(action.selector);
+}
+
 async function executeChapterAction(page, action, settings = {}) {
   if (!action || typeof action !== "object") {
     throw new Error("Invalid chapter action.");
@@ -158,7 +175,7 @@ async function executeChapterAction(page, action, settings = {}) {
         throw new Error("waitForElement requires a selector.");
       }
 
-      await page.locator(action.selector).waitFor({
+      await getActionLocator(page, action).waitFor({
         state: "visible",
         timeout: timeoutMs
       });
@@ -170,7 +187,7 @@ async function executeChapterAction(page, action, settings = {}) {
         throw new Error("scrollIntoView requires a selector.");
       }
 
-      await page.locator(action.selector).scrollIntoViewIfNeeded({
+      await getActionLocator(page, action).scrollIntoViewIfNeeded({
         timeout: timeoutMs
       });
       break;
@@ -181,7 +198,7 @@ async function executeChapterAction(page, action, settings = {}) {
         throw new Error("click requires a selector.");
       }
 
-      await page.locator(action.selector).click({
+      await getActionLocator(page, action).click({
         timeout: timeoutMs
       });
       break;
@@ -199,7 +216,7 @@ async function executeChapterAction(page, action, settings = {}) {
         throw new Error("selectOption requires a valid option value.");
       }
 
-      await page.locator(action.selector).selectOption(
+      await getActionLocator(page, action).selectOption(
         action.value,
         { timeout: timeoutMs }
       );
@@ -711,6 +728,40 @@ async function pauseLoop(deadline) {
     });
 
     page = await context.newPage();
+		    // Temporary browser diagnostics for Presentation 1.
+    page.on("console", message => {
+      if (message.type() === "error") {
+        console.error(
+          "[BROWSER CONSOLE ERROR]",
+          message.text()
+        );
+      }
+    });
+
+    page.on("pageerror", error => {
+      console.error(
+        "[BROWSER PAGE ERROR]",
+        error.message
+      );
+    });
+
+    page.on("requestfailed", request => {
+      console.error(
+        "[BROWSER REQUEST FAILED]",
+        request.url(),
+        request.failure()?.errorText || "Unknown failure"
+      );
+    });
+
+    page.on("response", response => {
+      if (response.status() >= 400) {
+        console.error(
+          "[BROWSER HTTP ERROR]",
+          response.status(),
+          response.url()
+        );
+      }
+    });
 
     // Enforce the website allowlist for every browser navigation.
     await context.route("**/*", async route => {
