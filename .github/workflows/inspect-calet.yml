@@ -1,0 +1,37 @@
+
+name: Inspect CALET CHD Data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile inspection script
+        run: |
+          python -m py_compile AT/inspect_calet_chd.py
+
+      - name: Download and inspect CALET data
+        run: |
+          python AT/inspect_calet_chd.py
+
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: calet-chd-inspection
+          path: AT/calet-chd-inspection.json
+          if-no-files-found: error
