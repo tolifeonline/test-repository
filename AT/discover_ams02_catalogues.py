@@ -77,22 +77,24 @@ def find_catalogue_table(service, catalogue):
     return matches[0]
 
 
+
 def fetch_catalogue(service, catalogue):
     table_name = find_catalogue_table(service, catalogue)
 
-if catalogue.lower() == "ams02rates":
-    query = (
-        f"SELECT TOP {MAX_ROWS} * "
-        f"FROM {table_name} "
-        f"ORDER BY end_time DESC"
-    )
-else:
-    query = (
-        f"SELECT TOP {MAX_ROWS} * "
-        f"FROM {table_name}"
-    )
+    if catalogue.lower() == "ams02rates":
+        query = (
+            f"SELECT TOP {MAX_ROWS} * "
+            f"FROM {table_name} "
+            f"ORDER BY end_time DESC"
+        )
+    else:
+        query = (
+            f"SELECT TOP {MAX_ROWS} * "
+            f"FROM {table_name}"
+        )
 
     print(f"\nQuerying {catalogue}: {table_name}")
+    print(f"ADQL: {query}")
 
     result = service.search(query)
     table = result.to_table()
@@ -114,6 +116,7 @@ else:
         "columns": list(table.colnames),
         "records": records,
     }
+
 
 
 def get_field(record, field_name):
