@@ -1,0 +1,44 @@
+
+name: Test AMS-02 FITS Inspection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy astropy
+
+      - name: Check script
+        run: |
+          python -m py_compile AT/inspect_ams02_fits.py
+
+      - name: Run FITS inspection
+        run: |
+          python AT/inspect_ams02_fits.py \
+            fits/ams02-rates.fits \
+            fits/ams02-spectrum.fits \
+            --output ams02-fits-inspection.json
+
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ams02-fits-inspection
+          path: ams02-fits-inspection.json
