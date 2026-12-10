@@ -1,0 +1,43 @@
+
+name: Discover AMS-02 Datasets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyvo astropy
+
+      - name: Check discovery script
+        run: |
+          python -m py_compile AT/discover_ams02_catalogues.py
+
+      - name: Discover and select AMS-02 datasets
+        run: |
+          python AT/discover_ams02_catalogues.py
+
+      - name: Upload discovery report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ams02-discovery-report
+          path: AT/ams02-discovery.json
+          if-no-files-found: error
+          retention-days: 14
