@@ -80,6 +80,13 @@ def find_catalogue_table(service, catalogue):
 def fetch_catalogue(service, catalogue):
     table_name = find_catalogue_table(service, catalogue)
 
+if catalogue.lower() == "ams02rates":
+    query = (
+        f"SELECT TOP {MAX_ROWS} * "
+        f"FROM {table_name} "
+        f"ORDER BY end_time DESC"
+    )
+else:
     query = (
         f"SELECT TOP {MAX_ROWS} * "
         f"FROM {table_name}"
