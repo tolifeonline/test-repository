@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "mission": "CALET",
+  "instrument": "CGBM",
+  "source": "https://cgbm.calet.jp/cgbm_trigger/ground/",
+  "retrieved_at_utc": "2026-12-11T22:45:03.043346+00:00",
+  "candidate_count": 10,
+  "shortlist_count": 0,
+  "records": [],
+  "unmatched_trigger_ids": [
+    "1481031024",
+    "1481025415",
+    "1480941891",
+    "1480858282",
+    "1480780265",
+    "1480440461",
+    "1480434893",
+    "1480429222",
+    "1480356890",
+    "1480351203"
+  ],
+  "test_records": [
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-ground-1477272361",
+      "trigger_id": "1477272361",
+      "mission": "CALET",
+      "instrument": "CGBM",
+      "selection_status": "ground_archive_retrieval_test",
+      "retrieval_test": true,
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "trigger_id": "1477272361",
+        "event_name": "GRB261029A",
+        "event_time": "2026/10/29 01:27:33.189",
+        "mdc_time": "1477272361.59637",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/index.html",
+        "archive_row": [
+          "1477272361",
+          "GRB261029A",
+          "2026/10/29 01:27:33.189",
+          "1477272361.59637",
+          "Onboard",
+          "YES"
+        ]
+      },
+      "flight_candidate": {
+        "record_id": null,
+        "trigger_time_utc": null,
+        "significance_sigma": null
+      },
+      "media": [
+        {
+          "type": "ground_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1477272361/cgbmqldata_1477272361.txt",
+          "filename": "cgbmqldata_1477272361.txt",
+          "download_status": "downloaded",
+          "bytes": 240785,
+          "local_path": "results/calet-cgbm-ground/1477272361/cgbmqldata_1477272361.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png",
+          "filename": "GRB261029A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 116704,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png",
+          "filename": "GRB261029A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 117802,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png",
+          "filename": "GRB261029A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 118496,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png",
+          "filename": "GRB261029A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 62218,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "ground_archive",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/ground/"
+        },
+        {
+          "role": "ground_event_page",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/index.html"
+        }
+      ],
+      "validation": {
+        "ground_archive_match": true,
+        "ground_page_retrieved": true,
+        "media_retrieval_complete": true
+      },
+      "retrieval_errors": []
+    }
+  ]
+}
