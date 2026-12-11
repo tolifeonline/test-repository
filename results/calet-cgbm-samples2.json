@@ -1,0 +1,2610 @@
+{
+  "schema_version": "1.0",
+  "mission": "CALET",
+  "stream": "CGBM_TRANSIENT",
+  "source": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html",
+  "retrieved_at_utc": "2026-12-11T13:58:08.896414+00:00",
+  "record_count": 10,
+  "records": [
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1481031024",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1481031024",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-11T13:33:17.690000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 316.1,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1481031024/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024.txt",
+          "filename": "cgbmqldata_1481031024.txt",
+          "download_status": "downloaded",
+          "bytes": 286600,
+          "local_path": "results/calet-cgbm/1481031024/cgbmqldata_1481031024.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm1h_8.png",
+          "filename": "cgbmqldata_1481031024_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm1l_8.png",
+          "filename": "cgbmqldata_1481031024_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm2h_8.png",
+          "filename": "cgbmqldata_1481031024_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm2l_8.png",
+          "filename": "cgbmqldata_1481031024_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_sgmh_8.png",
+          "filename": "cgbmqldata_1481031024_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_sgml_8.png",
+          "filename": "cgbmqldata_1481031024_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm1h_1.png",
+          "filename": "cgbmqldata_1481031024_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm1l_1.png",
+          "filename": "cgbmqldata_1481031024_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm2h_1.png",
+          "filename": "cgbmqldata_1481031024_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm2l_1.png",
+          "filename": "cgbmqldata_1481031024_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_sgmh_1.png",
+          "filename": "cgbmqldata_1481031024_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_sgml_1.png",
+          "filename": "cgbmqldata_1481031024_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm1h_80.png",
+          "filename": "cgbmqldata_1481031024_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm1l_80.png",
+          "filename": "cgbmqldata_1481031024_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm2h_80.png",
+          "filename": "cgbmqldata_1481031024_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_hxm2l_80.png",
+          "filename": "cgbmqldata_1481031024_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_sgmh_80.png",
+          "filename": "cgbmqldata_1481031024_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/cgbmqldata_1481031024_sgml_80.png",
+          "filename": "cgbmqldata_1481031024_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1481031024",
+          "trigger_date_archive": "26/12/11",
+          "trigger_time_archive": "13:33:17.69",
+          "trigger_time_utc": "2026-12-11T13:33:17.690000Z",
+          "significance_sigma_archive": 316.1,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Fri Dec 11 13:34:10 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1481031024",
+          "LC_SIGNIF": "316.1 [sigma]",
+          "TRIG_DATE": "11/12/2026",
+          "TRIG_TIME": "13:33:17.697",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "42.126 [deg]",
+          "BORESIGHT_DEC": "-51.306 [deg]",
+          "SC_LONG": "118.72 [deg]",
+          "SC_LAT": "-51.19 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1481031024/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "258.191495 [deg], -23.001672 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "99.2174699 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Fri Dec 11 13:34:10 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1481031024",
+          "significance_sigma": 316.1,
+          "trigger_date": "11/12/2026",
+          "trigger_time": "13:33:17.697",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 42.126,
+          "boresight_dec_deg": -51.306,
+          "spacecraft_longitude_deg": 118.72,
+          "spacecraft_latitude_deg": -51.19,
+          "trigger_time_mdc": 1481031024.36244
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1481025415",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1481025415",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-11T11:59:48.340000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 21.4,
+        "foreground_duration_seconds": 1.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1481025415/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415.txt",
+          "filename": "cgbmqldata_1481025415.txt",
+          "download_status": "downloaded",
+          "bytes": 276779,
+          "local_path": "results/calet-cgbm/1481025415/cgbmqldata_1481025415.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm1h_8.png",
+          "filename": "cgbmqldata_1481025415_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm1l_8.png",
+          "filename": "cgbmqldata_1481025415_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm2h_8.png",
+          "filename": "cgbmqldata_1481025415_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm2l_8.png",
+          "filename": "cgbmqldata_1481025415_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_sgmh_8.png",
+          "filename": "cgbmqldata_1481025415_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_sgml_8.png",
+          "filename": "cgbmqldata_1481025415_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm1h_1.png",
+          "filename": "cgbmqldata_1481025415_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm1l_1.png",
+          "filename": "cgbmqldata_1481025415_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm2h_1.png",
+          "filename": "cgbmqldata_1481025415_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm2l_1.png",
+          "filename": "cgbmqldata_1481025415_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_sgmh_1.png",
+          "filename": "cgbmqldata_1481025415_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_sgml_1.png",
+          "filename": "cgbmqldata_1481025415_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm1h_80.png",
+          "filename": "cgbmqldata_1481025415_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm1l_80.png",
+          "filename": "cgbmqldata_1481025415_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm2h_80.png",
+          "filename": "cgbmqldata_1481025415_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_hxm2l_80.png",
+          "filename": "cgbmqldata_1481025415_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_sgmh_80.png",
+          "filename": "cgbmqldata_1481025415_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/cgbmqldata_1481025415_sgml_80.png",
+          "filename": "cgbmqldata_1481025415_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1481025415",
+          "trigger_date_archive": "26/12/11",
+          "trigger_time_archive": "11:59:48.34",
+          "trigger_time_utc": "2026-12-11T11:59:48.340000Z",
+          "significance_sigma_archive": 21.39,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Fri Dec 11 12:00:27 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1481025415",
+          "LC_SIGNIF": "21.4 [sigma]",
+          "TRIG_DATE": "11/12/2026",
+          "TRIG_TIME": "11:59:48.340",
+          "FG_DUR": "1.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "38.306 [deg]",
+          "BORESIGHT_DEC": "-50.884 [deg]",
+          "SC_LONG": "138.35 [deg]",
+          "SC_LAT": "-50.76 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1481025415/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "258.120054 [deg], -22.996285 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "98.2205195 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Fri Dec 11 12:00:27 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1481025415",
+          "significance_sigma": 21.4,
+          "trigger_date": "11/12/2026",
+          "trigger_time": "11:59:48.340",
+          "foreground_duration_seconds": 1.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 38.306,
+          "boresight_dec_deg": -50.884,
+          "spacecraft_longitude_deg": 138.35,
+          "spacecraft_latitude_deg": -50.76,
+          "trigger_time_mdc": 1481025415.171
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480941891",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480941891",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-10T12:47:42.740000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 94.8,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480941891/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891.txt",
+          "filename": "cgbmqldata_1480941891.txt",
+          "download_status": "downloaded",
+          "bytes": 282246,
+          "local_path": "results/calet-cgbm/1480941891/cgbmqldata_1480941891.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm1h_8.png",
+          "filename": "cgbmqldata_1480941891_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm1l_8.png",
+          "filename": "cgbmqldata_1480941891_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm2h_8.png",
+          "filename": "cgbmqldata_1480941891_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm2l_8.png",
+          "filename": "cgbmqldata_1480941891_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_sgmh_8.png",
+          "filename": "cgbmqldata_1480941891_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_sgml_8.png",
+          "filename": "cgbmqldata_1480941891_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm1h_1.png",
+          "filename": "cgbmqldata_1480941891_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm1l_1.png",
+          "filename": "cgbmqldata_1480941891_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm2h_1.png",
+          "filename": "cgbmqldata_1480941891_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm2l_1.png",
+          "filename": "cgbmqldata_1480941891_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_sgmh_1.png",
+          "filename": "cgbmqldata_1480941891_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_sgml_1.png",
+          "filename": "cgbmqldata_1480941891_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm1h_80.png",
+          "filename": "cgbmqldata_1480941891_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm1l_80.png",
+          "filename": "cgbmqldata_1480941891_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm2h_80.png",
+          "filename": "cgbmqldata_1480941891_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_hxm2l_80.png",
+          "filename": "cgbmqldata_1480941891_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_sgmh_80.png",
+          "filename": "cgbmqldata_1480941891_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/cgbmqldata_1480941891_sgml_80.png",
+          "filename": "cgbmqldata_1480941891_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480941891",
+          "trigger_date_archive": "26/12/10",
+          "trigger_time_archive": "12:47:42.74",
+          "trigger_time_utc": "2026-12-10T12:47:42.740000Z",
+          "significance_sigma_archive": 94.79,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Thu Dec 10 12:48:54 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480941891",
+          "LC_SIGNIF": "94.8 [sigma]",
+          "TRIG_DATE": "10/12/2026",
+          "TRIG_TIME": "12:47:42.747",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "47.967 [deg]",
+          "BORESIGHT_DEC": "-51.352 [deg]",
+          "SC_LONG": "136.94 [deg]",
+          "SC_LAT": "-51.25 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480941891/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "257.057023 [deg], -22.912279 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "101.4571811 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Thu Dec 10 12:48:54 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480941891",
+          "significance_sigma": 94.8,
+          "trigger_date": "10/12/2026",
+          "trigger_time": "12:47:42.747",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 47.967,
+          "boresight_dec_deg": -51.352,
+          "spacecraft_longitude_deg": 136.94,
+          "spacecraft_latitude_deg": -51.25,
+          "trigger_time_mdc": 1480941891.28419
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480858282",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480858282",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-09T13:34:12.570000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 48.0,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480858282/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282.txt",
+          "filename": "cgbmqldata_1480858282.txt",
+          "download_status": "downloaded",
+          "bytes": 279847,
+          "local_path": "results/calet-cgbm/1480858282/cgbmqldata_1480858282.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm1h_8.png",
+          "filename": "cgbmqldata_1480858282_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm1l_8.png",
+          "filename": "cgbmqldata_1480858282_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm2h_8.png",
+          "filename": "cgbmqldata_1480858282_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm2l_8.png",
+          "filename": "cgbmqldata_1480858282_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_sgmh_8.png",
+          "filename": "cgbmqldata_1480858282_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_sgml_8.png",
+          "filename": "cgbmqldata_1480858282_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm1h_1.png",
+          "filename": "cgbmqldata_1480858282_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm1l_1.png",
+          "filename": "cgbmqldata_1480858282_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm2h_1.png",
+          "filename": "cgbmqldata_1480858282_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm2l_1.png",
+          "filename": "cgbmqldata_1480858282_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_sgmh_1.png",
+          "filename": "cgbmqldata_1480858282_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_sgml_1.png",
+          "filename": "cgbmqldata_1480858282_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm1h_80.png",
+          "filename": "cgbmqldata_1480858282_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm1l_80.png",
+          "filename": "cgbmqldata_1480858282_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm2h_80.png",
+          "filename": "cgbmqldata_1480858282_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_hxm2l_80.png",
+          "filename": "cgbmqldata_1480858282_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_sgmh_80.png",
+          "filename": "cgbmqldata_1480858282_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/cgbmqldata_1480858282_sgml_80.png",
+          "filename": "cgbmqldata_1480858282_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480858282",
+          "trigger_date_archive": "26/12/09",
+          "trigger_time_archive": "13:34:12.57",
+          "trigger_time_utc": "2026-12-09T13:34:12.570000Z",
+          "significance_sigma_archive": 48.0,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Wed Dec  9 13:35:24 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480858282",
+          "LC_SIGNIF": "48.0 [sigma]",
+          "TRIG_DATE": "09/12/2026",
+          "TRIG_TIME": "13:34:12.580",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "48.278 [deg]",
+          "BORESIGHT_DEC": "-50.910 [deg]",
+          "SC_LONG": "126.59 [deg]",
+          "SC_LAT": "-50.81 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480858282/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "255.994549 [deg], -22.821137 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "102.3251878 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Wed Dec  9 13:35:24 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480858282",
+          "significance_sigma": 48.0,
+          "trigger_date": "09/12/2026",
+          "trigger_time": "13:34:12.580",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 48.278,
+          "boresight_dec_deg": -50.91,
+          "spacecraft_longitude_deg": 126.59,
+          "spacecraft_latitude_deg": -50.81,
+          "trigger_time_mdc": 1480858282.84619
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480780265",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480780265",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-08T15:53:53.790000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 79.1,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480780265/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265.txt",
+          "filename": "cgbmqldata_1480780265.txt",
+          "download_status": "downloaded",
+          "bytes": 269593,
+          "local_path": "results/calet-cgbm/1480780265/cgbmqldata_1480780265.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm1h_8.png",
+          "filename": "cgbmqldata_1480780265_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm1l_8.png",
+          "filename": "cgbmqldata_1480780265_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm2h_8.png",
+          "filename": "cgbmqldata_1480780265_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm2l_8.png",
+          "filename": "cgbmqldata_1480780265_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_sgmh_8.png",
+          "filename": "cgbmqldata_1480780265_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_sgml_8.png",
+          "filename": "cgbmqldata_1480780265_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm1h_1.png",
+          "filename": "cgbmqldata_1480780265_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm1l_1.png",
+          "filename": "cgbmqldata_1480780265_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm2h_1.png",
+          "filename": "cgbmqldata_1480780265_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm2l_1.png",
+          "filename": "cgbmqldata_1480780265_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_sgmh_1.png",
+          "filename": "cgbmqldata_1480780265_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_sgml_1.png",
+          "filename": "cgbmqldata_1480780265_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm1h_80.png",
+          "filename": "cgbmqldata_1480780265_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm1l_80.png",
+          "filename": "cgbmqldata_1480780265_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm2h_80.png",
+          "filename": "cgbmqldata_1480780265_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_hxm2l_80.png",
+          "filename": "cgbmqldata_1480780265_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_sgmh_80.png",
+          "filename": "cgbmqldata_1480780265_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/cgbmqldata_1480780265_sgml_80.png",
+          "filename": "cgbmqldata_1480780265_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480780265",
+          "trigger_date_archive": "26/12/08",
+          "trigger_time_archive": "15:53:53.79",
+          "trigger_time_utc": "2026-12-08T15:53:53.790000Z",
+          "significance_sigma_archive": 79.09,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Tue Dec  8 15:54:20 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480780265",
+          "LC_SIGNIF": "79.1 [sigma]",
+          "TRIG_DATE": "08/12/2026",
+          "TRIG_TIME": "15:53:53.792",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "50.184 [deg]",
+          "BORESIGHT_DEC": "-50.572 [deg]",
+          "SC_LONG": "94.48 [deg]",
+          "SC_LAT": "-50.47 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480780265/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "255.004687 [deg], -22.729767 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "103.4867067 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Tue Dec  8 15:54:20 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480780265",
+          "significance_sigma": 79.1,
+          "trigger_date": "08/12/2026",
+          "trigger_time": "15:53:53.792",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 50.184,
+          "boresight_dec_deg": -50.572,
+          "spacecraft_longitude_deg": 94.48,
+          "spacecraft_latitude_deg": -50.47,
+          "trigger_time_mdc": 1480780265.61694
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480440461",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480440461",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-04T17:30:22.450000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 109.1,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480440461/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461.txt",
+          "filename": "cgbmqldata_1480440461.txt",
+          "download_status": "downloaded",
+          "bytes": 277524,
+          "local_path": "results/calet-cgbm/1480440461/cgbmqldata_1480440461.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm1h_8.png",
+          "filename": "cgbmqldata_1480440461_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm1l_8.png",
+          "filename": "cgbmqldata_1480440461_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm2h_8.png",
+          "filename": "cgbmqldata_1480440461_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm2l_8.png",
+          "filename": "cgbmqldata_1480440461_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_sgmh_8.png",
+          "filename": "cgbmqldata_1480440461_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_sgml_8.png",
+          "filename": "cgbmqldata_1480440461_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm1h_1.png",
+          "filename": "cgbmqldata_1480440461_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm1l_1.png",
+          "filename": "cgbmqldata_1480440461_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm2h_1.png",
+          "filename": "cgbmqldata_1480440461_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm2l_1.png",
+          "filename": "cgbmqldata_1480440461_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_sgmh_1.png",
+          "filename": "cgbmqldata_1480440461_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_sgml_1.png",
+          "filename": "cgbmqldata_1480440461_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm1h_80.png",
+          "filename": "cgbmqldata_1480440461_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm1l_80.png",
+          "filename": "cgbmqldata_1480440461_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm2h_80.png",
+          "filename": "cgbmqldata_1480440461_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_hxm2l_80.png",
+          "filename": "cgbmqldata_1480440461_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_sgmh_80.png",
+          "filename": "cgbmqldata_1480440461_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/cgbmqldata_1480440461_sgml_80.png",
+          "filename": "cgbmqldata_1480440461_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480440461",
+          "trigger_date_archive": "26/12/04",
+          "trigger_time_archive": "17:30:22.45",
+          "trigger_time_utc": "2026-12-04T17:30:22.450000Z",
+          "significance_sigma_archive": 109.09,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Fri Dec  4 17:31:39 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480440461",
+          "LC_SIGNIF": "109.1 [sigma]",
+          "TRIG_DATE": "04/12/2026",
+          "TRIG_TIME": "17:30:22.451",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "74.564 [deg]",
+          "BORESIGHT_DEC": "-51.101 [deg]",
+          "SC_LONG": "98.55 [deg]",
+          "SC_LAT": "-51.06 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480440461/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "250.713106 [deg], -22.261680 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "106.5588733 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Fri Dec  4 17:31:39 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480440461",
+          "significance_sigma": 109.1,
+          "trigger_date": "04/12/2026",
+          "trigger_time": "17:30:22.451",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 74.564,
+          "boresight_dec_deg": -51.101,
+          "spacecraft_longitude_deg": 98.55,
+          "spacecraft_latitude_deg": -51.06,
+          "trigger_time_mdc": 1480440461.26331
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480434893",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480434893",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-04T15:57:34.340000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 29.3,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480434893/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893.txt",
+          "filename": "cgbmqldata_1480434893.txt",
+          "download_status": "downloaded",
+          "bytes": 282249,
+          "local_path": "results/calet-cgbm/1480434893/cgbmqldata_1480434893.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm1h_8.png",
+          "filename": "cgbmqldata_1480434893_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm1l_8.png",
+          "filename": "cgbmqldata_1480434893_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm2h_8.png",
+          "filename": "cgbmqldata_1480434893_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm2l_8.png",
+          "filename": "cgbmqldata_1480434893_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_sgmh_8.png",
+          "filename": "cgbmqldata_1480434893_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_sgml_8.png",
+          "filename": "cgbmqldata_1480434893_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm1h_1.png",
+          "filename": "cgbmqldata_1480434893_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm1l_1.png",
+          "filename": "cgbmqldata_1480434893_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm2h_1.png",
+          "filename": "cgbmqldata_1480434893_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm2l_1.png",
+          "filename": "cgbmqldata_1480434893_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_sgmh_1.png",
+          "filename": "cgbmqldata_1480434893_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_sgml_1.png",
+          "filename": "cgbmqldata_1480434893_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm1h_80.png",
+          "filename": "cgbmqldata_1480434893_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm1l_80.png",
+          "filename": "cgbmqldata_1480434893_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm2h_80.png",
+          "filename": "cgbmqldata_1480434893_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_hxm2l_80.png",
+          "filename": "cgbmqldata_1480434893_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_sgmh_80.png",
+          "filename": "cgbmqldata_1480434893_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/cgbmqldata_1480434893_sgml_80.png",
+          "filename": "cgbmqldata_1480434893_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480434893",
+          "trigger_date_archive": "26/12/04",
+          "trigger_time_archive": "15:57:34.34",
+          "trigger_time_utc": "2026-12-04T15:57:34.340000Z",
+          "significance_sigma_archive": 29.3,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Fri Dec  4 15:58:41 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480434893",
+          "LC_SIGNIF": "29.3 [sigma]",
+          "TRIG_DATE": "04/12/2026",
+          "TRIG_TIME": "15:57:34.343",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "75.240 [deg]",
+          "BORESIGHT_DEC": "-51.133 [deg]",
+          "SC_LONG": "122.49 [deg]",
+          "SC_LAT": "-51.09 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480434893/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "250.643077 [deg], -22.253073 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "106.5022529 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Fri Dec  4 15:58:41 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480434893",
+          "significance_sigma": 29.3,
+          "trigger_date": "04/12/2026",
+          "trigger_time": "15:57:34.343",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 75.24,
+          "boresight_dec_deg": -51.133,
+          "spacecraft_longitude_deg": 122.49,
+          "spacecraft_latitude_deg": -51.09,
+          "trigger_time_mdc": 1480434893.31825
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480429222",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480429222",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-04T14:23:03.020000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 40.3,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480429222/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222.txt",
+          "filename": "cgbmqldata_1480429222.txt",
+          "download_status": "downloaded",
+          "bytes": 266224,
+          "local_path": "results/calet-cgbm/1480429222/cgbmqldata_1480429222.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm1h_8.png",
+          "filename": "cgbmqldata_1480429222_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm1l_8.png",
+          "filename": "cgbmqldata_1480429222_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm2h_8.png",
+          "filename": "cgbmqldata_1480429222_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm2l_8.png",
+          "filename": "cgbmqldata_1480429222_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_sgmh_8.png",
+          "filename": "cgbmqldata_1480429222_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_sgml_8.png",
+          "filename": "cgbmqldata_1480429222_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm1h_1.png",
+          "filename": "cgbmqldata_1480429222_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm1l_1.png",
+          "filename": "cgbmqldata_1480429222_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm2h_1.png",
+          "filename": "cgbmqldata_1480429222_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm2l_1.png",
+          "filename": "cgbmqldata_1480429222_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_sgmh_1.png",
+          "filename": "cgbmqldata_1480429222_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_sgml_1.png",
+          "filename": "cgbmqldata_1480429222_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm1h_80.png",
+          "filename": "cgbmqldata_1480429222_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm1l_80.png",
+          "filename": "cgbmqldata_1480429222_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm2h_80.png",
+          "filename": "cgbmqldata_1480429222_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_hxm2l_80.png",
+          "filename": "cgbmqldata_1480429222_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_sgmh_80.png",
+          "filename": "cgbmqldata_1480429222_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/cgbmqldata_1480429222_sgml_80.png",
+          "filename": "cgbmqldata_1480429222_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480429222",
+          "trigger_date_archive": "26/12/04",
+          "trigger_time_archive": "14:23:03.02",
+          "trigger_time_utc": "2026-12-04T14:23:03.020000Z",
+          "significance_sigma_archive": 40.29,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Fri Dec  4 14:23:45 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480429222",
+          "LC_SIGNIF": "40.3 [sigma]",
+          "TRIG_DATE": "04/12/2026",
+          "TRIG_TIME": "14:23:03.029",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "65.627 [deg]",
+          "BORESIGHT_DEC": "-49.759 [deg]",
+          "SC_LONG": "136.60 [deg]",
+          "SC_LAT": "-49.70 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480429222/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "250.571763 [deg], -22.244277 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "107.8627127 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Fri Dec  4 14:23:45 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480429222",
+          "significance_sigma": 40.3,
+          "trigger_date": "04/12/2026",
+          "trigger_time": "14:23:03.029",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 65.627,
+          "boresight_dec_deg": -49.759,
+          "spacecraft_longitude_deg": 136.6,
+          "spacecraft_latitude_deg": -49.7,
+          "trigger_time_mdc": 1480429222.12488
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480356890",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480356890",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-03T18:17:29.600000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 68.8,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480356890/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890.txt",
+          "filename": "cgbmqldata_1480356890.txt",
+          "download_status": "downloaded",
+          "bytes": 285181,
+          "local_path": "results/calet-cgbm/1480356890/cgbmqldata_1480356890.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm1h_8.png",
+          "filename": "cgbmqldata_1480356890_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm1l_8.png",
+          "filename": "cgbmqldata_1480356890_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm2h_8.png",
+          "filename": "cgbmqldata_1480356890_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm2l_8.png",
+          "filename": "cgbmqldata_1480356890_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_sgmh_8.png",
+          "filename": "cgbmqldata_1480356890_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_sgml_8.png",
+          "filename": "cgbmqldata_1480356890_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm1h_1.png",
+          "filename": "cgbmqldata_1480356890_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm1l_1.png",
+          "filename": "cgbmqldata_1480356890_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm2h_1.png",
+          "filename": "cgbmqldata_1480356890_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm2l_1.png",
+          "filename": "cgbmqldata_1480356890_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_sgmh_1.png",
+          "filename": "cgbmqldata_1480356890_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_sgml_1.png",
+          "filename": "cgbmqldata_1480356890_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm1h_80.png",
+          "filename": "cgbmqldata_1480356890_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm1l_80.png",
+          "filename": "cgbmqldata_1480356890_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm2h_80.png",
+          "filename": "cgbmqldata_1480356890_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_hxm2l_80.png",
+          "filename": "cgbmqldata_1480356890_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_sgmh_80.png",
+          "filename": "cgbmqldata_1480356890_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/cgbmqldata_1480356890_sgml_80.png",
+          "filename": "cgbmqldata_1480356890_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480356890",
+          "trigger_date_archive": "26/12/03",
+          "trigger_time_archive": "18:17:29.60",
+          "trigger_time_utc": "2026-12-03T18:17:29.600000Z",
+          "significance_sigma_archive": 68.79,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Thu Dec  3 18:18:08 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480356890",
+          "LC_SIGNIF": "68.8 [sigma]",
+          "TRIG_DATE": "03/12/2026",
+          "TRIG_TIME": "18:17:29.600",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "78.776 [deg]",
+          "BORESIGHT_DEC": "-51.032 [deg]",
+          "SC_LONG": "91.96 [deg]",
+          "SC_LAT": "-51.00 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480356890/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "249.663062 [deg], -22.129371 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "106.3989651 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Thu Dec  3 18:18:08 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480356890",
+          "significance_sigma": 68.8,
+          "trigger_date": "03/12/2026",
+          "trigger_time": "18:17:29.600",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 78.776,
+          "boresight_dec_deg": -51.032,
+          "spacecraft_longitude_deg": 91.96,
+          "spacecraft_latitude_deg": -51.0,
+          "trigger_time_mdc": 1480356890.11869
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "record_id": "calet-cgbm-1480351203",
+      "mission": "CALET",
+      "stream": "CGBM_TRANSIENT",
+      "instrument": "CGBM",
+      "detector": [
+        "HXM1",
+        "HXM2",
+        "SGM"
+      ],
+      "title": "CALET CGBM transient trigger 1480351203",
+      "phenomenon": "X-ray and gamma-ray transient candidate",
+      "scientific_objective": "Detect and characterise brief high-energy transient emissions.",
+      "observation": {
+        "start_utc": "2026-12-03T16:42:42.540000Z",
+        "end_utc": null,
+        "time_type": "trigger_time"
+      },
+      "measurement": {
+        "quantity": "detector_counts",
+        "energy_band": "40-230 keV",
+        "significance_sigma": 59.2,
+        "foreground_duration_seconds": 4.0,
+        "detector_status": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ascii_bin_duration_seconds": 0.125,
+        "ascii_measurement_description": "MDC time followed by detector energy-channel counts; counts are reported per 0.125-second bin."
+      },
+      "classification": {
+        "label": "transient_trigger_candidate",
+        "confirmation_status": "unconfirmed",
+        "basis": "CALET GCN flight notice",
+        "ground_notice_available": false,
+        "ground_notice_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1480351203/"
+      },
+      "media": [
+        {
+          "type": "ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203.txt",
+          "filename": "cgbmqldata_1480351203.txt",
+          "download_status": "downloaded",
+          "bytes": 258731,
+          "local_path": "results/calet-cgbm/1480351203/cgbmqldata_1480351203.txt"
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm1h_8.png",
+          "filename": "cgbmqldata_1480351203_hxm1h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm1l_8.png",
+          "filename": "cgbmqldata_1480351203_hxm1l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm2h_8.png",
+          "filename": "cgbmqldata_1480351203_hxm2h_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm2l_8.png",
+          "filename": "cgbmqldata_1480351203_hxm2l_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_sgmh_8.png",
+          "filename": "cgbmqldata_1480351203_sgmh_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_sgml_8.png",
+          "filename": "cgbmqldata_1480351203_sgml_8.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm1h_1.png",
+          "filename": "cgbmqldata_1480351203_hxm1h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm1l_1.png",
+          "filename": "cgbmqldata_1480351203_hxm1l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm2h_1.png",
+          "filename": "cgbmqldata_1480351203_hxm2h_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm2l_1.png",
+          "filename": "cgbmqldata_1480351203_hxm2l_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_sgmh_1.png",
+          "filename": "cgbmqldata_1480351203_sgmh_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_sgml_1.png",
+          "filename": "cgbmqldata_1480351203_sgml_1.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm1h_80.png",
+          "filename": "cgbmqldata_1480351203_hxm1h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm1l_80.png",
+          "filename": "cgbmqldata_1480351203_hxm1l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm2h_80.png",
+          "filename": "cgbmqldata_1480351203_hxm2h_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_hxm2l_80.png",
+          "filename": "cgbmqldata_1480351203_hxm2l_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_sgmh_80.png",
+          "filename": "cgbmqldata_1480351203_sgmh_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        },
+        {
+          "type": "lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/cgbmqldata_1480351203_sgml_80.png",
+          "filename": "cgbmqldata_1480351203_sgml_80.png",
+          "download_status": "not_requested",
+          "bytes": null
+        }
+      ],
+      "data_sources": [
+        {
+          "role": "gcn_archive",
+          "url": "https://gcn.gsfc.nasa.gov/gcn/calet_triggers.html"
+        },
+        {
+          "role": "gcn_notice",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/index.html"
+        },
+        {
+          "role": "cgbm_flight_detail",
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/index.html"
+        }
+      ],
+      "source_metadata": {
+        "archive": {
+          "trigger_id": "1480351203",
+          "trigger_date_archive": "26/12/03",
+          "trigger_time_archive": "16:42:42.54",
+          "trigger_time_utc": "2026-12-03T16:42:42.540000Z",
+          "significance_sigma_archive": 59.2,
+          "energy_band_archive": "40-230",
+          "detector_flags_archive": "1 1 1",
+          "archive_comments": "CALET-GBM Flight Lightcurve. The LC_URL file will not be created until ~15 min after the trigger.",
+          "notice_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/index.html",
+          "lightcurve_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/index.html"
+        },
+        "gcn_notice_fields": {
+          "TITLE": "GCN/CALET NOTICE",
+          "NOTICE_DATE": "Thu Dec  3 16:43:10 2026",
+          "NOTICE_TYPE": "CGBM Flight Alert",
+          "TRIGGER_NUM": "1480351203",
+          "LC_SIGNIF": "59.2 [sigma]",
+          "TRIG_DATE": "03/12/2026",
+          "TRIG_TIME": "16:42:42.542",
+          "FG_DUR": "4.0 [s]",
+          "BG_DUR1": "8.0 [s]",
+          "BG_DUR2": "0.0 [s]",
+          "TRIG_DET": "1 1 1",
+          "BORESIGHT_RA": "68.369 [deg]",
+          "BORESIGHT_DEC": "-49.412 [deg]",
+          "SC_LONG": "105.31 [deg]",
+          "SC_LAT": "-49.35 [deg]",
+          "LC_URL": "https://cgbm.calet.jp/cgbm_trigger/flight/1480351203/index.html",
+          "COMMENTS": "The LC_URL file will not be created until ~15 min after the trigger.",
+          "SUN_POSITION": "249.591692 [deg], -22.120125 [deg]",
+          "SUN_DISTANCE_FROM_BORESIGHT": "108.4595853 [deg]"
+        },
+        "detail_page_metadata": {
+          "notice_date": "Thu Dec  3 16:43:10 2026",
+          "notice_type": "CGBM Flight Alert",
+          "trigger_number": "1480351203",
+          "significance_sigma": 59.2,
+          "trigger_date": "03/12/2026",
+          "trigger_time": "16:42:42.542",
+          "foreground_duration_seconds": 4.0,
+          "background_duration_1_seconds": 8.0,
+          "background_duration_2_seconds": 0.0,
+          "energy_band": "40-230 keV",
+          "detector_flags": [
+            "1",
+            "1",
+            "1"
+          ],
+          "boresight_ra_deg": 68.369,
+          "boresight_dec_deg": -49.412,
+          "spacecraft_longitude_deg": 105.31,
+          "spacecraft_latitude_deg": -49.35,
+          "trigger_time_mdc": 1480351203.17644
+        }
+      },
+      "validation": {
+        "status": "retrieval_checked",
+        "checks": [
+          "Archive entry parsed",
+          "Individual trigger page retrieved",
+          "Source URLs preserved",
+          "Media download attempted",
+          "Ground-page availability checked",
+          "Ground-processed page availability checked"
+        ],
+        "scientific_classification_verified": false,
+        "ascii_data_parsed": false
+      }
+    }
+  ]
+}
