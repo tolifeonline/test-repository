@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "mission": "CALET",
+  "instrument": "CGBM",
+  "source": "https://cgbm.calet.jp/cgbm_trigger/ground/",
+  "retrieved_at_utc": "2026-12-11T21:14:03.862102+00:00",
+  "candidate_count": 10,
+  "shortlist_count": 0,
+  "records": [],
+  "unmatched_trigger_ids": [
+    "1481031024",
+    "1481025415",
+    "1480941891",
+    "1480858282",
+    "1480780265",
+    "1480440461",
+    "1480434893",
+    "1480429222",
+    "1480356890",
+    "1480351203"
+  ]
+}
