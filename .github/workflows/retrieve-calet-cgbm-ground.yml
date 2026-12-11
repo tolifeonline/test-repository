@@ -21,17 +21,18 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Validate script
+      - name: Validate Python syntax
         run: |
           python -m py_compile AT/retrieve_calet_cgbm_ground.py
 
-      - name: Match candidates and retrieve ground products
+      - name: Match flight candidates and retrieve ground products
         run: |
           python AT/retrieve_calet_cgbm_ground.py \
             --input results/calet-cgbm-samples2.json \
-            --delay 0.2
+            --delay 0.2 \
+            --test-trigger-id 1477272361
 
-      - name: Upload ground shortlist
+      - name: Upload ground shortlist and retrieval report
         if: always()
         uses: actions/upload-artifact@v4
         with:
