@@ -1,8 +1,6 @@
 
 #!/usr/bin/env python3
 """
-import gzip
-
 Inspect CALET CHD Level 1.1 v1.1 FITS files against their
 corresponding original DARTS ASCII files.
 
@@ -25,6 +23,7 @@ Dependencies:
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
