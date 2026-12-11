@@ -1,0 +1,49 @@
+
+name: Extract CALET CGBM Samples
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of recent triggers to inspect
+        required: true
+        default: "10"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  extract-cgbm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate Python script
+        run: python -m py_compile AT/extract_calet_cgbm.py
+
+      - name: Extract recent CALET CGBM events
+        run: |
+          python AT/extract_calet_cgbm.py \
+            --limit "${{ inputs.limit }}" \
+            --delay 0.2
+
+      - name: Upload extraction results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calet-cgbm-extraction
+          path: |
+            results/calet-cgbm-samples.json
+            results/calet-cgbm-extraction-report.json
+            results/calet-cgbm/
+          if-no-files-found: warn
+          retention-days: 14
