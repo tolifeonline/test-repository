@@ -1,7 +1,7 @@
 {
   "source": "https://cgbm.calet.jp/cgbm_trigger/ground/",
   "input_file": "results/calet-cgbm-samples2.json",
-  "retrieved_at_utc": "2026-12-11T21:14:02.746832+00:00",
+  "retrieved_at_utc": "2026-12-11T22:44:55.636613+00:00",
   "candidate_count": 10,
   "ground_archive_event_count": 460,
   "matched_count": 0,
@@ -19,7 +19,59 @@
     "1480356890",
     "1480351203"
   ],
+  "test_retrieval": {
+    "trigger_id": "1477272361",
+    "test_mode": true,
+    "ground_page_retrieved": true,
+    "media_count": 5,
+    "images_downloaded": 4,
+    "ascii_downloaded": 1,
+    "media_failed": 0,
+    "media": [
+      {
+        "type": "ground_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1477272361/cgbmqldata_1477272361.txt",
+        "filename": "cgbmqldata_1477272361.txt",
+        "download_status": "downloaded",
+        "bytes": 240785,
+        "local_path": "results/calet-cgbm-ground/1477272361/cgbmqldata_1477272361.txt"
+      },
+      {
+        "type": "ground_lightcurve_image",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png",
+        "filename": "GRB261029A_gcn_lc_hxm1_02bins.png",
+        "download_status": "downloaded",
+        "bytes": 116704,
+        "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png"
+      },
+      {
+        "type": "ground_lightcurve_image",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png",
+        "filename": "GRB261029A_gcn_lc_hxm2_02bins.png",
+        "download_status": "downloaded",
+        "bytes": 117802,
+        "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png"
+      },
+      {
+        "type": "ground_lightcurve_image",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png",
+        "filename": "GRB261029A_gcn_lc_sgm_02bins.png",
+        "download_status": "downloaded",
+        "bytes": 118496,
+        "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png"
+      },
+      {
+        "type": "ground_lightcurve_image",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png",
+        "filename": "GRB261029A_gcn_lc_sgm_t90_02bins.png",
+        "download_status": "downloaded",
+        "bytes": 62218,
+        "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png"
+      }
+    ],
+    "errors": []
+  },
   "errors": [],
-  "completed_at_utc": "2026-12-11T21:14:03.862374+00:00",
+  "completed_at_utc": "2026-12-11T22:45:03.043736+00:00",
   "shortlist_count": 0
 }
