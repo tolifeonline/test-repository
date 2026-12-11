@@ -1,0 +1,2004 @@
+{
+  "report_type": "CALET CHD ASCII versus FITS inspection",
+  "report_version": "1.0",
+  "generated_at_utc": "2026-12-11T08:21:14.809456+00:00",
+  "source": {
+    "organisation": "JAXA ISAS DARTS",
+    "dataset": "CALET CAL/CHD Level 1.1 v1.1",
+    "base_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs",
+    "archive_guide": "https://heasarc.gsfc.nasa.gov/docs/calet/archive/calet_archive_20250720.pdf"
+  },
+  "inspection_dates": [
+    "20261209",
+    "20251201",
+    "20241201"
+  ],
+  "methodology": [
+    "Download matching daily ASCII and compressed FITS files.",
+    "Compare original measurement columns row by row.",
+    "Compare flag values exactly.",
+    "Inspect primary and extension FITS headers.",
+    "Check FITS CHECKSUM and DATASUM verification results.",
+    "Independently calculate rate and error columns.",
+    "Do not assign scientific meaning to flag values.",
+    "Do not remove records based on their flag."
+  ],
+  "comparison_tolerances": {
+    "relative_tolerance": 1e-06,
+    "absolute_tolerance": 1e-05,
+    "flag_comparison": "exact"
+  },
+  "results": [
+    {
+      "requested_date": "20261209",
+      "urls": {
+        "ascii": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2026/CHD_261209.dat",
+        "fits": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2026/ccal_20261209_chd.lc.gz"
+      },
+      "status": "success",
+      "ascii_download": {
+        "http_status": 200,
+        "content_type": null,
+        "content_length": "7245924",
+        "last_modified": "Thu, 10 Dec 2026 01:41:36 GMT",
+        "etag": "\"6e9064-6623dad0ce74d\"",
+        "final_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2026/CHD_261209.dat",
+        "download_bytes": 7245924,
+        "sha256": "b5a8cabc28146af7773e8d4730bde8f0c7bf3eacd2eb4e1257d3f850629bbe30"
+      },
+      "fits_download": {
+        "http_status": 200,
+        "content_type": "application/x-gzip",
+        "content_length": "2181319",
+        "last_modified": "Thu, 10 Dec 2026 03:28:07 GMT",
+        "etag": "\"2148c7-6623f2a027769\"",
+        "final_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2026/ccal_20261209_chd.lc.gz",
+        "download_bytes": 2181319,
+        "sha256": "2df6efdb90dc63b2aa081a15addd9956b10d909d630cc30b414c7b92f182d969",
+        "uncompressed_bytes": 3346560,
+        "uncompressed_sha256": "c63e101b53db72e8879f364c79cad9a389551146c461e1a4b373ebc4f9047a39"
+      },
+      "ascii_row_count": 86261,
+      "ascii_skipped_lines": 0,
+      "ascii_comments": [],
+      "ascii_flag_distribution": {
+        "2": 86261
+      },
+      "ascii_time_range_unix": {
+        "start": 1796774570.2754376,
+        "end": 1796860968.8080626
+      },
+      "fits": {
+        "hdu_count": 2,
+        "table_hdu_index": 1,
+        "table_hdu_name": "CCAL_CHD",
+        "row_count": 53783,
+        "primary_header": {
+          "TELESCOP": "CALET",
+          "INSTRUME": "CCAL",
+          "DETNAM": "CHD",
+          "OBS_ID": "20261209",
+          "DATE-OBS": "2026-12-09T00:02:49",
+          "DATE-END": "2026-12-09T15:02:48",
+          "ORIGIN": "JAXA, WCOC",
+          "CREATOR": "chdfitscurve_v4.pl",
+          "DATE": "2026-12-10T03:28:07",
+          "CHECKSUM": "RmkaTjkXRjkaRjkW",
+          "DATASUM": "         0",
+          "TIMESYS": null,
+          "TIMEUNIT": null,
+          "TIMEPIXR": null,
+          "CLOCKAPP": null,
+          "TIMEDEL": null,
+          "TELAPSE": null,
+          "ONTIME": null,
+          "EXPOSURE": null,
+          "DEADAPP": null,
+          "HDUCLASS": null,
+          "HDUCLAS1": null,
+          "PROCVER": null,
+          "CALDBVER": null,
+          "SEQPNUM": null
+        },
+        "extension_header": {
+          "TELESCOP": "CALET",
+          "INSTRUME": "CCAL",
+          "DETNAM": "CHD",
+          "OBS_ID": "20261209",
+          "DATE-OBS": "2026-12-09T00:02:49",
+          "DATE-END": "2026-12-09T15:02:48",
+          "ORIGIN": "JAXA, WCOC",
+          "CREATOR": "chdfitscurve_v4.pl",
+          "DATE": "2026-12-10T03:28:07",
+          "CHECKSUM": "6fIA8ZH36dH96ZH9",
+          "DATASUM": "2273046269",
+          "TIMESYS": "TT",
+          "TIMEUNIT": "s",
+          "TIMEPIXR": 1,
+          "CLOCKAPP": false,
+          "TIMEDEL": 1.0,
+          "TELAPSE": 54002.2225623131,
+          "ONTIME": null,
+          "EXPOSURE": 53851.4275624998,
+          "DEADAPP": false,
+          "HDUCLASS": "OGIP",
+          "HDUCLAS1": "LIGHTCURVE",
+          "PROCVER": null,
+          "CALDBVER": null,
+          "SEQPNUM": null
+        },
+        "column_metadata": [
+          {
+            "name": "TIME",
+            "format": "D",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "UNIXTIME",
+            "format": "D",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "DURATION",
+            "format": "E",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "COUNT_CHDX",
+            "format": "J",
+            "unit": "count",
+            "null": -1,
+            "dim": null
+          },
+          {
+            "name": "COUNT_CHDY",
+            "format": "J",
+            "unit": "count",
+            "null": -1,
+            "dim": null
+          },
+          {
+            "name": "RATE_CHDX",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "RATE_CHDY",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ERROR_CHDX",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ERROR_CHDY",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "FRACEXP",
+            "format": "E",
+            "unit": null,
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "LATITUDE",
+            "format": "E",
+            "unit": "deg",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "LONGITUDE",
+            "format": "E",
+            "unit": "deg",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ALTITUDE",
+            "format": "E",
+            "unit": "km",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "FLAG",
+            "format": "I",
+            "unit": null,
+            "null": -1,
+            "dim": null
+          }
+        ],
+        "source_column_mapping": {
+          "unix_time": "UNIXTIME",
+          "duration": "DURATION",
+          "count_x": "COUNT_CHDX",
+          "count_y": "COUNT_CHDY",
+          "latitude": "LATITUDE",
+          "longitude": "LONGITUDE",
+          "altitude_km": "ALTITUDE",
+          "flag": "FLAG"
+        },
+        "derived_column_mapping": {
+          "rate_x": "RATE_CHDX",
+          "rate_y": "RATE_CHDY",
+          "error_x": "ERROR_CHDX",
+          "error_y": "ERROR_CHDY",
+          "fractional_exposure": "FRACEXP"
+        },
+        "missing_source_columns": [],
+        "flag_distribution": {
+          "2": 53783
+        },
+        "numeric_profiles": {
+          "unix_time": {
+            "count": 53783,
+            "minimum": 1796774570.2754376,
+            "maximum": 1796828568.498,
+            "mean": 1796801503.804046,
+            "median": 1796801495.285375,
+            "standard_deviation": 15560.703449861965,
+            "first_five": [
+              1796774570.2754376,
+              1796774571.2772813,
+              1796774572.2763438,
+              1796774573.2763438,
+              1796774574.2755313
+            ]
+          },
+          "duration": {
+            "count": 53783,
+            "minimum": 0.9489374756813049,
+            "maximum": 46.00149917602539,
+            "mean": 1.0012722884055139,
+            "median": 1.0,
+            "standard_deviation": 0.19909763328184354,
+            "first_five": [
+              1.003749966621399,
+              0.9999374747276306,
+              0.9981874823570251,
+              1.00181245803833,
+              0.9965624809265137
+            ]
+          },
+          "count_x": {
+            "count": 53783,
+            "minimum": 337.0,
+            "maximum": 261248.0,
+            "mean": 4055.966085937936,
+            "median": 914.0,
+            "standard_deviation": 22131.653066233877,
+            "first_five": [
+              401.0,
+              402.0,
+              395.0,
+              389.0,
+              447.0
+            ]
+          },
+          "count_y": {
+            "count": 53783,
+            "minimum": 341.0,
+            "maximum": 238247.0,
+            "mean": 3687.6254020787237,
+            "median": 908.0,
+            "standard_deviation": 19688.9739626718,
+            "first_five": [
+              407.0,
+              384.0,
+              408.0,
+              395.0,
+              408.0
+            ]
+          },
+          "latitude": {
+            "count": 53783,
+            "minimum": -51.790000915527344,
+            "maximum": 51.790000915527344,
+            "mean": 1.0897634959488125,
+            "median": 2.140000104904175,
+            "standard_deviation": 35.072849705990855,
+            "first_five": [
+              -4.260000228881836,
+              -4.230000019073486,
+              -4.159999847412109,
+              -4.130000114440918,
+              -4.059999942779541
+            ]
+          },
+          "longitude": {
+            "count": 53783,
+            "minimum": 0.009999999776482582,
+            "maximum": 360.0,
+            "mean": 177.1051764345483,
+            "median": 178.94000244140625,
+            "standard_deviation": 103.77356742521289,
+            "first_five": [
+              73.12000274658203,
+              73.13999938964844,
+              73.19000244140625,
+              73.20999908447266,
+              73.26000213623047
+            ]
+          },
+          "altitude_km": {
+            "count": 53783,
+            "minimum": 413.7200012207031,
+            "maximum": 439.9200134277344,
+            "mean": 423.3504787841057,
+            "median": 418.7799987792969,
+            "standard_deviation": 8.39371517783371,
+            "first_five": [
+              420.7799987792969,
+              420.7699890136719,
+              420.75,
+              420.739990234375,
+              420.7200012207031
+            ]
+          },
+          "rate_x": {
+            "count": 53783,
+            "minimum": 339.3542785644531,
+            "maximum": 262115.78125,
+            "mean": 4054.3651424710324,
+            "median": 914.19970703125,
+            "standard_deviation": 22130.22854474906,
+            "first_five": [
+              399.5018615722656,
+              402.0251159667969,
+              395.71722412109375,
+              388.29620361328125,
+              448.5418701171875
+            ]
+          },
+          "rate_y": {
+            "count": 53783,
+            "minimum": 343.3822021484375,
+            "maximum": 238877.0,
+            "mean": 3686.0403227131837,
+            "median": 908.2925415039062,
+            "standard_deviation": 19687.3774058581,
+            "first_five": [
+              405.4794616699219,
+              384.02398681640625,
+              408.7408447265625,
+              394.2853698730469,
+              409.4073486328125
+            ]
+          },
+          "error_x": {
+            "count": 53783,
+            "minimum": 0.7771900296211243,
+            "maximum": 514.1587524414062,
+            "mean": 39.68289362804747,
+            "median": 30.220949172973633,
+            "standard_deviation": 49.79510073028693,
+            "first_five": [
+              19.912870407104492,
+              20.051816940307617,
+              19.92876434326172,
+              19.66958236694336,
+              21.251859664916992
+            ]
+          },
+          "error_y": {
+            "count": 53783,
+            "minimum": 0.7774869799613953,
+            "maximum": 490.4978332519531,
+            "mean": 38.912647708435614,
+            "median": 30.133167266845703,
+            "standard_deviation": 46.602191235734814,
+            "first_five": [
+              20.061290740966797,
+              19.597755432128906,
+              20.254051208496094,
+              19.820695877075195,
+              20.30360984802246
+            ]
+          },
+          "fractional_exposure": {
+            "count": 53783,
+            "minimum": 0.9489369988441467,
+            "maximum": 46.00149917602539,
+            "mean": 1.0012723547682256,
+            "median": 1.0,
+            "standard_deviation": 0.19909763234354277,
+            "first_five": [
+              1.003749966621399,
+              0.9999380111694336,
+              0.9981880187988281,
+              1.0018119812011719,
+              0.9965630173683167
+            ]
+          }
+        },
+        "checksum_results": [
+          {
+            "hdu_index": 0,
+            "name": "PRIMARY",
+            "verify_checksum": 1,
+            "verify_datasum": 1,
+            "has_checksum": true,
+            "has_datasum": true
+          },
+          {
+            "hdu_index": 1,
+            "name": "CCAL_CHD",
+            "verify_checksum": 1,
+            "verify_datasum": 1,
+            "has_checksum": true,
+            "has_datasum": true
+          }
+        ]
+      },
+      "ascii_fits_comparison": {
+        "all_source_columns_match": false,
+        "ascii_row_count": 86261,
+        "fits_row_count": 53783,
+        "ascii_flag_distribution": {
+          "2": 86261
+        },
+        "fits_flag_distribution": {
+          "2": 53783
+        },
+        "flag_distributions_match": false,
+        "source_column_comparisons": {
+          "unix_time": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "duration": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "count_x": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "count_y": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "latitude": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "longitude": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "altitude_km": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          },
+          "flag": {
+            "ascii_count": 86261,
+            "fits_count": 53783,
+            "same_length": false,
+            "match": false,
+            "reason": "Different row counts"
+          }
+        }
+      },
+      "derived_column_verification": {
+        "status": "checked",
+        "checks": {
+          "rate_x": {
+            "ascii_count": 53783,
+            "fits_count": 53783,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.02056781790452078
+          },
+          "rate_y": {
+            "ascii_count": 53783,
+            "fits_count": 53783,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.017500855145044625
+          },
+          "error_x": {
+            "ascii_count": 53783,
+            "fits_count": 53783,
+            "same_length": true,
+            "match": false,
+            "mismatch_count": 49309,
+            "maximum_absolute_difference": 9.469248791952326,
+            "first_mismatches": [
+              {
+                "row": 0,
+                "ascii": 19.950171915725647,
+                "fits": 19.912870407104492
+              },
+              {
+                "row": 1,
+                "ascii": 20.05119136196466,
+                "fits": 20.051816940307617
+              },
+              {
+                "row": 2,
+                "ascii": 19.91069540105009,
+                "fits": 19.92876434326172
+              },
+              {
+                "row": 3,
+                "ascii": 19.687400336322632,
+                "fits": 19.66958236694336
+              },
+              {
+                "row": 4,
+                "ascii": 21.21530251892456,
+                "fits": 21.251859664916992
+              },
+              {
+                "row": 5,
+                "ascii": 20.488849009212302,
+                "fits": 20.449905395507812
+              },
+              {
+                "row": 6,
+                "ascii": 20.8164840808501,
+                "fits": 20.844512939453125
+              },
+              {
+                "row": 7,
+                "ascii": 20.840462566345764,
+                "fits": 20.7376766204834
+              },
+              {
+                "row": 8,
+                "ascii": 20.0752828371345,
+                "fits": 20.11302947998047
+              },
+              {
+                "row": 10,
+                "ascii": 20.995371813577577,
+                "fits": 21.028913497924805
+              }
+            ]
+          },
+          "error_y": {
+            "ascii_count": 53783,
+            "fits_count": 53783,
+            "same_length": true,
+            "match": false,
+            "mismatch_count": 49309,
+            "maximum_absolute_difference": 9.183614941853925,
+            "first_mismatches": [
+              {
+                "row": 0,
+                "ascii": 20.098870906803697,
+                "fits": 20.061290740966797
+              },
+              {
+                "row": 1,
+                "ascii": 19.59714325898535,
+                "fits": 19.597755432128906
+              },
+              {
+                "row": 2,
+                "ascii": 20.235687417185527,
+                "fits": 20.254051208496094
+              },
+              {
+                "row": 3,
+                "ascii": 19.838650193339255,
+                "fits": 19.820695877075195
+              },
+              {
+                "row": 4,
+                "ascii": 20.26868386410147,
+                "fits": 20.30360984802246
+              },
+              {
+                "row": 5,
+                "ascii": 20.46461618108848,
+                "fits": 20.425718307495117
+              },
+              {
+                "row": 6,
+                "ascii": 20.59799598321383,
+                "fits": 20.625730514526367
+              },
+              {
+                "row": 7,
+                "ascii": 20.816927310315585,
+                "fits": 20.714258193969727
+              },
+              {
+                "row": 8,
+                "ascii": 20.05017303013791,
+                "fits": 20.087873458862305
+              },
+              {
+                "row": 10,
+                "ascii": 20.583895233426933,
+                "fits": 20.616779327392578
+              }
+            ]
+          },
+          "fractional_exposure": {
+            "summary": {
+              "count": 53783,
+              "minimum": 0.9489369988441467,
+              "maximum": 46.00149917602539,
+              "mean": 1.0012723547682256,
+              "median": 1.0,
+              "standard_deviation": 0.19909763234354277,
+              "first_five": [
+                1.003749966621399,
+                0.9999380111694336,
+                0.9981880187988281,
+                1.0018119812011719,
+                0.9965630173683167
+              ]
+            },
+            "note": "Profiled but not independently verified. The archive guide defines it as DURATION / TIMEDEL."
+          }
+        }
+      }
+    },
+    {
+      "requested_date": "20251201",
+      "urls": {
+        "ascii": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2025/CHD_251201.dat",
+        "fits": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2025/ccal_20251201_chd.lc.gz"
+      },
+      "status": "success",
+      "ascii_download": {
+        "http_status": 200,
+        "content_type": null,
+        "content_length": "7248528",
+        "last_modified": "Tue, 16 Dec 2025 16:42:33 GMT",
+        "etag": "\"6e9a90-646146a197caa\"",
+        "final_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2025/CHD_251201.dat",
+        "download_bytes": 7248528,
+        "sha256": "fb4185cdc203f64643ddad12e4fe701e94a34d3a02d7dcc7bdfe82c38cf820a2"
+      },
+      "fits_download": {
+        "http_status": 200,
+        "content_type": "application/x-gzip",
+        "content_length": "3513152",
+        "last_modified": "Wed, 17 Dec 2025 03:28:44 GMT",
+        "etag": "\"359b40-6461d710b4bfb\"",
+        "final_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2025/ccal_20251201_chd.lc.gz",
+        "download_bytes": 3513152,
+        "sha256": "10187bd4070bbc8657a96a5cb4db9ea39bfea3b4b33d9e3265aa65806c22eb01",
+        "uncompressed_bytes": 5362560,
+        "uncompressed_sha256": "4d4c1f9e3661dd6b05b9795fded11fff1447f9a66e419b2a261808a949ff9db0"
+      },
+      "ascii_row_count": 86292,
+      "ascii_skipped_lines": 0,
+      "ascii_comments": [],
+      "ascii_flag_distribution": {
+        "2": 86292
+      },
+      "ascii_time_range_unix": {
+        "start": 1764547755.9339063,
+        "end": 1764634155.4214375
+      },
+      "fits": {
+        "hdu_count": 2,
+        "table_hdu_index": 1,
+        "table_hdu_name": "CCAL_CHD",
+        "row_count": 86292,
+        "primary_header": {
+          "TELESCOP": "CALET",
+          "INSTRUME": "CCAL",
+          "DETNAM": "CHD",
+          "OBS_ID": "20251201",
+          "DATE-OBS": "2025-12-01T00:09:14",
+          "DATE-END": "2025-12-02T00:09:15",
+          "ORIGIN": "JAXA, WCOC",
+          "CREATOR": "chdfitscurve_v4.pl",
+          "DATE": "2025-12-17T03:28:44",
+          "CHECKSUM": "QnnaQnnWQnnaQnnW",
+          "DATASUM": "         0",
+          "TIMESYS": null,
+          "TIMEUNIT": null,
+          "TIMEPIXR": null,
+          "CLOCKAPP": null,
+          "TIMEDEL": null,
+          "TELAPSE": null,
+          "ONTIME": null,
+          "EXPOSURE": null,
+          "DEADAPP": null,
+          "HDUCLASS": null,
+          "HDUCLAS1": null,
+          "PROCVER": null,
+          "CALDBVER": null,
+          "SEQPNUM": null
+        },
+        "extension_header": {
+          "TELESCOP": "CALET",
+          "INSTRUME": "CCAL",
+          "DETNAM": "CHD",
+          "OBS_ID": "20251201",
+          "DATE-OBS": "2025-12-01T00:09:14",
+          "DATE-END": "2025-12-02T00:09:15",
+          "ORIGIN": "JAXA, WCOC",
+          "CREATOR": "chdfitscurve_v4.pl",
+          "DATE": "2025-12-17T03:28:44",
+          "CHECKSUM": "nKA4oK44nKA4nK34",
+          "DATASUM": "3417693959",
+          "TIMESYS": "TT",
+          "TIMEUNIT": "s",
+          "TIMEPIXR": 1,
+          "CLOCKAPP": false,
+          "TIMEDEL": 1.0,
+          "TELAPSE": 86403.4875311852,
+          "ONTIME": null,
+          "EXPOSURE": 86294.9018125006,
+          "DEADAPP": false,
+          "HDUCLASS": "OGIP",
+          "HDUCLAS1": "LIGHTCURVE",
+          "PROCVER": null,
+          "CALDBVER": null,
+          "SEQPNUM": null
+        },
+        "column_metadata": [
+          {
+            "name": "TIME",
+            "format": "D",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "UNIXTIME",
+            "format": "D",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "DURATION",
+            "format": "E",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "COUNT_CHDX",
+            "format": "J",
+            "unit": "count",
+            "null": -1,
+            "dim": null
+          },
+          {
+            "name": "COUNT_CHDY",
+            "format": "J",
+            "unit": "count",
+            "null": -1,
+            "dim": null
+          },
+          {
+            "name": "RATE_CHDX",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "RATE_CHDY",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ERROR_CHDX",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ERROR_CHDY",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "FRACEXP",
+            "format": "E",
+            "unit": null,
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "LATITUDE",
+            "format": "E",
+            "unit": "deg",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "LONGITUDE",
+            "format": "E",
+            "unit": "deg",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ALTITUDE",
+            "format": "E",
+            "unit": "km",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "FLAG",
+            "format": "I",
+            "unit": null,
+            "null": -1,
+            "dim": null
+          }
+        ],
+        "source_column_mapping": {
+          "unix_time": "UNIXTIME",
+          "duration": "DURATION",
+          "count_x": "COUNT_CHDX",
+          "count_y": "COUNT_CHDY",
+          "latitude": "LATITUDE",
+          "longitude": "LONGITUDE",
+          "altitude_km": "ALTITUDE",
+          "flag": "FLAG"
+        },
+        "derived_column_mapping": {
+          "rate_x": "RATE_CHDX",
+          "rate_y": "RATE_CHDY",
+          "error_x": "ERROR_CHDX",
+          "error_y": "ERROR_CHDY",
+          "fractional_exposure": "FRACEXP"
+        },
+        "missing_source_columns": [],
+        "flag_distribution": {
+          "2": 86292
+        },
+        "numeric_profiles": {
+          "unix_time": {
+            "count": 86292,
+            "minimum": 1764547755.9339063,
+            "maximum": 1764634155.4214375,
+            "mean": 1764590933.0628903,
+            "median": 1764590909.0807967,
+            "standard_deviation": 24947.10104139209,
+            "first_five": [
+              1764547755.9339063,
+              1764547756.9339063,
+              1764547757.9356875,
+              1764547758.93575,
+              1764547759.9375625
+            ]
+          },
+          "duration": {
+            "count": 86292,
+            "minimum": 0.9765625,
+            "maximum": 1.0225000381469727,
+            "mean": 1.000033626573858,
+            "median": 1.0000624656677246,
+            "standard_deviation": 0.003919902720348849,
+            "first_five": [
+              1.0001875162124634,
+              0.9998124837875366,
+              1.003749966621399,
+              0.9963750243186951,
+              1.0072499513626099
+            ]
+          },
+          "count_x": {
+            "count": 86292,
+            "minimum": 321.0,
+            "maximum": 300133.0,
+            "mean": 4943.540768553285,
+            "median": 975.0,
+            "standard_deviation": 22975.778837495178,
+            "first_five": [
+              1043.0,
+              1031.0,
+              1035.0,
+              955.0,
+              1016.0
+            ]
+          },
+          "count_y": {
+            "count": 86292,
+            "minimum": 309.0,
+            "maximum": 273720.0,
+            "mean": 4137.592778009549,
+            "median": 971.0,
+            "standard_deviation": 20045.954325737603,
+            "first_five": [
+              1044.0,
+              1045.0,
+              1031.0,
+              1009.0,
+              1011.0
+            ]
+          },
+          "latitude": {
+            "count": 86292,
+            "minimum": -51.790000915527344,
+            "maximum": 51.790000915527344,
+            "mean": 0.5269832641182199,
+            "median": 0.7450000047683716,
+            "standard_deviation": 35.20680776066984,
+            "first_five": [
+              42.86000061035156,
+              42.900001525878906,
+              42.93000030517578,
+              42.970001220703125,
+              43.0
+            ]
+          },
+          "longitude": {
+            "count": 86292,
+            "minimum": 0.009999999776482582,
+            "maximum": 360.0,
+            "mean": 183.04097854108662,
+            "median": 185.71500396728516,
+            "standard_deviation": 104.01188711597716,
+            "first_five": [
+              175.10000610351562,
+              175.1699981689453,
+              175.24000549316406,
+              175.30999755859375,
+              175.3800048828125
+            ]
+          },
+          "altitude_km": {
+            "count": 86292,
+            "minimum": 416.42999267578125,
+            "maximum": 436.6700134277344,
+            "mean": 425.2253788252376,
+            "median": 424.239990234375,
+            "standard_deviation": 5.753423476477176,
+            "first_five": [
+              424.55999755859375,
+              424.55999755859375,
+              424.57000732421875,
+              424.57000732421875,
+              424.5799865722656
+            ]
+          },
+          "rate_x": {
+            "count": 86292,
+            "minimum": 321.0,
+            "maximum": 300935.3125,
+            "mean": 4943.440515853011,
+            "median": 975.0,
+            "standard_deviation": 22975.504160364126,
+            "first_five": [
+              1042.804443359375,
+              1031.193359375,
+              1031.13330078125,
+              958.4744873046875,
+              1008.68701171875
+            ]
+          },
+          "rate_y": {
+            "count": 86292,
+            "minimum": 309.89093017578125,
+            "maximum": 274527.625,
+            "mean": 4137.512419553016,
+            "median": 970.4517822265625,
+            "standard_deviation": 20045.729979022894,
+            "first_five": [
+              1043.8043212890625,
+              1045.1959228515625,
+              1027.148193359375,
+              1012.6709594726562,
+              1003.7230224609375
+            ]
+          },
+          "error_x": {
+            "count": 86292,
+            "minimum": 17.916473388671875,
+            "maximum": 550.6751708984375,
+            "mean": 43.43024259245081,
+            "median": 31.212777137756348,
+            "standard_deviation": 55.292017902637404,
+            "first_five": [
+              32.28643035888672,
+              32.118221282958984,
+              31.991296768188477,
+              31.071874618530273,
+              31.531232833862305
+            ]
+          },
+          "error_y": {
+            "count": 86292,
+            "minimum": 17.654476165771484,
+            "maximum": 525.9590454101562,
+            "mean": 40.7756513087998,
+            "median": 31.152756690979004,
+            "standard_deviation": 49.74762789643131,
+            "first_five": [
+              32.301902770996094,
+              32.33555221557617,
+              31.92941665649414,
+              31.93826675415039,
+              31.453550338745117
+            ]
+          },
+          "fractional_exposure": {
+            "count": 86292,
+            "minimum": 0.9765620231628418,
+            "maximum": 1.0225000381469727,
+            "mean": 1.0000336973213915,
+            "median": 1.0000629425048828,
+            "standard_deviation": 0.003919895059933547,
+            "first_five": [
+              1.0001879930496216,
+              0.9998120069503784,
+              1.003749966621399,
+              0.9963750243186951,
+              1.0072499513626099
+            ]
+          }
+        },
+        "checksum_results": [
+          {
+            "hdu_index": 0,
+            "name": "PRIMARY",
+            "verify_checksum": 1,
+            "verify_datasum": 1,
+            "has_checksum": true,
+            "has_datasum": true
+          },
+          {
+            "hdu_index": 1,
+            "name": "CCAL_CHD",
+            "verify_checksum": 1,
+            "verify_datasum": 1,
+            "has_checksum": true,
+            "has_datasum": true
+          }
+        ]
+      },
+      "ascii_fits_comparison": {
+        "all_source_columns_match": true,
+        "ascii_row_count": 86292,
+        "fits_row_count": 86292,
+        "ascii_flag_distribution": {
+          "2": 86292
+        },
+        "fits_flag_distribution": {
+          "2": 86292
+        },
+        "flag_distributions_match": true,
+        "source_column_comparisons": {
+          "unix_time": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.0
+          },
+          "duration": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 5.91278075390278e-08
+          },
+          "count_x": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.0
+          },
+          "count_y": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.0
+          },
+          "latitude": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.8310546892053026e-06
+          },
+          "longitude": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.464843751364242e-05
+          },
+          "altitude_km": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.464843751364242e-05
+          },
+          "flag": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0
+          }
+        }
+      },
+      "derived_column_verification": {
+        "status": "checked",
+        "checks": {
+          "rate_x": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.029088316718116403
+          },
+          "rate_y": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.028925016697030514
+          },
+          "error_x": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": false,
+            "mismatch_count": 78724,
+            "maximum_absolute_difference": 2.7500605308742934,
+            "first_mismatches": [
+              {
+                "row": 0,
+                "ascii": 32.28945572746977,
+                "fits": 32.28643035888672
+              },
+              {
+                "row": 1,
+                "ascii": 32.11521083870358,
+                "fits": 32.118221282958984
+              },
+              {
+                "row": 2,
+                "ascii": 32.051224860887544,
+                "fits": 31.991296768188477
+              },
+              {
+                "row": 3,
+                "ascii": 31.01550473111859,
+                "fits": 31.071874618530273
+              },
+              {
+                "row": 4,
+                "ascii": 31.645327813516616,
+                "fits": 31.531232833862305
+              },
+              {
+                "row": 5,
+                "ascii": 32.08769007858321,
+                "fits": 32.20261764526367
+              },
+              {
+                "row": 6,
+                "ascii": 31.352573456971577,
+                "fits": 31.296873092651367
+              },
+              {
+                "row": 7,
+                "ascii": 31.194898390482845,
+                "fits": 31.195871353149414
+              },
+              {
+                "row": 8,
+                "ascii": 31.87632700666636,
+                "fits": 31.93225860595703
+              },
+              {
+                "row": 10,
+                "ascii": 31.88645002025913,
+                "fits": 31.884458541870117
+              }
+            ]
+          },
+          "error_y": {
+            "ascii_count": 86292,
+            "fits_count": 86292,
+            "same_length": true,
+            "match": false,
+            "mismatch_count": 78724,
+            "maximum_absolute_difference": 2.5822594041177354,
+            "first_mismatches": [
+              {
+                "row": 0,
+                "ascii": 32.30493114447492,
+                "fits": 32.301902770996094
+              },
+              {
+                "row": 1,
+                "ascii": 32.332522622670815,
+                "fits": 32.33555221557617
+              },
+              {
+                "row": 2,
+                "ascii": 31.98923017062057,
+                "fits": 31.92941665649414
+              },
+              {
+                "row": 3,
+                "ascii": 31.8803257541079,
+                "fits": 31.93826675415039
+              },
+              {
+                "row": 4,
+                "ascii": 31.567364335094076,
+                "fits": 31.453550338745117
+              },
+              {
+                "row": 5,
+                "ascii": 31.769982351693365,
+                "fits": 31.883771896362305
+              },
+              {
+                "row": 6,
+                "ascii": 31.034264974844223,
+                "fits": 30.9791316986084
+              },
+              {
+                "row": 7,
+                "ascii": 31.482120905578775,
+                "fits": 31.483104705810547
+              },
+              {
+                "row": 8,
+                "ascii": 31.6384998074297,
+                "fits": 31.694013595581055
+              },
+              {
+                "row": 10,
+                "ascii": 31.823681356989812,
+                "fits": 31.821693420410156
+              }
+            ]
+          },
+          "fractional_exposure": {
+            "summary": {
+              "count": 86292,
+              "minimum": 0.9765620231628418,
+              "maximum": 1.0225000381469727,
+              "mean": 1.0000336973213915,
+              "median": 1.0000629425048828,
+              "standard_deviation": 0.003919895059933547,
+              "first_five": [
+                1.0001879930496216,
+                0.9998120069503784,
+                1.003749966621399,
+                0.9963750243186951,
+                1.0072499513626099
+              ]
+            },
+            "note": "Profiled but not independently verified. The archive guide defines it as DURATION / TIMEDEL."
+          }
+        }
+      }
+    },
+    {
+      "requested_date": "20241201",
+      "urls": {
+        "ascii": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2024/CHD_241201.dat",
+        "fits": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2024/ccal_20241201_chd.lc.gz"
+      },
+      "status": "success",
+      "ascii_download": {
+        "http_status": 200,
+        "content_type": null,
+        "content_length": "7253400",
+        "last_modified": "Thu, 13 Feb 2025 20:52:01 GMT",
+        "etag": "\"6ead98-62e0c3ad4189e\"",
+        "final_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2024/CHD_241201.dat",
+        "download_bytes": 7253400,
+        "sha256": "f40180df77c3301068cb1e4bbcd60ad2b3e2084f74405a765426d5bd1784dcfb"
+      },
+      "fits_download": {
+        "http_status": 200,
+        "content_type": "application/x-gzip",
+        "content_length": "3500170",
+        "last_modified": "Thu, 27 Feb 2025 16:33:41 GMT",
+        "etag": "\"35688a-62f2240bafe66\"",
+        "final_url": "https://data.darts.isas.jaxa.jp/pub/calet/cal-v1.1/CHD/level1.1/obs/2024/ccal_20241201_chd.lc.gz",
+        "download_bytes": 3500170,
+        "sha256": "ea101c0a40aac07600c90afe092456924074d68903fc6493923251d344ac7d4c",
+        "uncompressed_bytes": 5365440,
+        "uncompressed_sha256": "134ee328ab92cff1c713c0d432da08938b2dae703c8faed23d62cc9cb318e441"
+      },
+      "ascii_row_count": 86350,
+      "ascii_skipped_lines": 0,
+      "ascii_comments": [],
+      "ascii_flag_distribution": {
+        "2": 86350
+      },
+      "ascii_time_range_unix": {
+        "start": 1733011215.7005625,
+        "end": 1733097614.1815
+      },
+      "fits": {
+        "hdu_count": 2,
+        "table_hdu_index": 1,
+        "table_hdu_name": "CCAL_CHD",
+        "row_count": 86350,
+        "primary_header": {
+          "TELESCOP": "CALET",
+          "INSTRUME": "CCAL",
+          "DETNAM": "CHD",
+          "OBS_ID": "20241201",
+          "DATE-OBS": "2024-12-01T00:00:14",
+          "DATE-END": "2024-12-02T00:00:14",
+          "ORIGIN": "JAXA, WCOC",
+          "CREATOR": "chdfitscurve_v4.pl",
+          "DATE": "2025-02-27T16:33:41",
+          "CHECKSUM": "PqrbQnoaPnoaPnoa",
+          "DATASUM": "         0",
+          "TIMESYS": null,
+          "TIMEUNIT": null,
+          "TIMEPIXR": null,
+          "CLOCKAPP": null,
+          "TIMEDEL": null,
+          "TELAPSE": null,
+          "ONTIME": null,
+          "EXPOSURE": null,
+          "DEADAPP": null,
+          "HDUCLASS": null,
+          "HDUCLAS1": null,
+          "PROCVER": null,
+          "CALDBVER": null,
+          "SEQPNUM": null
+        },
+        "extension_header": {
+          "TELESCOP": "CALET",
+          "INSTRUME": "CCAL",
+          "DETNAM": "CHD",
+          "OBS_ID": "20241201",
+          "DATE-OBS": "2024-12-01T00:00:14",
+          "DATE-END": "2024-12-02T00:00:14",
+          "ORIGIN": "JAXA, WCOC",
+          "CREATOR": "chdfitscurve_v4.pl",
+          "DATE": "2025-02-27T16:33:41",
+          "CHECKSUM": "HaWjHUWjHZWjHZWj",
+          "DATASUM": "2571978149",
+          "TIMESYS": "TT",
+          "TIMEUNIT": "s",
+          "TIMEPIXR": 1,
+          "CLOCKAPP": false,
+          "TIMEDEL": 1.0,
+          "TELAPSE": 86401.4809374809,
+          "ONTIME": null,
+          "EXPOSURE": 86362.8495625018,
+          "DEADAPP": false,
+          "HDUCLASS": "OGIP",
+          "HDUCLAS1": "LIGHTCURVE",
+          "PROCVER": null,
+          "CALDBVER": null,
+          "SEQPNUM": null
+        },
+        "column_metadata": [
+          {
+            "name": "TIME",
+            "format": "D",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "UNIXTIME",
+            "format": "D",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "DURATION",
+            "format": "E",
+            "unit": "s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "COUNT_CHDX",
+            "format": "J",
+            "unit": "count",
+            "null": -1,
+            "dim": null
+          },
+          {
+            "name": "COUNT_CHDY",
+            "format": "J",
+            "unit": "count",
+            "null": -1,
+            "dim": null
+          },
+          {
+            "name": "RATE_CHDX",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "RATE_CHDY",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ERROR_CHDX",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ERROR_CHDY",
+            "format": "E",
+            "unit": "count/s",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "FRACEXP",
+            "format": "E",
+            "unit": null,
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "LATITUDE",
+            "format": "E",
+            "unit": "deg",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "LONGITUDE",
+            "format": "E",
+            "unit": "deg",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "ALTITUDE",
+            "format": "E",
+            "unit": "km",
+            "null": null,
+            "dim": null
+          },
+          {
+            "name": "FLAG",
+            "format": "I",
+            "unit": null,
+            "null": -1,
+            "dim": null
+          }
+        ],
+        "source_column_mapping": {
+          "unix_time": "UNIXTIME",
+          "duration": "DURATION",
+          "count_x": "COUNT_CHDX",
+          "count_y": "COUNT_CHDY",
+          "latitude": "LATITUDE",
+          "longitude": "LONGITUDE",
+          "altitude_km": "ALTITUDE",
+          "flag": "FLAG"
+        },
+        "derived_column_mapping": {
+          "rate_x": "RATE_CHDX",
+          "rate_y": "RATE_CHDY",
+          "error_x": "ERROR_CHDX",
+          "error_y": "ERROR_CHDY",
+          "fractional_exposure": "FRACEXP"
+        },
+        "missing_source_columns": [],
+        "flag_distribution": {
+          "2": 86350
+        },
+        "numeric_profiles": {
+          "unix_time": {
+            "count": 86350,
+            "minimum": 1733011215.7005625,
+            "maximum": 1733097614.1815,
+            "mean": 1733054416.6561227,
+            "median": 1733054415.8695002,
+            "standard_deviation": 24942.140061150625,
+            "first_five": [
+              1733011215.7005625,
+              1733011216.7005937,
+              1733011217.6990938,
+              1733011218.6990938,
+              1733011219.698875
+            ]
+          },
+          "duration": {
+            "count": 86350,
+            "minimum": 0.9526249766349792,
+            "maximum": 10.989375114440918,
+            "mean": 1.0001488066423678,
+            "median": 1.0000624656677246,
+            "standard_deviation": 0.034208530904420234,
+            "first_five": [
+              1.003749966621399,
+              0.9963124990463257,
+              1.0006874799728394,
+              0.9993125200271606,
+              1.000249981880188
+            ]
+          },
+          "count_x": {
+            "count": 86350,
+            "minimum": 313.0,
+            "maximum": 296364.0,
+            "mean": 4230.6826172553565,
+            "median": 891.0,
+            "standard_deviation": 21686.161863535526,
+            "first_five": [
+              443.0,
+              426.0,
+              429.0,
+              448.0,
+              395.0
+            ]
+          },
+          "count_y": {
+            "count": 86350,
+            "minimum": 315.0,
+            "maximum": 270183.0,
+            "mean": 3552.802628836132,
+            "median": 886.0,
+            "standard_deviation": 19181.168058573683,
+            "first_five": [
+              423.0,
+              417.0,
+              438.0,
+              437.0,
+              410.0
+            ]
+          },
+          "latitude": {
+            "count": 86350,
+            "minimum": -51.790000915527344,
+            "maximum": 51.79999923706055,
+            "mean": 0.9657650207936522,
+            "median": 1.9199999570846558,
+            "standard_deviation": 35.207378646785465,
+            "first_five": [
+              -11.9399995803833,
+              -11.890000343322754,
+              -11.84000015258789,
+              -11.789999961853027,
+              -11.739999771118164
+            ]
+          },
+          "longitude": {
+            "count": 86350,
+            "minimum": 0.009999999776482582,
+            "maximum": 360.0,
+            "mean": 180.87408360508675,
+            "median": 181.2899932861328,
+            "standard_deviation": 102.8486898808688,
+            "first_five": [
+              128.99000549316406,
+              129.02000427246094,
+              129.05999755859375,
+              129.10000610351562,
+              129.13999938964844
+            ]
+          },
+          "altitude_km": {
+            "count": 86350,
+            "minimum": 415.3999938964844,
+            "maximum": 430.010009765625,
+            "mean": 422.7311063892605,
+            "median": 422.75,
+            "standard_deviation": 4.2181414164969,
+            "first_five": [
+              417.0899963378906,
+              417.0799865722656,
+              417.07000732421875,
+              417.05999755859375,
+              417.05999755859375
+            ]
+          },
+          "rate_x": {
+            "count": 86350,
+            "minimum": 312.82403564453125,
+            "maximum": 296372.34375,
+            "mean": 4230.536964528007,
+            "median": 891.6902770996094,
+            "standard_deviation": 21685.723493186302,
+            "first_five": [
+              441.344970703125,
+              427.5766906738281,
+              428.70526123046875,
+              448.3081970214844,
+              394.9012756347656
+            ]
+          },
+          "rate_y": {
+            "count": 86350,
+            "minimum": 314.9409484863281,
+            "maximum": 270224.78125,
+            "mean": 3552.6767461691693,
+            "median": 885.2881469726562,
+            "standard_deviation": 19180.780727736423,
+            "first_five": [
+              421.419677734375,
+              418.5433654785156,
+              437.6990966796875,
+              437.3006591796875,
+              409.89752197265625
+            ]
+          },
+          "error_x": {
+            "count": 86350,
+            "minimum": 1.850985050201416,
+            "maximum": 546.3815307617188,
+            "mean": 40.2022869028214,
+            "median": 29.860275268554688,
+            "standard_deviation": 51.12950272009678,
+            "first_five": [
+              20.929725646972656,
+              20.754459381103516,
+              20.69097328186035,
+              21.187856674194336,
+              19.867155075073242
+            ]
+          },
+          "error_y": {
+            "count": 86350,
+            "minimum": 1.842826008796692,
+            "maximum": 522.2468872070312,
+            "mean": 38.08122518347396,
+            "median": 29.762852668762207,
+            "standard_deviation": 45.85227485319541,
+            "first_five": [
+              20.451814651489258,
+              20.5340518951416,
+              20.906885147094727,
+              20.92612075805664,
+              20.24086570739746
+            ]
+          },
+          "fractional_exposure": {
+            "count": 86350,
+            "minimum": 0.9526249766349792,
+            "maximum": 10.989375114440918,
+            "mean": 1.0001488808661994,
+            "median": 1.0000629425048828,
+            "standard_deviation": 0.03420852995970262,
+            "first_five": [
+              1.003749966621399,
+              0.9963129758834839,
+              1.0006870031356812,
+              0.9993129968643188,
+              1.000249981880188
+            ]
+          }
+        },
+        "checksum_results": [
+          {
+            "hdu_index": 0,
+            "name": "PRIMARY",
+            "verify_checksum": 1,
+            "verify_datasum": 1,
+            "has_checksum": true,
+            "has_datasum": true
+          },
+          {
+            "hdu_index": 1,
+            "name": "CCAL_CHD",
+            "verify_checksum": 1,
+            "verify_datasum": 1,
+            "has_checksum": true,
+            "has_datasum": true
+          }
+        ]
+      },
+      "ascii_fits_comparison": {
+        "all_source_columns_match": true,
+        "ascii_row_count": 86350,
+        "fits_row_count": 86350,
+        "ascii_flag_distribution": {
+          "2": 86350
+        },
+        "fits_flag_distribution": {
+          "2": 86350
+        },
+        "flag_distributions_match": true,
+        "source_column_comparisons": {
+          "unix_time": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.0
+          },
+          "duration": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.1444091718715299e-07
+          },
+          "count_x": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.0
+          },
+          "count_y": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.0
+          },
+          "latitude": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.8310546892053026e-06
+          },
+          "longitude": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.464843751364242e-05
+          },
+          "altitude_km": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 1.464843751364242e-05
+          },
+          "flag": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0
+          }
+        }
+      },
+      "derived_column_verification": {
+        "status": "checked",
+        "checks": {
+          "rate_x": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.02978504146449268
+          },
+          "rate_y": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": true,
+            "mismatch_count": 0,
+            "maximum_absolute_difference": 0.028339665092062205
+          },
+          "error_x": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": false,
+            "mismatch_count": 78598,
+            "maximum_absolute_difference": 4.285073275928752,
+            "first_mismatches": [
+              {
+                "row": 0,
+                "ascii": 20.968932383325345,
+                "fits": 20.929725646972656
+              },
+              {
+                "row": 1,
+                "ascii": 20.716158294015948,
+                "fits": 20.754459381103516
+              },
+              {
+                "row": 2,
+                "ascii": 20.6980856578421,
+                "fits": 20.69097328186035
+              },
+              {
+                "row": 3,
+                "ascii": 21.180571707378835,
+                "fits": 21.187856674194336
+              },
+              {
+                "row": 4,
+                "ascii": 19.869639864419824,
+                "fits": 19.867155075073242
+              },
+              {
+                "row": 5,
+                "ascii": 21.188296559324566,
+                "fits": 21.187633514404297
+              },
+              {
+                "row": 6,
+                "ascii": 20.05119136196466,
+                "fits": 20.051816940307617
+              },
+              {
+                "row": 7,
+                "ascii": 20.770330504575377,
+                "fits": 20.763193130493164
+              },
+              {
+                "row": 8,
+                "ascii": 20.920235246532773,
+                "fits": 20.928085327148438
+              },
+              {
+                "row": 9,
+                "ascii": 20.31859136760573,
+                "fits": 20.316686630249023
+              }
+            ]
+          },
+          "error_y": {
+            "ascii_count": 86350,
+            "fits_count": 86350,
+            "same_length": true,
+            "match": false,
+            "mismatch_count": 78598,
+            "maximum_absolute_difference": 4.266183217921623,
+            "first_mismatches": [
+              {
+                "row": 0,
+                "ascii": 20.490126510719694,
+                "fits": 20.451814651489258
+              },
+              {
+                "row": 1,
+                "ascii": 20.49615745683086,
+                "fits": 20.5340518951416
+              },
+              {
+                "row": 2,
+                "ascii": 20.91407153112817,
+                "fits": 20.906885147094727
+              },
+              {
+                "row": 3,
+                "ascii": 20.918926303253663,
+                "fits": 20.92612075805664
+              },
+              {
+                "row": 4,
+                "ascii": 20.243396249060858,
+                "fits": 20.24086570739746
+              },
+              {
+                "row": 5,
+                "ascii": 20.85535087119641,
+                "fits": 20.854698181152344
+              },
+              {
+                "row": 6,
+                "ascii": 20.20027290428943,
+                "fits": 20.200904846191406
+              },
+              {
+                "row": 7,
+                "ascii": 20.74627684218671,
+                "fits": 20.73914909362793
+              },
+              {
+                "row": 8,
+                "ascii": 20.7278611818163,
+                "fits": 20.735637664794922
+              },
+              {
+                "row": 9,
+                "ascii": 19.82051093445949,
+                "fits": 19.818653106689453
+              }
+            ]
+          },
+          "fractional_exposure": {
+            "summary": {
+              "count": 86350,
+              "minimum": 0.9526249766349792,
+              "maximum": 10.989375114440918,
+              "mean": 1.0001488808661994,
+              "median": 1.0000629425048828,
+              "standard_deviation": 0.03420852995970262,
+              "first_five": [
+                1.003749966621399,
+                0.9963129758834839,
+                1.0006870031356812,
+                0.9993129968643188,
+                1.000249981880188
+              ]
+            },
+            "note": "Profiled but not independently verified. The archive guide defines it as DURATION / TIMEDEL."
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "requested_dates": 3,
+    "successful_dates": 3,
+    "failed_dates": 0,
+    "all_ascii_fits_source_columns_match": false,
+    "all_flag_distributions_match": false
+  }
+}
