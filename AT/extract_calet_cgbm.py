@@ -333,7 +333,13 @@ def unique_urls(urls):
     return result
 
 
-def retrieve_media(detail_url: str, detail_html: str, trigger_id: str):
+
+def retrieve_media(
+    detail_url: str,
+    detail_html: str,
+    trigger_id: str,
+    download_images: bool = False,
+):
     parser = LinkParser()
     parser.feed(detail_html)
 
@@ -351,7 +357,6 @@ def retrieve_media(detail_url: str, detail_html: str, trigger_id: str):
     for url in urls:
         kind = classify_media(url)
 
-        # Ignore navigation and links that are not useful data products.
         if kind == "other":
             continue
 
@@ -362,32 +367,40 @@ def retrieve_media(detail_url: str, detail_html: str, trigger_id: str):
             "type": kind,
             "source_url": url,
             "filename": filename,
-            "local_path": str(destination).replace("\\", "/"),
-            "download_status": "pending",
+            "download_status": "not_requested",
             "bytes": None,
         }
 
-        try:
-            data = fetch_bytes(url)
-            destination.write_bytes(data)
+        # ASCII data are always downloaded.
+        should_download = (
+            kind == "ascii_lightcurve"
+            or (kind == "lightcurve_image" and download_images)
+        )
 
-            item["download_status"] = "downloaded"
-            item["bytes"] = len(data)
+        if should_download:
+            try:
+                data = fetch_bytes(url)
+                destination.write_bytes(data)
 
-        except Exception as exc:
-            item["download_status"] = "failed"
-            item["error"] = str(exc)
-            errors.append({
-                "url": url,
-                "error": str(exc),
-            })
+                item["local_path"] = str(destination).replace("\\", "/")
+                item["download_status"] = "downloaded"
+                item["bytes"] = len(data)
+
+            except Exception as exc:
+                item["download_status"] = "failed"
+                item["error"] = str(exc)
+
+                errors.append({
+                    "url": url,
+                    "error": str(exc),
+                })
 
         media.append(item)
 
-        # Avoid hammering the source server.
-        time.sleep(0.15)
+        time.sleep(0.1)
 
     return media, errors
+
 
 
 def check_ground_notice(trigger_id: str):
@@ -522,7 +535,8 @@ def make_record(event, notice_fields, detail_metadata, media, ground):
     }
 
 
-def process_event(event):
+
+def process_event(event, download_images=False):
     trigger_id = event["trigger_id"]
     errors = []
 
@@ -558,6 +572,7 @@ def process_event(event):
                 detail_url,
                 detail_html,
                 trigger_id,
+                download_images=download_images,
             )
 
             for error in media_errors:
@@ -601,7 +616,11 @@ def process_event(event):
         "notice_retrieved": bool(notice_fields),
         "detail_page_retrieved": bool(detail_metadata),
         "ground_notice_available": ground["available"],
+
+        # Total source media references discovered.
         "media_count": len(media),
+
+        # Actual download results.
         "media_downloaded": sum(
             item["download_status"] == "downloaded"
             for item in media
@@ -610,8 +629,36 @@ def process_event(event):
             item["download_status"] == "failed"
             for item in media
         ),
+        "media_not_requested": sum(
+            item["download_status"] == "not_requested"
+            for item in media
+        ),
+
+        # Download breakdown by media type.
+        "ascii_downloaded": sum(
+            item["type"] == "ascii_lightcurve"
+            and item["download_status"] == "downloaded"
+            for item in media
+        ),
+        "ascii_failed": sum(
+            item["type"] == "ascii_lightcurve"
+            and item["download_status"] == "failed"
+            for item in media
+        ),
+        "images_downloaded": sum(
+            item["type"] == "lightcurve_image"
+            and item["download_status"] == "downloaded"
+            for item in media
+        ),
+        "images_not_requested": sum(
+            item["type"] == "lightcurve_image"
+            and item["download_status"] == "not_requested"
+            for item in media
+        ),
+
         "errors": errors,
     }
+
 
 
 def main():
@@ -627,6 +674,11 @@ def main():
         type=float,
         default=0.2,
         help="Delay between requests in seconds.",
+    )
+    parser.add_argument(
+    "--download-images",
+    action="store_true",
+    help="Download lightcurve images as well as ASCII data.",
     )
     args = parser.parse_args()
 
@@ -673,7 +725,10 @@ def main():
         )
 
         try:
-            record, event_report = process_event(event)
+            record, event_report = process_event(
+                event,
+                download_images=args.download_images,
+            )
             records.append(record)
             report["records"].append(event_report)
             report["events_processed"] += 1
