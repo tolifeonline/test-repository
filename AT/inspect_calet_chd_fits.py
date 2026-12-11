@@ -1,6 +1,8 @@
 
 #!/usr/bin/env python3
 """
+import gzip
+
 Inspect CALET CHD Level 1.1 v1.1 FITS files against their
 corresponding original DARTS ASCII files.
 
@@ -469,6 +471,38 @@ def verify_derived_columns(
     }
 
 
+
+def decompress_fits_payload(payload: bytes) -> bytes:
+    """Decompress a gzip FITS file and validate its FITS signature."""
+
+    if payload.startswith(b"\x1f\x8b"):
+        try:
+            decompressed = gzip.decompress(payload)
+        except gzip.BadGzipFile as exc:
+            raise ValueError(
+                f"Downloaded file has a gzip signature but is invalid: {exc}"
+            ) from exc
+        except EOFError as exc:
+            raise ValueError(
+                f"Downloaded gzip file is incomplete: {exc}"
+            ) from exc
+    else:
+        decompressed = payload
+
+    if not decompressed.startswith(b"SIMPLE  ="):
+        preview = decompressed[:200].decode(
+            "ascii", errors="replace"
+        )
+
+        raise ValueError(
+            "Downloaded content is neither a recognised gzip-compressed "
+            "FITS file nor an uncompressed FITS file. "
+            f"First 200 bytes: {preview!r}"
+        )
+
+    return decompressed
+
+
 def inspect_fits(payload: bytes) -> dict[str, Any]:
     with fits.open(
         BytesIO(payload),
@@ -595,10 +629,15 @@ def inspect_date(date: str) -> dict[str, Any]:
     try:
         ascii_payload, ascii_download = download(urls["ascii"])
         fits_payload, fits_download = download(urls["fits"])
-
+        
         ascii_data = parse_ascii(ascii_payload)
-        fits_report = inspect_fits(fits_payload)
-
+        
+        fits_uncompressed = decompress_fits_payload(fits_payload)
+        
+        fits_download["uncompressed_bytes"] = len(fits_uncompressed)
+        fits_download["uncompressed_sha256"] = sha256(fits_uncompressed)
+        
+        fits_report = inspect_fits(fits_uncompressed)
         comparison = compare_ascii_to_fits(
             ascii_data,
             fits_report,
