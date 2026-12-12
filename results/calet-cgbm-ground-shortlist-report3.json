@@ -1,0 +1,1126 @@
+{
+  "source": "https://cgbm.calet.jp/cgbm_trigger/ground/",
+  "discovery_mode": "latest_ground_archive_entries",
+  "input_file": "results/calet-cgbm-samples2.json",
+  "requested_limit": 20,
+  "retrieved_at_utc": "2026-12-12T13:00:39.974387+00:00",
+  "flight_candidate_count": 10,
+  "ground_archive_event_count": 460,
+  "selected_ground_event_count": 20,
+  "flight_metadata_match_count": 0,
+  "shortlist_count": 20,
+  "ground_pages_retrieved": 20,
+  "ground_images_downloaded": 80,
+  "ground_ascii_downloaded": 0,
+  "flight_ascii_downloaded": 19,
+  "media_failed": 1,
+  "records": [
+    {
+      "trigger_id": "1477272361",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1477272361/cgbmqldata_1477272361.txt",
+          "filename": "cgbmqldata_1477272361.txt",
+          "download_status": "downloaded",
+          "bytes": 240785,
+          "local_path": "results/calet-cgbm-ground/1477272361/cgbmqldata_1477272361.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png",
+          "filename": "GRB261029A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 116704,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png",
+          "filename": "GRB261029A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 117802,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png",
+          "filename": "GRB261029A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 118496,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png",
+          "filename": "GRB261029A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 62218,
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1474106408",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1474106408/cgbmqldata_1474106408.txt",
+          "filename": "cgbmqldata_1474106408.txt",
+          "download_status": "downloaded",
+          "bytes": 239524,
+          "local_path": "results/calet-cgbm-ground/1474106408/cgbmqldata_1474106408.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_hxm1_02bins.png",
+          "filename": "GRB260922A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 85813,
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_hxm2_02bins.png",
+          "filename": "GRB260922A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 87418,
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_sgm_02bins.png",
+          "filename": "GRB260922A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 90849,
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_sgm_t90_02bins.png",
+          "filename": "GRB260922A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 47537,
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1470192693",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1470192693/cgbmqldata_1470192693.txt",
+          "filename": "cgbmqldata_1470192693.txt",
+          "download_status": "downloaded",
+          "bytes": 263019,
+          "local_path": "results/calet-cgbm-ground/1470192693/cgbmqldata_1470192693.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_hxm1_04bins.png",
+          "filename": "GRB260808A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 107455,
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_hxm2_04bins.png",
+          "filename": "GRB260808A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 109338,
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_sgm_04bins.png",
+          "filename": "GRB260808A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 112176,
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_sgm_t90_04bins.png",
+          "filename": "GRB260808A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 56233,
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1470036404",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1470036404/cgbmqldata_1470036404.txt",
+          "filename": "cgbmqldata_1470036404.txt",
+          "download_status": "downloaded",
+          "bytes": 193598,
+          "local_path": "results/calet-cgbm-ground/1470036404/cgbmqldata_1470036404.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_hxm1_04bins.png",
+          "filename": "GRB260806A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 116635,
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_hxm2_04bins.png",
+          "filename": "GRB260806A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 116700,
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_sgm_04bins.png",
+          "filename": "GRB260806A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 119779,
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_sgm_t90_04bins.png",
+          "filename": "GRB260806A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 62970,
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1469950046",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1469950046/cgbmqldata_1469950046.txt",
+          "filename": "cgbmqldata_1469950046.txt",
+          "download_status": "downloaded",
+          "bytes": 268916,
+          "local_path": "results/calet-cgbm-ground/1469950046/cgbmqldata_1469950046.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_hxm1_02bins.png",
+          "filename": "GRB260805C_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 118017,
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_hxm2_02bins.png",
+          "filename": "GRB260805C_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 118001,
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_sgm_02bins.png",
+          "filename": "GRB260805C_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 118799,
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_sgm_t90_02bins.png",
+          "filename": "GRB260805C_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 61481,
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_sgm_t90_02bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1469848033",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1469848033/cgbmqldata_1469848033.txt",
+          "filename": "cgbmqldata_1469848033.txt",
+          "download_status": "downloaded",
+          "bytes": 270954,
+          "local_path": "results/calet-cgbm-ground/1469848033/cgbmqldata_1469848033.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_hxm1_04bins.png",
+          "filename": "GRB260804A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 110768,
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_hxm2_04bins.png",
+          "filename": "GRB260804A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 111212,
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_sgm_04bins.png",
+          "filename": "GRB260804A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 112833,
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_sgm_t90_04bins.png",
+          "filename": "GRB260804A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 53721,
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1469452426",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1469452426/cgbmqldata_1469452426.txt",
+          "filename": "cgbmqldata_1469452426.txt",
+          "download_status": "downloaded",
+          "bytes": 272596,
+          "local_path": "results/calet-cgbm-ground/1469452426/cgbmqldata_1469452426.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_hxm1_02bins.png",
+          "filename": "GRB260730B_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 91107,
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_hxm2_02bins.png",
+          "filename": "GRB260730B_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 92179,
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_sgm_02bins.png",
+          "filename": "GRB260730B_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 94925,
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_sgm_t90_02bins.png",
+          "filename": "GRB260730B_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 54328,
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_sgm_t90_02bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1466559961",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1466559961/cgbmqldata_1466559961.txt",
+          "filename": "cgbmqldata_1466559961.txt",
+          "download_status": "downloaded",
+          "bytes": 275300,
+          "local_path": "results/calet-cgbm-ground/1466559961/cgbmqldata_1466559961.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_hxm1_08bins.png",
+          "filename": "GRB260627A_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 88425,
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_hxm2_08bins.png",
+          "filename": "GRB260627A_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 89451,
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_sgm_08bins.png",
+          "filename": "GRB260627A_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 91173,
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_sgm_t90_08bins.png",
+          "filename": "GRB260627A_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 47062,
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_sgm_t90_08bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1465767277",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1465767277/cgbmqldata_1465767277.txt",
+          "filename": "cgbmqldata_1465767277.txt",
+          "download_status": "downloaded",
+          "bytes": 262702,
+          "local_path": "results/calet-cgbm-ground/1465767277/cgbmqldata_1465767277.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_hxm1_0005ms.png",
+          "filename": "GRB260617A_gcn_lc_hxm1_0005ms.png",
+          "download_status": "downloaded",
+          "bytes": 72525,
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_hxm1_0005ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_hxm2_0005ms.png",
+          "filename": "GRB260617A_gcn_lc_hxm2_0005ms.png",
+          "download_status": "downloaded",
+          "bytes": 72360,
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_hxm2_0005ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_sgm_0005ms.png",
+          "filename": "GRB260617A_gcn_lc_sgm_0005ms.png",
+          "download_status": "downloaded",
+          "bytes": 77806,
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_sgm_0005ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_t90_sgm_0000ms.png",
+          "filename": "GRB260617A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "bytes": 51271,
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1465628601",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1465628601/cgbmqldata_1465628601.txt",
+          "filename": "cgbmqldata_1465628601.txt",
+          "download_status": "downloaded",
+          "bytes": 235980,
+          "local_path": "results/calet-cgbm-ground/1465628601/cgbmqldata_1465628601.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_hxm1_08bins.png",
+          "filename": "GRB260616B_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 76077,
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_hxm2_08bins.png",
+          "filename": "GRB260616B_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 76363,
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_sgm_08bins.png",
+          "filename": "GRB260616B_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 79886,
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_sgm_t90_08bins.png",
+          "filename": "GRB260616B_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 41987,
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_sgm_t90_08bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1465248636",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1465248636/cgbmqldata_1465248636.txt",
+          "filename": "cgbmqldata_1465248636.txt",
+          "download_status": "downloaded",
+          "bytes": 60931,
+          "local_path": "results/calet-cgbm-ground/1465248636/cgbmqldata_1465248636.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_hxm1_04bins.png",
+          "filename": "GRB260611B_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 113650,
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_hxm2_04bins.png",
+          "filename": "GRB260611B_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 114458,
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_sgm_04bins.png",
+          "filename": "GRB260611B_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 115025,
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_sgm_t90_04bins.png",
+          "filename": "GRB260611B_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 59609,
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_sgm_t90_04bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1464376270",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1464376270/cgbmqldata_1464376270.txt",
+          "filename": "cgbmqldata_1464376270.txt",
+          "download_status": "downloaded",
+          "bytes": 230615,
+          "local_path": "results/calet-cgbm-ground/1464376270/cgbmqldata_1464376270.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_hxm1_08bins.png",
+          "filename": "GRB260601B_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 113494,
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_hxm2_08bins.png",
+          "filename": "GRB260601B_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 112715,
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_sgm_08bins.png",
+          "filename": "GRB260601B_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 113486,
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_sgm_t90_08bins.png",
+          "filename": "GRB260601B_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 60925,
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_sgm_t90_08bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1464346716",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1464346716/cgbmqldata_1464346716.txt",
+          "filename": "cgbmqldata_1464346716.txt",
+          "download_status": "downloaded",
+          "bytes": 234330,
+          "local_path": "results/calet-cgbm-ground/1464346716/cgbmqldata_1464346716.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_hxm1_0005ms.png",
+          "filename": "GRB260601A_gcn_lc_hxm1_0005ms.png",
+          "download_status": "downloaded",
+          "bytes": 73703,
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_hxm1_0005ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_hxm2_0005ms.png",
+          "filename": "GRB260601A_gcn_lc_hxm2_0005ms.png",
+          "download_status": "downloaded",
+          "bytes": 76583,
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_hxm2_0005ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_sgm_0005ms.png",
+          "filename": "GRB260601A_gcn_lc_sgm_0005ms.png",
+          "download_status": "downloaded",
+          "bytes": 73525,
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_sgm_0005ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_t90_sgm_0000ms.png",
+          "filename": "GRB260601A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "bytes": 49758,
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1463897683",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1463897683/cgbmqldata_1463897683.txt",
+          "filename": "cgbmqldata_1463897683.txt",
+          "download_status": "downloaded",
+          "bytes": 222579,
+          "local_path": "results/calet-cgbm-ground/1463897683/cgbmqldata_1463897683.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_hxm1_0010ms.png",
+          "filename": "GRB260527A_gcn_lc_hxm1_0010ms.png",
+          "download_status": "downloaded",
+          "bytes": 75660,
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_hxm1_0010ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_hxm2_0010ms.png",
+          "filename": "GRB260527A_gcn_lc_hxm2_0010ms.png",
+          "download_status": "downloaded",
+          "bytes": 78837,
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_hxm2_0010ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_sgm_0010ms.png",
+          "filename": "GRB260527A_gcn_lc_sgm_0010ms.png",
+          "download_status": "downloaded",
+          "bytes": 81477,
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_sgm_0010ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_t90_sgm_0000ms.png",
+          "filename": "GRB260527A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "bytes": 47769,
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1462468483",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1462468483/cgbmqldata_1462468483.txt",
+          "filename": "cgbmqldata_1462468483.txt",
+          "download_status": "downloaded",
+          "bytes": 228633,
+          "local_path": "results/calet-cgbm-ground/1462468483/cgbmqldata_1462468483.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_hxm1_08bins.png",
+          "filename": "GRB260510C_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 117766,
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_hxm2_08bins.png",
+          "filename": "GRB260510C_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 116358,
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_sgm_08bins.png",
+          "filename": "GRB260510C_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 117363,
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_sgm_t90_08bins.png",
+          "filename": "GRB260510C_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "bytes": 55887,
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_sgm_t90_08bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1462084082",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 0,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 1,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1462084082/cgbmqldata_1462084082.txt",
+          "filename": "cgbmqldata_1462084082.txt",
+          "download_status": "failed",
+          "bytes": null,
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_hxm1_0050ms.png",
+          "filename": "GRB260506A_gcn_lc_hxm1_0050ms.png",
+          "download_status": "downloaded",
+          "bytes": 73435,
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_hxm1_0050ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_hxm2_0050ms.png",
+          "filename": "GRB260506A_gcn_lc_hxm2_0050ms.png",
+          "download_status": "downloaded",
+          "bytes": 72825,
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_hxm2_0050ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_sgm_0050ms.png",
+          "filename": "GRB260506A_gcn_lc_sgm_0050ms.png",
+          "download_status": "downloaded",
+          "bytes": 78363,
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_sgm_0050ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_t90_sgm_0000ms.png",
+          "filename": "GRB260506A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "bytes": 43925,
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ],
+      "errors": [
+        {
+          "url": "https://cgbm.calet.jp/cgbm_trigger/flight/1462084082/cgbmqldata_1462084082.txt",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "trigger_id": "1460263432",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1460263432/cgbmqldata_1460263432.txt",
+          "filename": "cgbmqldata_1460263432.txt",
+          "download_status": "downloaded",
+          "bytes": 230786,
+          "local_path": "results/calet-cgbm-ground/1460263432/cgbmqldata_1460263432.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_hxm1_02bins.png",
+          "filename": "GRB260415A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 92439,
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_hxm2_02bins.png",
+          "filename": "GRB260415A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 93664,
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_sgm_02bins.png",
+          "filename": "GRB260415A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 94366,
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_sgm_t90_02bins.png",
+          "filename": "GRB260415A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "bytes": 53682,
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1460255329",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1460255329/cgbmqldata_1460255329.txt",
+          "filename": "cgbmqldata_1460255329.txt",
+          "download_status": "downloaded",
+          "bytes": 231072,
+          "local_path": "results/calet-cgbm-ground/1460255329/cgbmqldata_1460255329.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_hxm1_04bins.png",
+          "filename": "GRB260415B_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 117489,
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_hxm2_04bins.png",
+          "filename": "GRB260415B_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 120076,
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_sgm_04bins.png",
+          "filename": "GRB260415B_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 118761,
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_sgm_t90_04bins.png",
+          "filename": "GRB260415B_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 61356,
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_sgm_t90_04bins.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1459839839",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1459839839/cgbmqldata_1459839839.txt",
+          "filename": "cgbmqldata_1459839839.txt",
+          "download_status": "downloaded",
+          "bytes": 229251,
+          "local_path": "results/calet-cgbm-ground/1459839839/cgbmqldata_1459839839.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_hxm1_0010ms.png",
+          "filename": "GRB260410A_gcn_lc_hxm1_0010ms.png",
+          "download_status": "downloaded",
+          "bytes": 75796,
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_hxm1_0010ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_hxm2_0010ms.png",
+          "filename": "GRB260410A_gcn_lc_hxm2_0010ms.png",
+          "download_status": "downloaded",
+          "bytes": 77242,
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_hxm2_0010ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_sgm_0010ms.png",
+          "filename": "GRB260410A_gcn_lc_sgm_0010ms.png",
+          "download_status": "downloaded",
+          "bytes": 82637,
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_sgm_0010ms.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_t90_sgm_0000ms.png",
+          "filename": "GRB260410A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "bytes": 49372,
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "trigger_id": "1459588274",
+      "test_mode": false,
+      "flight_match_found": false,
+      "ground_page_retrieved": true,
+      "media_count": 5,
+      "ground_images_downloaded": 4,
+      "ground_ascii_downloaded": 0,
+      "flight_ascii_downloaded": 1,
+      "generic_ascii_downloaded": 0,
+      "media_failed": 0,
+      "media": [
+        {
+          "type": "flight_ascii_lightcurve",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1459588274/cgbmqldata_1459588274.txt",
+          "filename": "cgbmqldata_1459588274.txt",
+          "download_status": "downloaded",
+          "bytes": 232851,
+          "local_path": "results/calet-cgbm-ground/1459588274/cgbmqldata_1459588274.txt"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_hxm1_04bins.png",
+          "filename": "GRB260407A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 106454,
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_hxm2_04bins.png",
+          "filename": "GRB260407A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 107718,
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_sgm_04bins.png",
+          "filename": "GRB260407A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 110408,
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "type": "ground_lightcurve_image",
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_sgm_t90_04bins.png",
+          "filename": "GRB260407A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "bytes": 54625,
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "completed_at_utc": "2026-12-12T13:02:42.841801+00:00"
+}
