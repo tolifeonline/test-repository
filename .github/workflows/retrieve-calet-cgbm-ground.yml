@@ -1,4 +1,5 @@
 
+
 name: Retrieve CALET CGBM Ground Products
 
 on:
@@ -25,18 +26,18 @@ jobs:
         run: |
           python -m py_compile AT/retrieve_calet_cgbm_ground.py
 
-      - name: Match flight candidates and retrieve ground products
+      - name: Retrieve latest ground-archive events
         run: |
           python AT/retrieve_calet_cgbm_ground.py \
             --input results/calet-cgbm-samples2.json \
-            --delay 0.2 \
-            --test-trigger-id 1477272361
+            --latest-limit 20 \
+            --delay 0.2
 
       - name: Upload ground shortlist and retrieval report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: calet-cgbm-ground-shortlist
+          name: calet-cgbm-ground-latest20
           path: |
             results/calet-cgbm-ground-shortlist.json
             results/calet-cgbm-ground-shortlist-report.json
