@@ -267,16 +267,25 @@ def load_candidates(path: Path):
     return candidates
 
 
+
 def classify_media(url: str):
-    path = urlparse(url).path.lower()
+    parsed = urlparse(url)
+    path = parsed.path.lower()
 
     if path.endswith((".png", ".jpg", ".jpeg", ".gif")):
         return "ground_lightcurve_image"
 
     if path.endswith((".txt", ".dat", ".csv", ".asc")):
-        return "ground_ascii_lightcurve"
+        if "/flight/" in path:
+            return "flight_ascii_lightcurve"
+
+        if "/ground/" in path:
+            return "ground_ascii_lightcurve"
+
+        return "ascii_lightcurve"
 
     return None
+
 
 
 def safe_filename(url: str):
@@ -362,6 +371,7 @@ def retrieve_ground_media(trigger_id: str, page_url: str, html: str):
     return media, errors
 
 
+
 def process_match(event, candidate=None, test_mode=False):
     trigger_id = event["trigger_id"]
     candidate = candidate or {}
@@ -369,6 +379,8 @@ def process_match(event, candidate=None, test_mode=False):
 
     observation = candidate.get("observation") or {}
     measurement = candidate.get("measurement") or {}
+
+    flight_match_found = bool(candidate)
 
     result = {
         "schema_version": "1.0",
@@ -385,6 +397,11 @@ def process_match(event, candidate=None, test_mode=False):
         "classification_status": "not_assessed",
         "ground_archive": event,
         "flight_candidate": {
+            "match_status": (
+                "exact_trigger_id_match"
+                if flight_match_found
+                else "not_matched"
+            ),
             "record_id": candidate.get("record_id"),
             "trigger_time_utc": observation.get("start_utc"),
             "significance_sigma": measurement.get(
@@ -405,6 +422,9 @@ def process_match(event, candidate=None, test_mode=False):
         "validation": {
             "ground_archive_match": True,
             "ground_page_retrieved": False,
+            "ground_images_retrieved": False,
+            "ground_ascii_retrieved": False,
+            "flight_ascii_retrieved": False,
             "media_retrieval_complete": False,
         },
         "retrieval_errors": errors,
@@ -435,27 +455,58 @@ def process_match(event, candidate=None, test_mode=False):
         for item in result["media"]
     )
 
-    ascii_downloaded = sum(
+    ground_ascii_downloaded = sum(
         item["type"] == "ground_ascii_lightcurve"
         and item["download_status"] == "downloaded"
         for item in result["media"]
     )
 
+    flight_ascii_downloaded = sum(
+        item["type"] == "flight_ascii_lightcurve"
+        and item["download_status"] == "downloaded"
+        for item in result["media"]
+    )
+
+    generic_ascii_downloaded = sum(
+        item["type"] == "ascii_lightcurve"
+        and item["download_status"] == "downloaded"
+        for item in result["media"]
+    )
+
+    any_ascii_downloaded = (
+        ground_ascii_downloaded
+        + flight_ascii_downloaded
+        + generic_ascii_downloaded
+    )
+
+    result["validation"]["ground_images_retrieved"] = (
+        images_downloaded > 0
+    )
+    result["validation"]["ground_ascii_retrieved"] = (
+        ground_ascii_downloaded > 0
+    )
+    result["validation"]["flight_ascii_retrieved"] = (
+        flight_ascii_downloaded > 0
+    )
+
     result["validation"]["media_retrieval_complete"] = (
         images_downloaded > 0
-        and ascii_downloaded > 0
+        and any_ascii_downloaded > 0
         and not errors
     )
 
     report = {
         "trigger_id": trigger_id,
         "test_mode": test_mode,
+        "flight_match_found": flight_match_found,
         "ground_page_retrieved": (
             result["validation"]["ground_page_retrieved"]
         ),
         "media_count": len(result["media"]),
-        "images_downloaded": images_downloaded,
-        "ascii_downloaded": ascii_downloaded,
+        "ground_images_downloaded": images_downloaded,
+        "ground_ascii_downloaded": ground_ascii_downloaded,
+        "flight_ascii_downloaded": flight_ascii_downloaded,
+        "generic_ascii_downloaded": generic_ascii_downloaded,
         "media_failed": sum(
             item["download_status"] == "failed"
             for item in result["media"]
@@ -470,15 +521,25 @@ def process_match(event, candidate=None, test_mode=False):
 def main():
     parser = argparse.ArgumentParser(
         description=(
-            "Match CALET CGBM flight candidates to the ground archive "
-            "and retrieve ground event media."
+            "Discover recent CALET CGBM ground-archive events "
+            "and retrieve their ground media."
         )
     )
 
     parser.add_argument(
         "--input",
-        default=str(DEFAULT_INPUT_FILE),
-        help="Flight-candidate JSON input file.",
+        default=None,
+        help=(
+            "Optional flight-candidate JSON for exact trigger-ID "
+            "metadata matching."
+        ),
+    )
+
+    parser.add_argument(
+        "--latest-limit",
+        type=int,
+        default=20,
+        help="Number of latest ground-archive entries to retrieve.",
     )
 
     parser.add_argument(
@@ -488,34 +549,40 @@ def main():
         help="Delay between event retrievals in seconds.",
     )
 
-    parser.add_argument(
-        "--test-trigger-id",
-        help=(
-            "Additionally retrieve one known ground-archive event "
-            "for testing. It is kept separate from the shortlist."
-        ),
-    )
-
     args = parser.parse_args()
 
-    input_path = Path(args.input)
+    if args.latest_limit < 1:
+        raise SystemExit("--latest-limit must be at least 1.")
 
-    if not input_path.exists():
-        raise SystemExit(f"Candidate file not found: {input_path}")
+    candidates = {}
 
-    candidates = load_candidates(input_path)
+    if args.input:
+        input_path = Path(args.input)
+
+        if not input_path.exists():
+            raise SystemExit(
+                f"Flight-candidate file not found: {input_path}"
+            )
+
+        candidates = load_candidates(input_path)
 
     report = {
         "source": GROUND_ARCHIVE_URL,
-        "input_file": str(input_path),
+        "discovery_mode": "latest_ground_archive_entries",
+        "input_file": args.input,
+        "requested_limit": args.latest_limit,
         "retrieved_at_utc": utc_now(),
-        "candidate_count": len(candidates),
+        "flight_candidate_count": len(candidates),
         "ground_archive_event_count": 0,
-        "matched_count": 0,
-        "unmatched_count": 0,
-        "matches": [],
-        "unmatched_trigger_ids": [],
-        "test_retrieval": None,
+        "selected_ground_event_count": 0,
+        "flight_metadata_match_count": 0,
+        "shortlist_count": 0,
+        "ground_pages_retrieved": 0,
+        "ground_images_downloaded": 0,
+        "ground_ascii_downloaded": 0,
+        "flight_ascii_downloaded": 0,
+        "media_failed": 0,
+        "records": [],
         "errors": [],
     }
 
@@ -530,117 +597,87 @@ def main():
             "stage": "ground_archive",
             "error": str(exc),
         })
+
         write_json(REPORT_FILE, report)
-        raise SystemExit(f"Ground archive retrieval failed: {exc}")
+        raise SystemExit(
+            f"Ground archive retrieval failed: {exc}"
+        )
 
     report["ground_archive_event_count"] = len(archive_events)
 
-    archive_by_id = {
-        event["trigger_id"]: event
-        for event in archive_events
-    }
+    # The archive is presented newest first. Preserve that order.
+    selected_events = archive_events[:args.latest_limit]
 
-    matches = []
-
-    for trigger_id, candidate in candidates.items():
-        event = archive_by_id.get(trigger_id)
-
-        if event:
-            matches.append((event, candidate))
-        else:
-            report["unmatched_trigger_ids"].append(trigger_id)
-
-    report["matched_count"] = len(matches)
-    report["unmatched_count"] = len(report["unmatched_trigger_ids"])
+    report["selected_ground_event_count"] = len(selected_events)
 
     shortlist = []
 
-    for index, (event, candidate) in enumerate(matches, start=1):
+    for index, event in enumerate(selected_events, start=1):
         trigger_id = event["trigger_id"]
+        candidate = candidates.get(trigger_id)
 
         print(
-            f"[{index}/{len(matches)}] "
+            f"[{index}/{len(selected_events)}] "
             f"Retrieving ground event {trigger_id}..."
         )
 
         try:
             record, event_report = process_match(
                 event,
-                candidate,
+                candidate=candidate,
                 test_mode=False,
             )
 
             shortlist.append(record)
-            report["matches"].append(event_report)
+            report["records"].append(event_report)
+
+            report["ground_pages_retrieved"] += int(
+                event_report["ground_page_retrieved"]
+            )
+            report["flight_metadata_match_count"] += int(
+                event_report["flight_match_found"]
+            )
+            report["ground_images_downloaded"] += (
+                event_report["ground_images_downloaded"]
+            )
+            report["ground_ascii_downloaded"] += (
+                event_report["ground_ascii_downloaded"]
+            )
+            report["flight_ascii_downloaded"] += (
+                event_report["flight_ascii_downloaded"]
+            )
+            report["media_failed"] += event_report["media_failed"]
 
             print(
-                f"  images={event_report['images_downloaded']}; "
-                f"ASCII={event_report['ascii_downloaded']}; "
+                f"  images="
+                f"{event_report['ground_images_downloaded']}; "
+                f"ground ASCII="
+                f"{event_report['ground_ascii_downloaded']}; "
+                f"flight ASCII="
+                f"{event_report['flight_ascii_downloaded']}; "
                 f"failed={event_report['media_failed']}"
             )
 
         except Exception as exc:
             report["errors"].append({
                 "trigger_id": trigger_id,
-                "stage": "candidate_processing",
+                "stage": "event_processing",
                 "error": str(exc),
             })
 
         time.sleep(max(0.0, args.delay))
 
-    # Run an independent known-event test, if requested.
-    # It does not affect candidate matching or shortlist counts.
-    test_records = []
-
-    if args.test_trigger_id:
-        test_id = str(args.test_trigger_id).strip()
-        test_event = archive_by_id.get(test_id)
-
-        if test_event:
-            print(f"\nRunning ground-media test for {test_id}...")
-
-            try:
-                test_record, test_report = process_match(
-                    test_event,
-                    candidate={},
-                    test_mode=True,
-                )
-
-                test_records.append(test_record)
-                report["test_retrieval"] = test_report
-
-                print(
-                    f"  images={test_report['images_downloaded']}; "
-                    f"ASCII={test_report['ascii_downloaded']}; "
-                    f"failed={test_report['media_failed']}"
-                )
-
-            except Exception as exc:
-                report["test_retrieval"] = {
-                    "trigger_id": test_id,
-                    "test_mode": True,
-                    "test_status": "failed",
-                    "error": str(exc),
-                }
-
-        else:
-            report["test_retrieval"] = {
-                "trigger_id": test_id,
-                "test_mode": True,
-                "test_status": "not_found_in_ground_archive",
-            }
-
     output = {
         "schema_version": "1.0",
         "mission": "CALET",
         "instrument": "CGBM",
+        "discovery_mode": "latest_ground_archive_entries",
         "source": GROUND_ARCHIVE_URL,
         "retrieved_at_utc": utc_now(),
-        "candidate_count": len(candidates),
+        "requested_limit": args.latest_limit,
+        "ground_archive_event_count": len(archive_events),
         "shortlist_count": len(shortlist),
         "records": shortlist,
-        "unmatched_trigger_ids": report["unmatched_trigger_ids"],
-        "test_records": test_records,
     }
 
     write_json(OUTPUT_FILE, output)
@@ -652,22 +689,30 @@ def main():
 
     print()
     print(f"Ground archive events: {len(archive_events)}")
-    print(f"Flight candidates:     {len(candidates)}")
-    print(f"Ground matches:        {len(matches)}")
+    print(f"Selected entries:      {len(selected_events)}")
     print(f"Shortlisted:           {len(shortlist)}")
-    print(f"Unmatched:             {report['unmatched_count']}")
-
-    if args.test_trigger_id:
-        test_result = report.get("test_retrieval") or {}
-        print(
-            "Test retrieval:       "
-            f"{test_result.get('trigger_id')} "
-            f"({test_result.get('test_status', 'processed')})"
-        )
-
+    print(
+        "Flight metadata matches: "
+        f"{report['flight_metadata_match_count']}"
+    )
+    print(
+        "Ground images downloaded: "
+        f"{report['ground_images_downloaded']}"
+    )
+    print(
+        "Ground ASCII downloaded: "
+        f"{report['ground_ascii_downloaded']}"
+    )
+    print(
+        "Flight ASCII downloaded: "
+        f"{report['flight_ascii_downloaded']}"
+    )
+    print(f"Media failures:        {report['media_failed']}")
+    print(f"Errors:                {len(report['errors'])}")
     print(f"Output:                {OUTPUT_FILE}")
     print(f"Report:                {REPORT_FILE}")
 
 
 if __name__ == "__main__":
     main()
+
