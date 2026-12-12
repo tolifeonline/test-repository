@@ -1,0 +1,37 @@
+
+name: Parse CALET CGBM Ground Samples
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate parser
+        run: python -m py_compile AT/parse_calet_cgbm_ground_samples.py
+
+      - name: Parse ground-shortlisted lightcurves
+        run: |
+          python AT/parse_calet_cgbm_ground_samples.py \
+            --input results/calet-cgbm-ground-shortlist3.json \
+            --output results/calet-cgbm-ground-analysis3.json
+
+      - name: Upload analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: calet-cgbm-ground-analysis
+          path: results/calet-cgbm-ground-analysis3.json
+          if-no-files-found: error
