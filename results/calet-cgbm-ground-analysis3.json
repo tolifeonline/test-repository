@@ -1,0 +1,885 @@
+{
+  "schema_version": "1.0",
+  "mission": "CALET",
+  "instrument": "CGBM",
+  "analysis_type": "ground_shortlist_flight_ascii_diagnostics",
+  "source_shortlist": "results/calet-cgbm-ground-shortlist3.json",
+  "source_archive": "https://cgbm.calet.jp/cgbm_trigger/ground/",
+  "source_retrieved_at_utc": "2026-12-12T13:02:42.838119+00:00",
+  "analysis_generated_at_utc": "2026-12-12T13:20:43.099650+00:00",
+  "record_count": 20,
+  "flight_ascii_status_counts": {
+    "missing_local_file": 19,
+    "not_downloaded": 1
+  },
+  "methodology": {
+    "shortlist_basis": "Presence in the CALET CGBM ground-processed archive.",
+    "ascii_provenance": "Flight-source ASCII lightcurve linked from each event.",
+    "timestamp_handling": "MDC values retained without conversion to UTC.",
+    "channel_handling": "24 channels analysed individually in HXM1, HXM2 and SGM groups.",
+    "classification": "Not inferred by this parser; classification remains a separate assessment.",
+    "interval_diagnostics": "Intervals are descriptive diagnostics, not automatic event rejection criteria."
+  },
+  "records": [
+    {
+      "record_id": "calet-cgbm-ground-1477272361",
+      "trigger_id": "1477272361",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB261029A",
+        "event_time": "2026/10/29 01:27:33.189",
+        "mdc_time": "1477272361.59637",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1477272361/cgbmqldata_1477272361.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1477272361/cgbmqldata_1477272361.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1477272361/GRB261029A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1474106408",
+      "trigger_id": "1474106408",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260922A",
+        "event_time": "2026/09/22 10:00:33.955",
+        "mdc_time": "1474106408.38569",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1474106408/cgbmqldata_1474106408.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1474106408/cgbmqldata_1474106408.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1474106408/GRB260922A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1474106408/GRB260922A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1470192693",
+      "trigger_id": "1470192693",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260808A",
+        "event_time": "2026/08/08 02:51:52.412",
+        "mdc_time": "1470192693.58575",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "NO",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1470192693/cgbmqldata_1470192693.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1470192693/cgbmqldata_1470192693.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470192693/GRB260808A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470192693/GRB260808A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1470036404",
+      "trigger_id": "1470036404",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260806A",
+        "event_time": "2026/08/06 07:26:59.752",
+        "mdc_time": "1470036404.18781",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1470036404/cgbmqldata_1470036404.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1470036404/cgbmqldata_1470036404.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1470036404/GRB260806A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1470036404/GRB260806A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1469950046",
+      "trigger_id": "1469950046",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260805C",
+        "event_time": "2026/08/05 07:27:40.035",
+        "mdc_time": "1469950046.29437",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "NO",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1469950046/cgbmqldata_1469950046.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1469950046/cgbmqldata_1469950046.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469950046/GRB260805C_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469950046/GRB260805C_gcn_lc_sgm_t90_02bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1469848033",
+      "trigger_id": "1469848033",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260804A",
+        "event_time": "2026/08/04 03:07:25.159",
+        "mdc_time": "1469848033.56906",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "NO",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1469848033/cgbmqldata_1469848033.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1469848033/cgbmqldata_1469848033.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469848033/GRB260804A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469848033/GRB260804A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1469452426",
+      "trigger_id": "1469452426",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260730B",
+        "event_time": "2026/07/30 13:13:50.127",
+        "mdc_time": "1469452426.97744",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "NO",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1469452426/cgbmqldata_1469452426.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1469452426/cgbmqldata_1469452426.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1469452426/GRB260730B_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1469452426/GRB260730B_gcn_lc_sgm_t90_02bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1466559961",
+      "trigger_id": "1466559961",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260627A",
+        "event_time": "2026/06/27 01:48:25.309",
+        "mdc_time": "1466559961.22181",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "NO",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1466559961/cgbmqldata_1466559961.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1466559961/cgbmqldata_1466559961.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1466559961/GRB260627A_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1466559961/GRB260627A_gcn_lc_sgm_t90_08bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1465767277",
+      "trigger_id": "1465767277",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260617A",
+        "event_time": "2026/06/17 21:36:43.918",
+        "mdc_time": "1465767277.56006",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1465767277/cgbmqldata_1465767277.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1465767277/cgbmqldata_1465767277.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_hxm1_0005ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_hxm1_0005ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_hxm2_0005ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_hxm2_0005ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_sgm_0005ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_sgm_0005ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465767277/GRB260617A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465767277/GRB260617A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1465628601",
+      "trigger_id": "1465628601",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260616B",
+        "event_time": "2026/06/16 07:05:24.653",
+        "mdc_time": "1465628601.31813",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1465628601/cgbmqldata_1465628601.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1465628601/cgbmqldata_1465628601.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465628601/GRB260616B_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465628601/GRB260616B_gcn_lc_sgm_t90_08bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1465248636",
+      "trigger_id": "1465248636",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260611B",
+        "event_time": "2026/06/11 21:32:32.023",
+        "mdc_time": "1465248636.90663",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1465248636/cgbmqldata_1465248636.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1465248636/cgbmqldata_1465248636.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1465248636/GRB260611B_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1465248636/GRB260611B_gcn_lc_sgm_t90_04bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1464376270",
+      "trigger_id": "1464376270",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260601B",
+        "event_time": "2026/06/01 19:12:46.658",
+        "mdc_time": "1464376270.22094",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1464376270/cgbmqldata_1464376270.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1464376270/cgbmqldata_1464376270.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464376270/GRB260601B_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464376270/GRB260601B_gcn_lc_sgm_t90_08bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1464346716",
+      "trigger_id": "1464346716",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260601A",
+        "event_time": "2026/06/01 11:00:12.042",
+        "mdc_time": "1464346716.24900",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1464346716/cgbmqldata_1464346716.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1464346716/cgbmqldata_1464346716.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_hxm1_0005ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_hxm1_0005ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_hxm2_0005ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_hxm2_0005ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_sgm_0005ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_sgm_0005ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1464346716/GRB260601A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1464346716/GRB260601A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1463897683",
+      "trigger_id": "1463897683",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260527A",
+        "event_time": "2026/05/27 06:16:09.761",
+        "mdc_time": "1463897683.83481",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1463897683/cgbmqldata_1463897683.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1463897683/cgbmqldata_1463897683.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_hxm1_0010ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_hxm1_0010ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_hxm2_0010ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_hxm2_0010ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_sgm_0010ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_sgm_0010ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1463897683/GRB260527A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1463897683/GRB260527A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1462468483",
+      "trigger_id": "1462468483",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260510C",
+        "event_time": "2026/05/10 17:15:37.603",
+        "mdc_time": "1462468483.41106",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1462468483/cgbmqldata_1462468483.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1462468483/cgbmqldata_1462468483.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_hxm1_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_hxm1_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_hxm2_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_hxm2_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_sgm_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_sgm_08bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462468483/GRB260510C_gcn_lc_sgm_t90_08bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462468483/GRB260510C_gcn_lc_sgm_t90_08bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1462084082",
+      "trigger_id": "1462084082",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260506A",
+        "event_time": "2026/05/06 06:28:48.609",
+        "mdc_time": "1462084082.84881",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "NO",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1462084082/cgbmqldata_1462084082.txt",
+        "download_status": "failed",
+        "local_path": null,
+        "status": "not_downloaded"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_hxm1_0050ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_hxm1_0050ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_hxm2_0050ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_hxm2_0050ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_sgm_0050ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_sgm_0050ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1462084082/GRB260506A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1462084082/GRB260506A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1460263432",
+      "trigger_id": "1460263432",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260415A",
+        "event_time": "2026/04/15 04:43:58.338",
+        "mdc_time": "1460263432.52113",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1460263432/cgbmqldata_1460263432.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1460263432/cgbmqldata_1460263432.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_hxm1_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_hxm1_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_hxm2_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_hxm2_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_sgm_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_sgm_02bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460263432/GRB260415A_gcn_lc_sgm_t90_02bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460263432/GRB260415A_gcn_lc_sgm_t90_02bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1460255329",
+      "trigger_id": "1460255329",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260415B",
+        "event_time": "2026/04/15 02:28:55.550",
+        "mdc_time": "1460255329.86075",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1460255329/cgbmqldata_1460255329.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1460255329/cgbmqldata_1460255329.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1460255329/GRB260415B_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1460255329/GRB260415B_gcn_lc_sgm_t90_04bins.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1459839839",
+      "trigger_id": "1459839839",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260410A",
+        "event_time": "2026/04/10 07:03:56.875",
+        "mdc_time": "1459839839.89913",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1459839839/cgbmqldata_1459839839.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1459839839/cgbmqldata_1459839839.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_hxm1_0010ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_hxm1_0010ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_hxm2_0010ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_hxm2_0010ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_sgm_0010ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_sgm_0010ms.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459839839/GRB260410A_gcn_lc_t90_sgm_0000ms.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459839839/GRB260410A_gcn_lc_t90_sgm_0000ms.png"
+        }
+      ]
+    },
+    {
+      "record_id": "calet-cgbm-ground-1459588274",
+      "trigger_id": "1459588274",
+      "selection_status": "ground_archive_shortlisted",
+      "classification_status": "not_assessed",
+      "ground_archive": {
+        "event_name": "GRB260407A",
+        "event_time": "2026/04/07 09:11:06.110",
+        "mdc_time": "1459588274.31744",
+        "detection_type": "Onboard",
+        "gcn_notice_available": "YES",
+        "ground_page_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/index.html"
+      },
+      "flight_ascii": {
+        "source_type": "flight_ascii_lightcurve",
+        "source_url": "https://cgbm.calet.jp/cgbm_trigger/flight/1459588274/cgbmqldata_1459588274.txt",
+        "download_status": "downloaded",
+        "local_path": "results/calet-cgbm-ground/1459588274/cgbmqldata_1459588274.txt",
+        "status": "missing_local_file"
+      },
+      "ground_images": [
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_hxm1_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_hxm1_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_hxm2_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_hxm2_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_sgm_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_sgm_04bins.png"
+        },
+        {
+          "source_url": "https://cgbm.calet.jp/cgbm_trigger/ground/1459588274/GRB260407A_gcn_lc_sgm_t90_04bins.png",
+          "download_status": "downloaded",
+          "local_path": "results/calet-cgbm-ground/1459588274/GRB260407A_gcn_lc_sgm_t90_04bins.png"
+        }
+      ]
+    }
+  ]
+}
