@@ -1,0 +1,52 @@
+
+name: Discover CALET Publications v2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discover-calet-publications-v2
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    env:
+      CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+      NASA_ADS_TOKEN: ${{ secrets.NASA_ADS_TOKEN }}
+
+    steps:
+      - name: Checkout test repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate Python script
+        run: |
+          python -m py_compile AT/discover_calet_publications_v2.py
+
+      - name: Discover publications
+        run: |
+          python AT/discover_calet_publications_v2.py \
+            --enable-ads \
+            --output results/calet-publications-v2.json \
+            --report results/calet-publications-v2-report.json
+
+      - name: Upload discovery results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calet-publication-discovery-v2
+          path: |
+            results/calet-publications-v2.json
+            results/calet-publications-v2-report.json
+          if-no-files-found: warn
+          retention-days: 30
