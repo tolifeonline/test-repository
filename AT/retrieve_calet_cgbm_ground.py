@@ -128,13 +128,16 @@ class ArchiveParser(HTMLParser):
             self.row = None
 
 
+
 class DetailParser(HTMLParser):
-    """Collect anchor and image URLs from a ground event page."""
+    """Collect page text, image metadata and anchor URLs."""
 
     def __init__(self):
         super().__init__()
         self.links = []
         self.images = []
+        self.image_details = []
+        self.text_parts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -144,6 +147,120 @@ class DetailParser(HTMLParser):
 
         elif tag == "img" and attrs.get("src"):
             self.images.append(attrs["src"])
+            self.image_details.append({
+                "src": attrs["src"],
+                "alt": attrs.get("alt"),
+            })
+
+    def handle_data(self, data):
+        self.text_parts.append(data)
+
+
+def parse_ground_event_page(html: str, page_url: str):
+    """Extract authoritative metadata and plot references."""
+
+    parser = DetailParser()
+    parser.feed(html)
+
+    page_text = re.sub(
+        r"\s+",
+        " ",
+        " ".join(parser.text_parts),
+    ).strip()
+
+    def extract(pattern, label):
+        match = re.search(pattern, page_text, re.IGNORECASE)
+        if not match:
+            raise ValueError(
+                f"Missing required event-page field: {label}"
+            )
+        return match.group(1).strip()
+
+    trigger_id = extract(
+        r"Trigger number:\s*(\d+)",
+        "Trigger number",
+    )
+
+    trigger_date = extract(
+        r"Trigger date:\s*(\d{4}/\d{2}/\d{2})",
+        "Trigger date",
+    )
+
+    trigger_time_ut = extract(
+        r"Trigger time UT:\s*"
+        r"(\d{2}:\d{2}:\d{2}(?:\.\d+)?)",
+        "Trigger time UT",
+    )
+
+    event_name = extract(
+        r"CGBM observations of\s+([A-Za-z0-9_-]+)",
+        "Event designation",
+    )
+
+    trigger_datetime = datetime.strptime(
+        f"{trigger_date} {trigger_time_ut}",
+        "%Y/%m/%d %H:%M:%S.%f"
+        if "." in trigger_time_ut
+        else "%Y/%m/%d %H:%M:%S",
+    ).replace(tzinfo=timezone.utc)
+
+    detector_match = re.search(
+        r"Trigger detector\(s\):\s*([^<]+)",
+        html,
+        re.IGNORECASE,
+    )
+
+    flight_alert = next(
+        (
+            urljoin(page_url, href)
+            for href in parser.links
+            if "/flight/" in href and href.endswith("/index.html")
+        ),
+        None,
+    )
+
+    expected_plots = {
+        "hxm1": "HXM1",
+        "hxm2": "HXM2",
+        "sgm": "SGM",
+        "sgm_t90": "SGM T90",
+    }
+
+    plots = []
+
+    for item in parser.image_details:
+        filename = Path(
+            urlparse(urljoin(page_url, item["src"])).path
+        ).name
+
+        if not filename.lower().endswith(".png"):
+            continue
+
+        plots.append({
+            "filename": filename,
+            "source_url": urljoin(page_url, item["src"]),
+            "alt": item["alt"],
+        })
+
+    return {
+        "trigger_id": trigger_id,
+        "event_name": event_name,
+        "trigger_date": trigger_date,
+        "trigger_time_ut": trigger_time_ut,
+        "observation_datetime_utc": (
+            trigger_datetime.isoformat()
+        ),
+        "trigger_detectors": (
+            detector_match.group(1).strip()
+            if detector_match else None
+        ),
+        "flight_alert_url": flight_alert,
+        "ground_page_url": page_url,
+        "plots": plots,
+        "plot_count": len(plots),
+        "expected_plot_count": len(expected_plots),
+    }
+
 
 
 def clean_cell_text(value: str) -> str:
