@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "mission": "CALET",
+  "started_at_utc": "2026-12-14T05:24:08.717387+00:00",
+  "completed_at_utc": "2026-12-14T05:24:37.765386+00:00",
+  "official_entries_found": 44,
+  "records_written": 44,
+  "crossref_matches": 16,
+  "abstracts_retrieved": 8,
+  "unmatched_records": 28,
+  "errors": [
+    {
+      "citation": "“Characterization of Relativistic Electron Precipitation Events Observed by the CALET Experiment Using Self-Organizing- Maps”, Sergio E. Vidal-Luengo , Lauren W. Blum, Alessandro Bruno , Anthony W. Ficklin, Georgia de Nolfo, T. Gregory Guzik, Jacob Bortnik , Ryuho Kataoka , and Shoji Torii, Journal of Geophysical Research: Space Physics 129, e2024JA032481 (2024).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Direct Measurement of the Cosmic-Ray Carbon and Oxygen Spectra from 10 GeV/n to 2.2 TeV/n with the Calorimetric Electron Telescope on the International Space Station”, O. Adrinai, Y. Akaike, P. Maestro, et al. (CALET Collaboration), Physical Review Letters 125, 251102 (2020).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Plasma Waves Causing Relativistic Electron Precipitation Events at International Space Station: Lessons From Conjunction Observations With Arase Satellite”、 R. Kataoka, Y. Asaoka, S. Torii, S. Nakahira, et al., JGR Space Physics, 125, e2020JA027875 (2020).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Radiation dose during relativistic electron precipitation events at the International Space Station”, H. Ueno, S. Nakahira, R. Kataoka, Y. Asaoka, S. Torii, S. Ozawa, H. Matsumoto, A. Bruno, G.A. de Nolfo, G. Collazuol, and S. B. Ricciarini, Space Weather e2019SW002280 (2019).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Measurement of cosmic-ray carbon and oxygen energy spectra with CALET”, Paolo Maestro et al. (CALET Collaboration), Advances in Space Research 64 (2019) 2538-2545.",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Direct Measurement of the Cosmic-Ray Proton Spectrum from 50 GeV to 10 TeV with the Calorimetric Electron Telescope on the International Space Station”, O. Adriani, Y. Asaoka, P. S. Marrocchesi, S. Torii et al. (CALET Collaboration), Physical Review Letters 122, 181102 (2019).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Extended Measurements of Cosmic-ray Electron and Positron Spectrum from 11 GeV to 4.8 TeV with the Calorimetric Electron Telescope on the International Space Station”, O. Adriani, *Y. Asaoka , *S. Torii, et al. (CALET Collaboration), Physical Review Letters 120, 261102 (7pp) (2018).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Detection of the thermal component in GRB 160107A”, Kawakubo Yuta, Sakamoto Takanori, Torii Shoji, Yamada Yusuke, Yoshida Atsumasa et al. (CALET collaboration), Publication of the Astronomical Society of Japan, 70, 6 (1-10) (2018).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Energy Spectrum of Cosmic-Ray Electron and Positron from 10 GeV to 3 TeV Observed with the Calorimetric Electron Telescope on the International Space Station”, O. Adriani, *Y. Asaoka , * S. Torii, et al. (CALET Collaboration) Physical Review Letters 119, 181101(6pp) (2017).",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Energy calibration of CALET onboard the International Space Station”,*Y. Asaoka, Y. Akaike, Y. Komiya, R. Miyata, S. Torii, et al. (CALET Collaboration), Astroparticle Physics, 91 (2017) 1-10.",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Multi-messenger Observations of a Binary Neutron Star Merger”, LIGO Scientific Collaboration and Virgo Collaboration, The CALET Collaboration et al., The Astrophysical Journal Letters, 848:L12 (59pp), 2017 October 20.",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "citation": "“Decaying fermionic dark matter search with CALET”, S. Bhattacharyya, H.Motz, S.Torii, Y.Asaoka, Journal of Cosmology and Astroparticle Physics, 2017 (012).",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
+  "output_file": "results/calet-publications.json",
+  "source_url": "https://calet.jp/publications/",
+  "crossref_api": "https://api.crossref.org/works"
+}
