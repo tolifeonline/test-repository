@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "mission": "CALET",
+  "started_at_utc": "2026-12-14T05:50:36.041391+00:00",
+  "completed_at_utc": "2026-12-14T05:51:50.225157+00:00",
+  "official_entries_found": 44,
+  "records_written": 44,
+  "matched_records": 26,
+  "unmatched_records": 18,
+  "crossref_queries": 38,
+  "crossref_matches": 26,
+  "crossref_failures": 0,
+  "abstracts_retrieved": 11,
+  "ads_enabled": false,
+  "ads_queries": 0,
+  "ads_matches": 0,
+  "ads_failures": 0,
+  "manual_review_records": 5,
+  "status_counts": {
+    "crossref_matched": 26,
+    "title_extraction_failed": 6,
+    "ambiguous_crossref_match": 5,
+    "year_conflict": 2,
+    "unmatched": 5
+  },
+  "errors": [],
+  "output_file": "results/calet-publications-v2.json",
+  "source_url": "https://calet.jp/publications/",
+  "crossref_api": "https://api.crossref.org/works",
+  "ads_api": null
+}
