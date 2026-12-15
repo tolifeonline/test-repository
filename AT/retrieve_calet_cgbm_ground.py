@@ -32,6 +32,14 @@ GROUND_ARCHIVE_URL = (
 DEFAULT_INPUT_FILE = Path("results/calet-cgbm-samples2.json")
 OUTPUT_FILE = Path("results/calet-cgbm-ground-shortlist.json")
 REPORT_FILE = Path("results/calet-cgbm-ground-shortlist-report.json")
+
+TEST_OUTPUT_FILE = Path(
+    "results/calet-cgbm-ground-test.json"
+)
+TEST_REPORT_FILE = Path(
+    "results/calet-cgbm-ground-test-report.json"
+)
+
 MEDIA_ROOT = Path("results/calet-cgbm-ground")
 
 USER_AGENT = "AstronomicalTime-CALET-research/1.0"
@@ -204,20 +212,24 @@ def parse_ground_event_page(html: str, page_url: str):
         else "%Y/%m/%d %H:%M:%S",
     ).replace(tzinfo=timezone.utc)
 
+
     detector_match = re.search(
-        r"Trigger detector\(s\):\s*([^<]+)",
-        html,
+        r"Trigger detector\(s\):\s*(.*?)\s+Flight alert notice:",
+        page_text,
         re.IGNORECASE,
     )
 
-    flight_alert = next(
-        (
-            urljoin(page_url, href)
-            for href in parser.links
-            if "/flight/" in href and href.endswith("/index.html")
-        ),
-        None,
+    flight_match = re.search(
+        r"Flight alert notice:\s*(https?://\S+)",
+        page_text,
+        re.IGNORECASE,
     )
+
+    flight_alert = (
+        flight_match.group(1).rstrip(".,;)")
+        if flight_match else None
+    )
+
 
     expected_plots = {
         "hxm1": "HXM1",
@@ -420,19 +432,23 @@ def safe_filename(url: str):
     return name
 
 
+
 def retrieve_ground_media(trigger_id: str, page_url: str, html: str):
-    parser = DetailParser()
-    parser.feed(html)
+    """Retrieve only the four ready-made ground lightcurve plots."""
 
-    discovered_urls = []
-    seen = set()
+    metadata = parse_ground_event_page(html, page_url)
 
-    for reference in parser.links + parser.images:
-        url = urljoin(page_url, reference)
+    if metadata["trigger_id"] != trigger_id:
+        raise ValueError(
+            f"Trigger ID mismatch: expected {trigger_id}, "
+            f"received {metadata['trigger_id']}"
+        )
 
-        if url not in seen:
-            seen.add(url)
-            discovered_urls.append(url)
+    if metadata["plot_count"] != metadata["expected_plot_count"]:
+        raise ValueError(
+            f"Expected {metadata['expected_plot_count']} ground plots, "
+            f"found {metadata['plot_count']}"
+        )
 
     destination_dir = MEDIA_ROOT / trigger_id
     destination_dir.mkdir(parents=True, exist_ok=True)
@@ -440,12 +456,8 @@ def retrieve_ground_media(trigger_id: str, page_url: str, html: str):
     media = []
     errors = []
 
-    for url in discovered_urls:
-        media_type = classify_media(url)
-
-        if not media_type:
-            continue
-
+    for plot in metadata["plots"]:
+        url = plot["source_url"]
         filename = safe_filename(url)
 
         if not filename:
@@ -458,15 +470,20 @@ def retrieve_ground_media(trigger_id: str, page_url: str, html: str):
         destination = destination_dir / filename
 
         item = {
-            "type": media_type,
+            "type": "ground_lightcurve_image",
             "source_url": url,
             "filename": filename,
+            "alt": plot["alt"],
             "download_status": "pending",
             "bytes": None,
         }
 
         try:
             data = fetch_bytes(url)
+
+            if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("Downloaded file is not a valid PNG.")
+
             destination.write_bytes(data)
 
             item["local_path"] = destination.as_posix()
@@ -486,6 +503,8 @@ def retrieve_ground_media(trigger_id: str, page_url: str, html: str):
         time.sleep(0.1)
 
     return media, errors
+
+
 
 
 
@@ -513,6 +532,7 @@ def process_match(event, candidate=None, test_mode=False):
         "retrieval_test": test_mode,
         "classification_status": "not_assessed",
         "ground_archive": event,
+        "ground_event_metadata": None,
         "flight_candidate": {
             "match_status": (
                 "exact_trigger_id_match"
@@ -540,8 +560,8 @@ def process_match(event, candidate=None, test_mode=False):
             "ground_archive_match": True,
             "ground_page_retrieved": False,
             "ground_images_retrieved": False,
-            "ground_ascii_retrieved": False,
-            "flight_ascii_retrieved": False,
+            "expected_ground_images": 4,
+            "ground_images_downloaded": 0,
             "media_retrieval_complete": False,
         },
         "retrieval_errors": errors,
@@ -550,6 +570,20 @@ def process_match(event, candidate=None, test_mode=False):
     try:
         html = fetch_text(event["ground_page_url"])
         result["validation"]["ground_page_retrieved"] = True
+
+        ground_metadata = parse_ground_event_page(
+            html,
+            event["ground_page_url"],
+        )
+
+        if ground_metadata["trigger_id"] != trigger_id:
+            raise ValueError(
+                "Trigger ID mismatch: "
+                f"archive={trigger_id}, "
+                f"event_page={ground_metadata['trigger_id']}"
+            )
+
+        result["ground_event_metadata"] = ground_metadata
 
         media, media_errors = retrieve_ground_media(
             trigger_id,
@@ -572,43 +606,22 @@ def process_match(event, candidate=None, test_mode=False):
         for item in result["media"]
     )
 
-    ground_ascii_downloaded = sum(
-        item["type"] == "ground_ascii_lightcurve"
-        and item["download_status"] == "downloaded"
+    media_failed = sum(
+        item["download_status"] == "failed"
         for item in result["media"]
     )
 
-    flight_ascii_downloaded = sum(
-        item["type"] == "flight_ascii_lightcurve"
-        and item["download_status"] == "downloaded"
-        for item in result["media"]
-    )
-
-    generic_ascii_downloaded = sum(
-        item["type"] == "ascii_lightcurve"
-        and item["download_status"] == "downloaded"
-        for item in result["media"]
-    )
-
-    any_ascii_downloaded = (
-        ground_ascii_downloaded
-        + flight_ascii_downloaded
-        + generic_ascii_downloaded
+    result["validation"]["ground_images_downloaded"] = (
+        images_downloaded
     )
 
     result["validation"]["ground_images_retrieved"] = (
-        images_downloaded > 0
-    )
-    result["validation"]["ground_ascii_retrieved"] = (
-        ground_ascii_downloaded > 0
-    )
-    result["validation"]["flight_ascii_retrieved"] = (
-        flight_ascii_downloaded > 0
+        images_downloaded == 4
     )
 
     result["validation"]["media_retrieval_complete"] = (
-        images_downloaded > 0
-        and any_ascii_downloaded > 0
+        images_downloaded == 4
+        and media_failed == 0
         and not errors
     )
 
@@ -620,19 +633,18 @@ def process_match(event, candidate=None, test_mode=False):
             result["validation"]["ground_page_retrieved"]
         ),
         "media_count": len(result["media"]),
+        "expected_ground_images": 4,
         "ground_images_downloaded": images_downloaded,
-        "ground_ascii_downloaded": ground_ascii_downloaded,
-        "flight_ascii_downloaded": flight_ascii_downloaded,
-        "generic_ascii_downloaded": generic_ascii_downloaded,
-        "media_failed": sum(
-            item["download_status"] == "failed"
-            for item in result["media"]
+        "media_retrieval_complete": (
+            result["validation"]["media_retrieval_complete"]
         ),
+        "media_failed": media_failed,
         "media": result["media"],
         "errors": errors,
     }
 
     return result, report
+
 
 
 def main():
@@ -657,6 +669,11 @@ def main():
         type=int,
         default=20,
         help="Number of latest ground-archive entries to retrieve.",
+    )
+    
+    parser.add_argument(
+        "--test-trigger-id",
+        help="Retrieve one specified ground event as an isolated test.",
     )
 
     parser.add_argument(
@@ -683,6 +700,69 @@ def main():
 
         candidates = load_candidates(input_path)
 
+    if args.test_trigger_id:
+        trigger_id = args.test_trigger_id.strip()
+
+        if not re.fullmatch(r"\d{8,12}", trigger_id):
+            raise SystemExit(
+                "--test-trigger-id must contain 8 to 12 digits."
+            )
+
+        print(
+            f"Retrieving isolated ground-event test: {trigger_id}"
+        )
+
+        event_url = urljoin(
+            GROUND_ARCHIVE_URL,
+            f"{trigger_id}/index.html",
+        )
+
+        event = {
+            "trigger_id": trigger_id,
+            "ground_page_url": event_url,
+            "discovery_mode": "direct_test_trigger_id",
+        }
+
+        record, event_report = process_match(
+            event,
+            candidate=candidates.get(trigger_id),
+            test_mode=True,
+        )
+
+        output = {
+            "schema_version": "1.0",
+            "mission": "CALET",
+            "instrument": "CGBM",
+            "discovery_mode": "direct_test_trigger_id",
+            "source": event_url,
+            "retrieved_at_utc": utc_now(),
+            "shortlist_count": 0,
+            "test_record_count": 1,
+            "records": [record],
+        }
+
+        report = {
+            "source": event_url,
+            "retrieved_at_utc": utc_now(),
+            "test_mode": True,
+            "requested_trigger_id": trigger_id,
+            "test_record_count": 1,
+            "records": [event_report],
+            "errors": record["retrieval_errors"],
+        }
+
+        write_json(TEST_OUTPUT_FILE, output)
+        write_json(TEST_REPORT_FILE, report)
+
+        print()
+        print(f"Ground page retrieved: {event_report['ground_page_retrieved']}")
+        print(f"Ground images downloaded: {event_report['ground_images_downloaded']}")
+        print(f"Media failures: {event_report['media_failed']}")
+        print(f"Test output: {TEST_OUTPUT_FILE}")
+        print(f"Test report: {TEST_REPORT_FILE}")
+
+        return
+
     report = {
         "source": GROUND_ARCHIVE_URL,
         "discovery_mode": "latest_ground_archive_entries",
@@ -696,8 +776,6 @@ def main():
         "shortlist_count": 0,
         "ground_pages_retrieved": 0,
         "ground_images_downloaded": 0,
-        "ground_ascii_downloaded": 0,
-        "flight_ascii_downloaded": 0,
         "media_failed": 0,
         "records": [],
         "errors": [],
@@ -722,10 +800,59 @@ def main():
 
     report["ground_archive_event_count"] = len(archive_events)
 
-    # The archive is presented newest first. Preserve that order.
-    selected_events = archive_events[:args.latest_limit]
+    # The archive is presented newest first.
+    # Determine eligibility using the explicit date on each ground page.
+    current_year = int(utc_now()[:4])
+    cutoff_date = f"{current_year - 1:04d}-01-01"
 
+    eligible_events = []
+    report["archive_entries_scanned_for_dates"] = 0
+    report["date_discovery_errors"] = []
+    report["eligibility_window_start"] = cutoff_date
+
+    for event in archive_events:
+        trigger_id = event["trigger_id"]
+        report["archive_entries_scanned_for_dates"] += 1
+
+        try:
+            page_html = fetch_text(event["ground_page_url"])
+            metadata = parse_ground_event_page(
+                page_html,
+                event["ground_page_url"],
+            )
+
+            if metadata["trigger_id"] != trigger_id:
+                raise ValueError(
+                    f"Trigger ID mismatch: archive={trigger_id}, "
+                    f"page={metadata['trigger_id']}"
+                )
+
+            event_date = metadata["observation_datetime_utc"][:10]
+
+            # Archive is newest first, so older entries end the scan.
+            if event_date < cutoff_date:
+                break
+
+            event["trigger_date"] = metadata["trigger_date"]
+            event["observation_datetime_utc"] = (
+                metadata["observation_datetime_utc"]
+            )
+
+            eligible_events.append(event)
+
+        except Exception as exc:
+            report["date_discovery_errors"].append({
+                "trigger_id": trigger_id,
+                "error": str(exc),
+            })
+
+    selected_events = eligible_events[:args.latest_limit]
+
+    report["eligible_ground_event_count"] = len(eligible_events)
     report["selected_ground_event_count"] = len(selected_events)
+    report["outside_window_boundary_reached"] = (
+        len(eligible_events) < len(archive_events)
+    )
 
     shortlist = []
 
@@ -757,21 +884,13 @@ def main():
             report["ground_images_downloaded"] += (
                 event_report["ground_images_downloaded"]
             )
-            report["ground_ascii_downloaded"] += (
-                event_report["ground_ascii_downloaded"]
-            )
-            report["flight_ascii_downloaded"] += (
-                event_report["flight_ascii_downloaded"]
-            )
             report["media_failed"] += event_report["media_failed"]
 
             print(
                 f"  images="
-                f"{event_report['ground_images_downloaded']}; "
-                f"ground ASCII="
-                f"{event_report['ground_ascii_downloaded']}; "
-                f"flight ASCII="
-                f"{event_report['flight_ascii_downloaded']}; "
+                f"{event_report['ground_images_downloaded']}/4; "
+                f"complete="
+                f"{event_report['media_retrieval_complete']}; "
                 f"failed={event_report['media_failed']}"
             )
 
@@ -815,14 +934,6 @@ def main():
     print(
         "Ground images downloaded: "
         f"{report['ground_images_downloaded']}"
-    )
-    print(
-        "Ground ASCII downloaded: "
-        f"{report['ground_ascii_downloaded']}"
-    )
-    print(
-        "Flight ASCII downloaded: "
-        f"{report['flight_ascii_downloaded']}"
     )
     print(f"Media failures:        {report['media_failed']}")
     print(f"Errors:                {len(report['errors'])}")
