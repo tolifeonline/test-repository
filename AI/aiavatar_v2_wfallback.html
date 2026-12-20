@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Jameson — AI Avatar</title>
+  <style>
+    :root { color-scheme: dark; --gold: #ffe600; --line: #fff580; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+    body { font-family: system-ui, sans-serif; }
+    #stage { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
+    #fallback, #three-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #fallback { display: block; }
+    #three-stage { display: none; }
+    #face-svg { width: min(92vw, 92vh, 680px); height: min(92vw, 92vh, 680px); overflow: visible; }
+    .face-line { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .accent { stroke: var(--gold); stroke-width: .7; opacity: .9; }
+    .fine { stroke-width: 1; }
+    #eyes, #mouth { transform-box: view-box; }
+    #face-svg.state-listening { transform: scale(1.015); }
+    #face-svg.state-thinking { animation: think 2.8s ease-in-out infinite alternate; }
+    #face-svg.state-speaking #lower-lip { animation: talk .19s ease-in-out infinite alternate; }
+    #face-svg.state-idle #face-outline { animation: breathe 4s ease-in-out infinite; }
+    @keyframes breathe { 0%,100% { opacity: .92; } 50% { opacity: 1; } }
+    @keyframes think { from { transform: translateX(-2px) rotate(-.3deg); } to { transform: translateX(2px) rotate(.3deg); } }
+    @keyframes talk { from { transform: translateY(0); } to { transform: translateY(5px); } }
+    #eyes.blink { animation: blink .16s ease-in-out; }
+    @keyframes blink { 0%,100% { transform: scaleY(1); } 45%,60% { transform: scaleY(.08); } }
+    #ui { position: fixed; z-index: 5; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: min(96vw, 520px); }
+    button { appearance: none; border: 1px solid rgba(255,230,0,.42); border-radius: 22px; padding: 8px 13px; background: rgba(255,230,0,.07); color: var(--gold); font: 500 12px/1.2 system-ui,sans-serif; cursor: pointer; touch-action: manipulation; }
+    button.active { color: #000; background: var(--gold); }
+    #mode { position: fixed; z-index: 5; top: max(10px, env(safe-area-inset-top)); right: 12px; color: rgba(255,230,0,.55); font: 10px system-ui,sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+  </style>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <main id="stage" aria-label="Jameson animated assistant avatar">
+    <!-- SVG is the immediate display and the compatibility fallback. -->
+    <div id="fallback">
+      <svg id="face-svg" viewBox="-180 -180 360 360" role="img" aria-label="Minimal yellow line drawing of a human face">
+        <g id="face-outline" class="face-line">
+          <path d="M0 145 C-24 142 -43 132 -57 112 C-77 88 -94 51 -99 8 C-105 -43 -86 -104 -48 -132 C-23 -151 23 -151 48 -132 C86 -104 105 -43 99 8 C94 51 77 88 57 112 C43 132 24 142 0 145Z"/>
+        </g>
+        <g class="face-line accent">
+          <path d="M-83 -42 C-79 -5 -68 34 -49 73"/><path d="M83 -42 C79 -5 68 34 49 73"/>
+        </g>
+        <g class="face-line">
+          <path d="M-76 -43 Q-55 -59 -31 -48 Q-18 -42 -12 -43"/>
+          <path d="M76 -43 Q55 -59 31 -48 Q18 -42 12 -43"/>
+          <path d="M-8 -40 Q-5 -5 -11 24 Q-13 34 -2 35"/>
+          <path d="M-2 35 Q5 40 12 34"/>
+        </g>
+        <g id="eyes" class="face-line fine">
+          <path d="M-70 -15 Q-51 -29 -29 -17 Q-50 -3 -70 -15Z"/>
+          <path d="M70 -15 Q51 -29 29 -17 Q50 -3 70 -15Z"/>
+        </g>
+        <g class="face-line fine">
+          <path d="M-34 73 Q-17 82 0 77 Q17 82 34 73"/>
+          <path d="M-30 77 Q0 99 30 77"/>
+        </g>
+        <path id="lower-lip" class="face-line accent" d="M-29 78 Q0 96 29 78"/>
+      </svg>
+    </div>
+    <div id="three-stage"></div>
+  </main>
+  <div id="mode" aria-live="polite">SVG safe mode</div>
+  <nav id="ui" aria-label="Avatar demonstration states">
+    <button class="active" data-state="idle">Idle</button>
+    <button data-state="listening">Listening</button>
+    <button data-state="thinking">Thinking</button>
+    <button data-state="speaking">Speaking</button>
+  </nav>
+
+  <script>
+    // This controller is deliberately plain JavaScript for older mobile browsers.
+    (function () {
+      var state = 'idle';
+      var svg = document.getElementById('face-svg');
+      var eyes = document.getElementById('eyes');
+      var buttons = document.querySelectorAll('#ui button');
+      var mode = document.getElementById('mode');
+      var blinkTimer = null;
+      function setState(next) {
+        state = next;
+        svg.setAttribute('class', 'state-' + next);
+        for (var i = 0; i < buttons.length; i++) {
+          var active = buttons[i].getAttribute('data-state') === next;
+          buttons[i].className = active ? 'active' : '';
+          buttons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        if (window.JamesonAvatar && window.JamesonAvatar.setState) window.JamesonAvatar.setState(next);
+      }
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () { setState(this.getAttribute('data-state')); });
+      }
+      function scheduleBlink() {
+        blinkTimer = window.setTimeout(function () {
+          if (!document.hidden) {
+            eyes.classList.add('blink');
+            window.setTimeout(function () { eyes.classList.remove('blink'); }, 180);
+          }
+          scheduleBlink();
+        }, 3200 + Math.random() * 1800);
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && blinkTimer) window.clearTimeout(blinkTimer);
+        else if (!document.hidden) scheduleBlink();
+      });
+      scheduleBlink();
+      window.JamesonAvatar = {
+        setState: setState,
+        getState: function () { return state; },
+        useFallback: function (reason) {
+          document.getElementById('three-stage').style.display = 'none';
+          document.getElementById('fallback').style.display = 'grid';
+          mode.textContent = 'SVG safe mode' + (reason ? ' · ' + reason : '');
+        },
+        useEnhanced: function () {
+          document.getElementById('fallback').style.display = 'none';
+          document.getElementById('three-stage').style.display = 'block';
+          mode.textContent = 'Enhanced mode';
+        }
+      };
+    }());
+  </script>
+
+  <script type="module">
+    // Enhanced renderer is optional. Any import/WebGL/runtime failure leaves SVG active.
+    (async function () {
+      var host = document.getElementById('three-stage');
+      var mode = document.getElementById('mode');
+      var renderer, composer, headGroup, bloomPass, eyes = [], lowerLip, lowerLipBase = [], currentState = 'idle';
+      var raf = 0, lastFrame = 0, slowFrames = 0, started = 0, previousEyeOpen = 1;
+      var fallback = function (why) {
+        if (raf) cancelAnimationFrame(raf);
+        try { if (renderer) renderer.dispose(); } catch (e) {}
+        window.JamesonAvatar.useFallback(why);
+      };
+      try {
+        var THREE = await import('three');
+        var addons = await Promise.all([
+          import('three/addons/postprocessing/EffectComposer.js'),
+          import('three/addons/postprocessing/RenderPass.js'),
+          import('three/addons/postprocessing/UnrealBloomPass.js'),
+          import('three/addons/lines/Line2.js'),
+          import('three/addons/lines/LineMaterial.js'),
+          import('three/addons/lines/LineGeometry.js')
+        ]);
+        var EffectComposer = addons[0].EffectComposer;
+        var RenderPass = addons[1].RenderPass;
+        var UnrealBloomPass = addons[2].UnrealBloomPass;
+        var Line2 = addons[3].Line2;
+        var LineMaterial = addons[4].LineMaterial;
+        var LineGeometry = addons[5].LineGeometry;
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x000000);
+        var camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .1, 100);
+        camera.position.set(0, .1, 5.2);
+        renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+        renderer.setSize(innerWidth, innerHeight);
+        host.appendChild(renderer.domElement);
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .62, .22, .18);
+        composer.addPass(bloomPass);
+
+        var materials = [];
+        function line(points, width, color, closed) {
+          var curve = new THREE.CatmullRomCurve3(points, !!closed, 'catmullrom', .45);
+          var sampled = curve.getPoints(32), pos = [];
+          for (var i = 0; i < sampled.length; i++) pos.push(sampled[i].x, sampled[i].y, sampled[i].z);
+          var geometry = new LineGeometry(); geometry.setPositions(pos);
+          var material = new LineMaterial({ color: color, linewidth: width, worldUnits: false, transparent: true, opacity: .95, toneMapped: false });
+          material.resolution.set(innerWidth, innerHeight); materials.push(material);
+          var obj = new Line2(geometry, material); obj.computeLineDistances();
+          return { line: obj, geometry: geometry, base: points };
+        }
+        function mirror(half) {
+          var left = half.slice().reverse().map(function (p) { return new THREE.Vector3(-p.x, p.y, p.z); });
+          return left.concat(half);
+        }
+        function v(x,y,z) { return new THREE.Vector3(x,y,z); }
+        headGroup = new THREE.Group(); scene.add(headGroup);
+        var outline = [v(0,-1.45,.25),v(.42,-1.32,.18),v(.84,-.78,.02),v(1.02,-.05,-.1),v(1.04,.68,-.15),v(.72,1.32,-.05),v(0,1.52,.05)];
+        headGroup.add(line(mirror(outline),1.5,0xfff9a6,true).line);
+        function cheek(s) { return line([v(s*.86,.42,-.02),v(s*.78,-.15,.14),v(s*.52,-.78,.22)],.7,0xffe033,false); }
+        headGroup.add(cheek(1).line,cheek(-1).line);
+        function brow(s) { return line([v(s*.78,.36,.18),v(s*.46,.46,.32),v(s*.16,.34,.38),v(s*.09,-.05,.48),v(s*.16,-.32,.54),v(s*.04,-.36,.58)],1,0xfff580,false); }
+        headGroup.add(brow(1).line,brow(-1).line);
+        function eye(s) {
+          var pts=[v(s*.22,.16,.36),v(s*.42,.23,.34),v(s*.64,.15,.25),v(s*.42,.09,.34)];
+          var item=line(pts,.9,0xfff9a6,true); item.base=pts; return item;
+        }
+        eyes=[eye(1),eye(-1)]; headGroup.add(eyes[0].line,eyes[1].line);
+        var upper=line([v(-.34,-.68,.4),v(-.14,-.62,.48),v(0,-.65,.5),v(.14,-.62,.48),v(.34,-.68,.4)],.95,0xfff580,false);
+        lowerLipBase=[v(-.30,-.70,.4),v(-.14,-.78,.47),v(0,-.80,.49),v(.14,-.78,.47),v(.30,-.70,.4)];
+        lowerLip=line(lowerLipBase,.95,0xffe600,false); lowerLip.base=lowerLipBase;
+        headGroup.add(upper.line,lower.line);
+
+        function updateLine(item, points, closed) {
+          var curve=new THREE.CatmullRomCurve3(points,!!closed,'catmullrom',.45), sampled=curve.getPoints(32), p=[];
+          for(var i=0;i<sampled.length;i++) p.push(sampled[i].x,sampled[i].y,sampled[i].z);
+          item.geometry.setPositions(p);
+        }
+        window.JamesonAvatar.setState = function (s) { currentState=s; };
+        window.JamesonAvatar.useEnhanced();
+        started=performance.now();
+        function render(now) {
+          raf=requestAnimationFrame(render);
+          if(document.hidden) return;
+          if(lastFrame) {
+            var dt=now-lastFrame;
+            if(dt>75) slowFrames++; else slowFrames=Math.max(0,slowFrames-1);
+            if(now-started>3500 && slowFrames>24) { fallback('performance'); return; }
+          }
+          lastFrame=now;
+          var t=now*.001, targetY=0, targetX=0, scale=1;
+          if(currentState==='idle') headGroup.position.y=Math.sin(t*1.5)*.025;
+          else if(currentState==='listening') { scale=1.025; targetX=-.035; }
+          else if(currentState==='thinking') { targetY=Math.sin(t*1.1)*.10; targetX=.045; }
+          else if(currentState==='speaking') { targetY=Math.sin(t*1.4)*.025; }
+          headGroup.rotation.y=THREE.MathUtils.lerp(headGroup.rotation.y,targetY,.06);
+          headGroup.rotation.x=THREE.MathUtils.lerp(headGroup.rotation.x,targetX,.06);
+          var sc=THREE.MathUtils.lerp(headGroup.scale.x,scale,.06); headGroup.scale.set(sc,sc,sc);
+          bloomPass.strength=currentState==='listening'?.72:(currentState==='thinking'?.62+Math.sin(t*2)*.08:.58);
+          // Rebuild eye geometry only during the short blink window.
+          var phase=t%4.6, openness=phase>4.43?Math.max(.08,Math.abs(Math.cos((phase-4.43)/.17*Math.PI))):1;
+          if(Math.abs(openness-previousEyeOpen)>.015) {
+            eyes.forEach(function(e){
+              var mid=.16, pts=e.base.map(function(p){return v(p.x,mid+(p.y-mid)*openness,p.z);});
+              updateLine(e,pts,true);
+            });
+            previousEyeOpen=openness;
+          }
+          if(currentState==='speaking') {
+            var amount=(Math.sin(t*8)*.5+.5)*.11;
+            var pts=lowerLipBase.map(function(p,i){return v(p.x,p.y-amount*((i===0||i===4)?.15:1),p.z);});
+            updateLine(lowerLip,pts,false);
+          }
+          composer.render();
+        }
+        document.addEventListener('visibilitychange',function(){
+          if(document.hidden && raf){cancelAnimationFrame(raf);raf=0;}
+          else if(!document.hidden && !raf){lastFrame=0;raf=requestAnimationFrame(render);}
+        });
+        renderer.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();fallback('WebGL lost');},false);
+        window.addEventListener('resize',function(){
+          if(!renderer) return;
+          camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+          renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
+          materials.forEach(function(m){m.resolution.set(innerWidth,innerHeight);});
+        });
+        raf=requestAnimationFrame(render);
+      } catch (err) {
+        fallback('compatibility');
+      }
+    }());
+  </script>
+</body>
+</html>
