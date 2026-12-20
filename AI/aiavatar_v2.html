@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Neon Yellow AI Assistant 3D Contour</title>
+  <style>
+    body { margin: 0; background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
+    #ui {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 10;
+    }
+    button {
+      background: rgba(255, 230, 0, 0.08); color: #FFE600;
+      border: 1px solid rgba(255, 230, 0, 0.4); padding: 8px 16px;
+      border-radius: 20px; cursor: pointer; font-size: 13px; letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    button:hover, button.active {
+      background: #FFE600; color: #000; font-weight: 600;
+      box-shadow: 0 0 16px rgba(255, 200, 0, 0.6);
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="ui">
+    <button class="active" data-state="idle">Idle</button>
+    <button data-state="listening">Listening</button>
+    <button data-state="thinking">Thinking</button>
+    <button data-state="speaking">Speaking</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { Line2 } from 'three/addons/lines/Line2.js';
+    import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+    import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+    // 1. Scene, Camera & Renderer
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x000000);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.1, 5.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    // 2. Post-Processing Bloom (creates the warm gold/amber halo around yellow lines)
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      1.35, // strength
+      0.55, // radius
+      0.1   // threshold
+    );
+    composer.addPass(bloomPass);
+
+    // 3. Helper to create symmetrical 3D sleek lines
+    const allMaterials = [];
+    function createContourLine(points, linewidth = 2.5, colorHex = 0xFFF799, closed = false) {
+      const curve = new THREE.CatmullRomCurve3(points, closed, 'catmullrom', 0.45);
+      const sampled = curve.getPoints(64);
+      const positions = [];
+      sampled.forEach(p => positions.push(p.x, p.y, p.z));
+
+      const geometry = new LineGeometry();
+      geometry.setPositions(positions);
+
+      const material = new LineMaterial({
+        color: colorHex,
+        linewidth: linewidth, // in pixels
+        worldUnits: false,
+        transparent: true,
+        opacity: 0.95,
+        toneMapped: false // prevents bloom clamping
+      });
+      material.resolution.set(window.innerWidth, window.innerHeight);
+      allMaterials.push(material);
+
+      const line = new Line2(geometry, material);
+      line.computeLineDistances();
+      return { line, curve, geometry };
+    }
+
+    // Helper to mirror right-side points to left-side seamlessly
+    function mirrorPoints(halfPoints) {
+      const left = [...halfPoints].reverse().map(p => new THREE.Vector3(-p.x, p.y, p.z));
+      return [...left, ...halfPoints];
+    }
+
+    const headGroup = new THREE.Group();
+    scene.add(headGroup);
+
+    // 4. Facial Feature Contours (3D coordinates give subtle parallax when tilted)
+    // Outer Face / Jawline / Forehead Contour
+    const outerHalf = [
+      new THREE.Vector3(0.0, -1.45, 0.25),   // Chin center
+      new THREE.Vector3(0.42, -1.32, 0.18),  // Lower jaw
+      new THREE.Vector3(0.84, -0.78, 0.02),  // Jaw corner
+      new THREE.Vector3(1.02, -0.05, -0.10), // Cheekbone
+      new THREE.Vector3(1.04, 0.68, -0.15),  // Temple
+      new THREE.Vector3(0.72, 1.32, -0.05),  // Upper forehead
+      new THREE.Vector3(0.0, 1.52, 0.05)     // Crown center
+    ];
+    const outerHead = createContourLine(mirrorPoints(outerHalf), 1.5, 0xFFF9A6, true);
+    headGroup.add(outerHead.line);
+
+    // Inner Cheekbone / Temple Accent Lines
+    function createCheekAccent(sign) {
+      return createContourLine([
+        new THREE.Vector3(sign * 0.86, 0.42, -0.02),
+        new THREE.Vector3(sign * 0.78, -0.15, 0.14),
+        new THREE.Vector3(sign * 0.52, -0.78, 0.22)
+      ], 0.7, 0xFFE033);
+    }
+    headGroup.add(createCheekAccent(1).line, createCheekAccent(-1).line);
+
+    // Sleek Brow + Nose Bridge Continuous Lines (Left & Right)
+    function createBrowNose(sign) {
+      return createContourLine([
+        new THREE.Vector3(sign * 0.78, 0.36, 0.18), // Outer brow
+        new THREE.Vector3(sign * 0.46, 0.46, 0.32), // Brow arch
+        new THREE.Vector3(sign * 0.16, 0.34, 0.38), // Inner brow
+        new THREE.Vector3(sign * 0.09, -0.05, 0.48),// Nose bridge
+        new THREE.Vector3(sign * 0.16, -0.32, 0.54),// Nostril wing
+        new THREE.Vector3(sign * 0.04, -0.36, 0.58) // Nose tip
+      ], 1.0, 0xFFF580);
+    }
+    headGroup.add(createBrowNose(1).line, createBrowNose(-1).line);
+
+    // Minimalist Almond Eye Contours (stored so we can animate blink)
+    function createEye(sign) {
+      const basePts = [
+        new THREE.Vector3(sign * 0.22, 0.16, 0.36),
+        new THREE.Vector3(sign * 0.42, 0.23, 0.34),
+        new THREE.Vector3(sign * 0.64, 0.15, 0.25),
+        new THREE.Vector3(sign * 0.42, 0.09, 0.34)
+      ];
+      return { basePts, ...createContourLine(basePts, 0.9, 0xFFF9A6, true) };
+    }
+    const rightEye = createEye(1);
+    const leftEye = createEye(-1);
+    headGroup.add(rightEye.line, leftEye.line);
+
+    // Upper & Lower Lip Contours (animated for Speaking state)
+    const upperLipPts = [
+      new THREE.Vector3(-0.34, -0.68, 0.40),
+      new THREE.Vector3(-0.14, -0.62, 0.48),
+      new THREE.Vector3(0.0,   -0.65, 0.50),
+      new THREE.Vector3(0.14,  -0.62, 0.48),
+      new THREE.Vector3(0.34,  -0.68, 0.40)
+    ];
+    const upperLip = createContourLine(upperLipPts, 0.95, 0xFFF580);
+
+    const lowerLipBase = [
+      new THREE.Vector3(-0.30, -0.70, 0.40),
+      new THREE.Vector3(-0.14, -0.78, 0.47),
+      new THREE.Vector3(0.0,   -0.80, 0.49),
+      new THREE.Vector3(0.14,  -0.78, 0.47),
+      new THREE.Vector3(0.30,  -0.70, 0.40)
+    ];
+    const lowerLip = createContourLine(lowerLipBase, 0.95, 0xFFE600);
+    headGroup.add(upperLip.line, lowerLip.line);
+
+    // 5. Interactive State & Pointer Tracking
+    let currentState = 'idle';
+    const mouse = { x: 0, y: 0 };
+
+    window.addEventListener('pointermove', (e) => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    document.querySelectorAll('#ui button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ui button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentState = btn.dataset.state;
+      });
+    });
+
+    // Helper to update dynamic spline geometry cleanly
+    function updateSplineGeometry(contourObj, newControlPoints, closed = false) {
+      const curve = new THREE.CatmullRomCurve3(newControlPoints, closed, 'catmullrom', 0.45);
+      const sampled = curve.getPoints(64);
+      const pos = [];
+      sampled.forEach(p => pos.push(p.x, p.y, p.z));
+      contourObj.geometry.setPositions(pos);
+    }
+
+    // 6. Animation Loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Subtle cursor gaze tracking + state head motion
+      let targetRotY = mouse.x * 0.22;
+      let targetRotX = -mouse.y * 0.15;
+      let targetScale = 1.0;
+      let targetBloom = 1.3;
+
+      if (currentState === 'idle') {
+        headGroup.position.y = Math.sin(t * 1.6) * 0.04;
+        targetBloom = 1.2 + Math.sin(t * 2.0) * 0.2;
+      } else if (currentState === 'listening') {
+        targetScale = 1.05;
+        targetRotX -= 0.05; // attentive slight nod
+        targetBloom = 1.65;
+      } else if (currentState === 'thinking') {
+        targetRotY += Math.sin(t * 1.8) * 0.18;
+        targetRotX += 0.08;
+        targetBloom = 1.35 + Math.sin(t * 6.0) * 0.35;
+      } else if (currentState === 'speaking') {
+        targetBloom = 1.5 + Math.sin(t * 14.0) * 0.25;
+      }
+
+      headGroup.rotation.y = THREE.MathUtils.lerp(headGroup.rotation.y, targetRotY, 0.08);
+      headGroup.rotation.x = THREE.MathUtils.lerp(headGroup.rotation.x, targetRotX, 0.08);
+      const s = THREE.MathUtils.lerp(headGroup.scale.x, targetScale, 0.08);
+      headGroup.scale.set(s, s, s);
+      bloomPass.strength = THREE.MathUtils.lerp(bloomPass.strength, targetBloom, 0.1);
+
+      // Periodic Blink (every ~4 seconds)
+      const blinkCycle = t % 4.2;
+      const eyeOpen = blinkCycle > 4.05 ? Math.abs(Math.cos(((blinkCycle - 4.05) / 0.15) * Math.PI)) : 1.0;
+
+      [rightEye, leftEye].forEach(eye => {
+        const midY = 0.16;
+        const morphed = eye.basePts.map(p => new THREE.Vector3(
+          p.x,
+          midY + (p.y - midY) * Math.max(0.08, eyeOpen),
+          p.z
+        ));
+        updateSplineGeometry(eye, morphed, true);
+      });
+
+      // Lip Sync Oscillation in Speaking State
+      const mouthOpen = currentState === 'speaking'
+        ? (Math.sin(t * 16) * 0.5 + 0.5) * 0.14 + (Math.sin(t * 27) * 0.5 + 0.5) * 0.06
+        : 0.0;
+
+      const morphedLowerLip = lowerLipBase.map((p, idx) => {
+        const weight = (idx === 0 || idx === 4) ? 0.15 : 1.0; // keep mouth corners anchored
+        return new THREE.Vector3(p.x, p.y - mouthOpen * weight, p.z);
+      });
+      updateSplineGeometry(lowerLip, morphedLowerLip, false);
+
+      composer.render();
+    }
+
+    animate();
+
+    // Handle Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+      allMaterials.forEach(m => m.resolution.set(window.innerWidth, window.innerHeight));
+    });
+  </script>
+</body>
+</html>
