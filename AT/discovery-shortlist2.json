@@ -1,0 +1,4191 @@
+{
+  "generated_utc": "2026-12-18T05:47:55.563Z",
+  "policy": {
+    "eligible_years": [
+      2025,
+      2026
+    ],
+    "rule": "Observation in 2025/2026 OR substantive new scientific release/reprocessing in 2025/2026.",
+    "archive_migration_alone_is_not_eligible": true,
+    "original_observation_date_must_be_preserved": true,
+    "discovery_is_not_scientific_or_media_validation": true
+  },
+  "records": [
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7825_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7825_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60815.136889,
+      "observation_end_mjd": 60816.209264,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.837426,
+        "dec": 65.192974
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7825_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7825_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60815.135338,
+      "observation_end_mjd": 60816.207713,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.866433,
+        "dec": 65.200574
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7825_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7825_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60815.133788,
+      "observation_end_mjd": 60816.206162,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.856104,
+        "dec": 65.199266
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7825_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7825_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60815.151337,
+      "observation_end_mjd": 60816.196095,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.857061,
+        "dec": 65.190207
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7813_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7813_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.855023,
+      "observation_end_mjd": 60808.057998,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 14.010401,
+        "dec": -70.323537
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7813_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7813_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.853473,
+      "observation_end_mjd": 60808.056448,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 14.009462,
+        "dec": -70.323461
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7813_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7813_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.851922,
+      "observation_end_mjd": 60808.054897,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 13.999283,
+        "dec": -70.32137
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7813_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7813_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.844853,
+      "observation_end_mjd": 60808.047828,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 13.966095,
+        "dec": -70.333823
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7812_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7812_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.782721,
+      "observation_end_mjd": 60807.819734,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.262215,
+        "dec": 63.519158
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7812_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7812_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.78117,
+      "observation_end_mjd": 60807.818183,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.26181,
+        "dec": 63.519115
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7812_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7812_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.779618,
+      "observation_end_mjd": 60807.816632,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.262206,
+        "dec": 63.51925
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7812_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7812_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.772538,
+      "observation_end_mjd": 60807.809552,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.237023,
+        "dec": 63.505801
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7811_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7811_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.731401,
+      "observation_end_mjd": 60807.768414,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.379529,
+        "dec": 63.68894
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7811_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7811_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.72985,
+      "observation_end_mjd": 60807.766864,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.379143,
+        "dec": 63.688946
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7811_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7811_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.728299,
+      "observation_end_mjd": 60807.765313,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.377452,
+        "dec": 63.689118
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7811_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7811_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.721218,
+      "observation_end_mjd": 60807.758232,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.3542,
+        "dec": 63.675339
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7810_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7810_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.680081,
+      "observation_end_mjd": 60807.717096,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.474775,
+        "dec": 63.83345
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7810_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7810_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.67853,
+      "observation_end_mjd": 60807.715544,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.473012,
+        "dec": 63.833441
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7810_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7810_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.676979,
+      "observation_end_mjd": 60807.713993,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.472557,
+        "dec": 63.833634
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7810_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7810_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.669899,
+      "observation_end_mjd": 60807.706913,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.449977,
+        "dec": 63.819561
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7809_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7809_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.62882,
+      "observation_end_mjd": 60807.665833,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.979631,
+        "dec": 64.253722
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7809_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7809_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.627269,
+      "observation_end_mjd": 60807.664282,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.979448,
+        "dec": 64.253649
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7809_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7809_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.625718,
+      "observation_end_mjd": 60807.662732,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.978052,
+        "dec": 64.253788
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7809_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7809_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.618637,
+      "observation_end_mjd": 60807.655651,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.955477,
+        "dec": 64.239511
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7808_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7808_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.577558,
+      "observation_end_mjd": 60807.614572,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.440383,
+        "dec": 64.657559
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7808_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7808_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.576007,
+      "observation_end_mjd": 60807.613021,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.440027,
+        "dec": 64.657505
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7808_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7808_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.574456,
+      "observation_end_mjd": 60807.611471,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.438571,
+        "dec": 64.657694
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7808_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7808_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.567376,
+      "observation_end_mjd": 60807.60439,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.416634,
+        "dec": 64.64314
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7807_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7807_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.52625,
+      "observation_end_mjd": 60807.563264,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.267867,
+        "dec": 65.353929
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7807_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7807_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.524699,
+      "observation_end_mjd": 60807.561713,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.267227,
+        "dec": 65.353958
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7807_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7807_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.523148,
+      "observation_end_mjd": 60807.560163,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.267106,
+        "dec": 65.354024
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7807_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7807_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.516068,
+      "observation_end_mjd": 60807.553082,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.244121,
+        "dec": 65.339318
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7806_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7806_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.474942,
+      "observation_end_mjd": 60807.511956,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.031382,
+        "dec": 66.040629
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7806_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7806_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.473391,
+      "observation_end_mjd": 60807.510405,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.03113,
+        "dec": 66.040584
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7806_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7806_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.47184,
+      "observation_end_mjd": 60807.508855,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.030488,
+        "dec": 66.040716
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7806_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7806_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.46476,
+      "observation_end_mjd": 60807.501774,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.00789,
+        "dec": 66.02581
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7805_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7805_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.42368,
+      "observation_end_mjd": 60807.460694,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.879571,
+        "dec": 66.660747
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7805_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7805_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.42213,
+      "observation_end_mjd": 60807.459143,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.879247,
+        "dec": 66.660709
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7805_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7805_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.420578,
+      "observation_end_mjd": 60807.457592,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.87741,
+        "dec": 66.66075
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7805_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7805_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.413498,
+      "observation_end_mjd": 60807.450512,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 263.855139,
+        "dec": 66.646005
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7804_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7804_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.37228,
+      "observation_end_mjd": 60807.409293,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.124282,
+        "dec": 65.967704
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7804_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7804_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.370729,
+      "observation_end_mjd": 60807.407743,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.123759,
+        "dec": 65.9677
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7804_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7804_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.369178,
+      "observation_end_mjd": 60807.406192,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.122549,
+        "dec": 65.967753
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7804_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7804_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.362097,
+      "observation_end_mjd": 60807.399111,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.099778,
+        "dec": 65.95316
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7803_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7803_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.320879,
+      "observation_end_mjd": 60807.357893,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.301262,
+        "dec": 65.264834
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7803_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7803_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.319328,
+      "observation_end_mjd": 60807.356342,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.300434,
+        "dec": 65.264807
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7803_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7803_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.317777,
+      "observation_end_mjd": 60807.354791,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.301279,
+        "dec": 65.264947
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7803_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7803_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.310697,
+      "observation_end_mjd": 60807.347711,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.277473,
+        "dec": 65.250531
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7802_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7802_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.269525,
+      "observation_end_mjd": 60807.306539,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.86256,
+        "dec": 64.851345
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7802_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7802_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.267974,
+      "observation_end_mjd": 60807.304988,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.863386,
+        "dec": 64.851341
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7802_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7802_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.266423,
+      "observation_end_mjd": 60807.303437,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.862312,
+        "dec": 64.851454
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7802_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7802_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.259343,
+      "observation_end_mjd": 60807.296357,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.838743,
+        "dec": 64.837276
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7801_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7801_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.218171,
+      "observation_end_mjd": 60807.255184,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 269.377397,
+        "dec": 64.422078
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7801_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7801_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.21662,
+      "observation_end_mjd": 60807.253634,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 269.377819,
+        "dec": 64.422071
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7801_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7801_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.215069,
+      "observation_end_mjd": 60807.252083,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 269.377024,
+        "dec": 64.422294
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7801_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7801_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.207988,
+      "observation_end_mjd": 60807.245002,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 269.352552,
+        "dec": 64.408338
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7800_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7800_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.166781,
+      "observation_end_mjd": 60807.203796,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 271.316901,
+        "dec": 64.2649
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7800_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7800_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.165231,
+      "observation_end_mjd": 60807.202245,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 271.317259,
+        "dec": 64.264894
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7800_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7800_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.16368,
+      "observation_end_mjd": 60807.200694,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 271.316647,
+        "dec": 64.265072
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7800_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7800_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.156599,
+      "observation_end_mjd": 60807.193613,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 271.291523,
+        "dec": 64.251445
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7799_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7799_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.115393,
+      "observation_end_mjd": 60807.152406,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 273.233442,
+        "dec": 64.082029
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7799_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7799_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.113842,
+      "observation_end_mjd": 60807.150856,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 273.234086,
+        "dec": 64.081971
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7799_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7799_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.112291,
+      "observation_end_mjd": 60807.149305,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 273.233127,
+        "dec": 64.082133
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7799_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7799_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.105222,
+      "observation_end_mjd": 60807.142224,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 273.20749,
+        "dec": 64.068888
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7798_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7798_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.064131,
+      "observation_end_mjd": 60807.101145,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 274.244581,
+        "dec": 64.638334
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7798_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7798_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.06258,
+      "observation_end_mjd": 60807.099594,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 274.244323,
+        "dec": 64.638315
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7798_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7798_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.061029,
+      "observation_end_mjd": 60807.098044,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 274.2425,
+        "dec": 64.638564
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7798_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7798_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.05396,
+      "observation_end_mjd": 60807.090974,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 274.216553,
+        "dec": 64.625404
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7797_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7797_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.012811,
+      "observation_end_mjd": 60807.049826,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.294003,
+        "dec": 64.834617
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7797_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7797_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.01126,
+      "observation_end_mjd": 60807.048275,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.294566,
+        "dec": 64.834531
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7797_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7797_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.009709,
+      "observation_end_mjd": 60807.046723,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.294075,
+        "dec": 64.834697
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7797_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7797_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60807.002641,
+      "observation_end_mjd": 60807.039655,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 272.267652,
+        "dec": 64.821266
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7796_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7796_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.961492,
+      "observation_end_mjd": 60806.998506,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.31823,
+        "dec": 65.004612
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7796_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7796_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.959941,
+      "observation_end_mjd": 60806.996955,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.319305,
+        "dec": 65.004585
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7796_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7796_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.95839,
+      "observation_end_mjd": 60806.995404,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.318728,
+        "dec": 65.004747
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7796_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7796_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.951321,
+      "observation_end_mjd": 60806.988335,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 270.293082,
+        "dec": 64.990966
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7795_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7795_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.91023,
+      "observation_end_mjd": 60806.947244,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.786131,
+        "dec": 65.44357
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7795_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7795_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.908679,
+      "observation_end_mjd": 60806.945693,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.785904,
+        "dec": 65.443547
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7795_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7795_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.907128,
+      "observation_end_mjd": 60806.944143,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.786313,
+        "dec": 65.443671
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7795_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7795_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.90006,
+      "observation_end_mjd": 60806.937074,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 268.760995,
+        "dec": 65.429674
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7794_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7794_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.858968,
+      "observation_end_mjd": 60806.895983,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.203634,
+        "dec": 65.866428
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7794_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7794_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.857417,
+      "observation_end_mjd": 60806.894432,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.202284,
+        "dec": 65.866467
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7794_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7794_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.855867,
+      "observation_end_mjd": 60806.89288,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.201852,
+        "dec": 65.866595
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7794_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7794_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.848798,
+      "observation_end_mjd": 60806.885812,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 267.17774,
+        "dec": 65.852303
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7793_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7793_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.80766,
+      "observation_end_mjd": 60806.844675,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.021271,
+        "dec": 66.576445
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7793_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7793_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.80611,
+      "observation_end_mjd": 60806.843124,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.02145,
+        "dec": 66.57639
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7793_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7793_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.804559,
+      "observation_end_mjd": 60806.841573,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.021645,
+        "dec": 66.576518
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7793_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7793_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.79749,
+      "observation_end_mjd": 60806.834504,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.997028,
+        "dec": 66.562033
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7792_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7792_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.756352,
+      "observation_end_mjd": 60806.793367,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.7723,
+        "dec": 67.276489
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7792_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7792_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.754802,
+      "observation_end_mjd": 60806.791816,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.770363,
+        "dec": 67.276386
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7792_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7792_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.753251,
+      "observation_end_mjd": 60806.790265,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.770268,
+        "dec": 67.276552
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7792_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7792_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.746182,
+      "observation_end_mjd": 60806.783196,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 264.74647,
+        "dec": 67.261899
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7791_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7791_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.705092,
+      "observation_end_mjd": 60806.742105,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.709915,
+        "dec": 67.886698
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7791_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7791_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.70354,
+      "observation_end_mjd": 60806.740554,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.710819,
+        "dec": 67.886647
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7791_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7791_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.701989,
+      "observation_end_mjd": 60806.739003,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.710259,
+        "dec": 67.886768
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7791_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7791_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.69492,
+      "observation_end_mjd": 60806.731934,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 265.684034,
+        "dec": 67.872243
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7790_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7790_NISP/Y",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.65369,
+      "observation_end_mjd": 60806.690705,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.964343,
+        "dec": 67.179428
+      },
+      "wavelength_bounds_m": {
+        "min": 9.2e-7,
+        "max": 0.000001146
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7790_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7790_NISP/H",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.652139,
+      "observation_end_mjd": 60806.689154,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.965348,
+        "dec": 67.179424
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001372,
+        "max": 0.000002
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7790_NISP",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "NISP",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdNirStackedFrame?7790_NISP/J",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.650588,
+      "observation_end_mjd": 60806.687602,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.965112,
+        "dec": 67.179539
+      },
+      "wavelength_bounds_m": {
+        "min": 0.000001146,
+        "max": 0.000001372
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Euclid",
+      "source_archive": "NASA/IPAC IRSA Euclid Archive",
+      "source_record_id": "7790_VIS",
+      "title": "Euclid DR1",
+      "product_type": "image",
+      "instrument": "VIS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": 2025,
+      "release_date": null,
+      "release_year": null,
+      "substantive_new_science": false,
+      "access_url": "https://irsa.ipac.caltech.edu/datalink/links?ID=ivo://irsa.ipac/euclid_dr1_DpdVisStackedFrame?7790_VIS/VIS",
+      "data_url": null,
+      "source_url": null,
+      "source_query_url": "https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+obs_collection%2C+obs_id%2C+obs_publisher_did%2C+dataproduct_type%2C+instrument_name%2C+target_name%2C+t_min%2C+t_max%2C+s_ra%2C+s_dec%2C+em_min%2C+em_max%2C+access_url%2C+access_format%2C+obs_title+FROM+ivoa.obscore+WHERE+%28obs_collection+LIKE+%27%25Euclid%25%27+OR+obs_collection+LIKE+%27%25euclid%25%27%29+AND+t_max+%3E%3D+60676+AND+t_min+%3C+61407+ORDER+BY+t_max+DESC",
+      "download_candidates": [],
+      "notes": "Observation-level discovery only. Join to Euclid release metadata before final qualification.",
+      "observation_start_mjd": 60806.64352,
+      "observation_end_mjd": 60806.680534,
+      "access_format": "applications/x-votable+xml;content=datalink",
+      "sky_position_deg": {
+        "ra": 266.939043,
+        "dec": 67.165197
+      },
+      "wavelength_bounds_m": {
+        "min": 5.5e-7,
+        "max": 9e-7
+      },
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "observation_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Herschel",
+      "source_archive": "ESA Herschel Science Archive / NASA-IPAC IRSA",
+      "source_record_id": "HIFI-HPDP-2026",
+      "title": "Herschel HIFI Highly Processed Data Products (2026 release)",
+      "product_type": "reprocessed_spectral_maps",
+      "instrument": "HIFI",
+      "target": null,
+      "observation_date": null,
+      "observation_year": null,
+      "release_date": null,
+      "release_year": 2026,
+      "substantive_new_science": true,
+      "access_url": null,
+      "data_url": "https://archives.esac.esa.int/hsa/archive-help/cl/product_access/product_access.html",
+      "source_url": "https://irsa.ipac.caltech.edu/Missions/herschel.html",
+      "source_query_url": null,
+      "download_candidates": [],
+      "notes": "2026 expert-processed spectral maps/scans. Test whether spatially meaningful media can be generated. Herschel operations ended in 2013; these are new releases/reprocessing of archival observations, not recent observations.",
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "substantive_scientific_release_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Herschel",
+      "source_archive": "ESA Herschel Science Archive / NASA-IPAC IRSA",
+      "source_record_id": "HPPSC2",
+      "title": "Herschel PACS Point Source Catalog 2 (HPPSC2)",
+      "product_type": "reprocessed_scientific_catalogue",
+      "instrument": "PACS",
+      "target": null,
+      "observation_date": null,
+      "observation_year": null,
+      "release_date": null,
+      "release_year": 2026,
+      "substantive_new_science": true,
+      "access_url": null,
+      "data_url": "https://irsa.ipac.caltech.edu/data/Herschel/HPPSC2/",
+      "source_url": "https://irsa.ipac.caltech.edu/data/Herschel/HPPSC2/overview.html",
+      "source_query_url": null,
+      "download_candidates": [],
+      "notes": "2026 reanalysis of PACS photometry using improved extraction and machine-learning methods. Resolve catalogue entries to maps/cutouts and original observation dates. Herschel operations ended in 2013; these are new releases/reprocessing of archival observations, not recent observations.",
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "substantive_scientific_release_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Herschel",
+      "source_archive": "ESA Herschel Science Archive / NASA-IPAC IRSA",
+      "source_record_id": "SPIRE-HPDP-2026",
+      "title": "Herschel SPIRE Highly Processed Data Products (2026 release)",
+      "product_type": "reprocessed_spectral_cubes_and_calibration_products",
+      "instrument": "SPIRE",
+      "target": null,
+      "observation_date": null,
+      "observation_year": null,
+      "release_date": null,
+      "release_year": 2026,
+      "substantive_new_science": true,
+      "access_url": null,
+      "data_url": "https://archives.esac.esa.int/hsa/archive-help/cl/product_access/product_access.html",
+      "source_url": "https://irsa.ipac.caltech.edu/Missions/herschel.html",
+      "source_query_url": null,
+      "download_candidates": [],
+      "notes": "2026 release includes regridded hyperspectral cubes for mapping observations. Resolve exact product IDs and original dates. Herschel operations ended in 2013; these are new releases/reprocessing of archival observations, not recent observations.",
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "substantive_scientific_release_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    },
+    {
+      "observatory": "Planck (joint SPT-3G + Planck product)",
+      "source_archive": "NASA LAMBDA",
+      "source_record_id": "SPT-3G-D1-Compton-y",
+      "title": "SPT-3G D1 thermal Sunyaev-Zel'dovich Compton-y maps",
+      "product_type": "joint_reconstructed_compton_y_maps",
+      "instrument": "Planck LFI/HFI input maps + SPT-3G",
+      "target": null,
+      "observation_date": "SPT-3G input observations: 2019–2020; Planck input is archival",
+      "observation_year": 2020,
+      "release_date": null,
+      "release_year": 2026,
+      "substantive_new_science": true,
+      "access_url": null,
+      "data_url": "https://lambda.gsfc.nasa.gov/product/spt/spt3g_compton_y_map_get.html",
+      "source_url": "https://lambda.gsfc.nasa.gov/product/spt/spt3g_compton_y_map_info.html",
+      "source_query_url": null,
+      "download_candidates": [
+        {
+          "label": "spt3g_d1_ymap_mv_full_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_mv_full_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_mv_split1_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_mv_split1_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_mv_split2_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_mv_split2_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_cmbdeproj_full_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_cmbdeproj_full_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_cmbdeproj_split1_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_cmbdeproj_split1_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_cmbdeproj_split2_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_cmbdeproj_split2_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_cibdeproj_td10_beta2_full_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_cibdeproj_td10_beta2_full_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_cibdeproj_td10_beta2_split1_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_cibdeproj_td10_beta2_split1_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_cibdeproj_td10_beta2_split2_nside8192.fits.gz",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/maps/spt3g_d1_ymap_cibdeproj_td10_beta2_split2_nside8192.fits.gz"
+        },
+        {
+          "label": "spt3g_d1_ymap_missing_mode_factor.npy",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/aux/spt3g_d1_ymap_missing_mode_factor.npy"
+        },
+        {
+          "label": "spt3g_d1_ycl_mv_split1xsplit2.npy",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/spectra/spt3g_d1_ycl_mv_split1xsplit2.npy"
+        },
+        {
+          "label": "spt3g_d1_ycl_cmbdeproj_split1xsplit2.npy",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/spectra/spt3g_d1_ycl_cmbdeproj_split1xsplit2.npy"
+        },
+        {
+          "label": "spt3g_d1_ycl_cibdeproj_split1xsplit2.npy",
+          "url": "https://lambda.gsfc.nasa.gov/data/suborbital/SPT/spt_3g_d1/spt_3g_d1_ymap_rel_v1/spectra/spt3g_d1_ycl_cibdeproj_split1xsplit2.npy"
+        }
+      ],
+      "notes": "New 2026 joint scientific product, not a recent Planck observation or Planck-only map. Verify provenance and file types.",
+      "eligibility": {
+        "status": "eligible",
+        "basis": [
+          "substantive_scientific_release_2025_2026"
+        ]
+      },
+      "discovery_stage": "candidate_only",
+      "binary_validated": false,
+      "media_qualified": false
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "total": 104,
+    "eligible": 104,
+    "needs_review": 0,
+    "excluded": 0
+  }
+}
