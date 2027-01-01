@@ -1,0 +1,63 @@
+{
+  "generated_utc": "2027-01-01T08:18:14.784Z",
+  "source": {
+    "dataset": "Planck PR4 CIB-deprojected Compton-y map",
+    "record_id": "18876143",
+    "doi": "10.5281/zenodo.18876143",
+    "map_file": "PR4_CILC_CIB_deprojected_y_map.fits",
+    "mask_file": "Masks.fits",
+    "map_column": "FULL",
+    "mask_column": "NILC-MASK",
+    "map_units": "Compton-y"
+  },
+  "fits": {
+    "map_format": "FITS BINTABLE",
+    "mask_format": "FITS BINTABLE",
+    "ordering": "RING",
+    "nside": 2048,
+    "source_pixels": 50331648,
+    "map_data_offset": 8640,
+    "mask_data_offset": 8640,
+    "map_row_bytes": 24,
+    "mask_row_bytes": 12
+  },
+  "projection": {
+    "name": "Mollweide",
+    "longitude_direction": "right-to-left",
+    "width": 1024,
+    "height": 512,
+    "valid_output_pixels": 411792
+  },
+  "sampling": {
+    "method": "HEALPix RING pixel-centre lookup",
+    "sampled_values": 411792,
+    "chunk_pixels": 262144,
+    "mask_minimum": 0,
+    "mask_maximum": 1,
+    "zero_mask_samples": 4321,
+    "partially_masked_samples": 7410,
+    "mask_treatment": "NILC-MASK used as alpha; map values are not multiplied by the mask"
+  },
+  "intensity_scaling": {
+    "method": "symmetric asinh",
+    "display_minimum": -0.00001,
+    "display_maximum": 0.00001,
+    "softening": 0.000002,
+    "zero_point": 0,
+    "palette": {
+      "negative": "blue",
+      "zero": "neutral",
+      "positive": "red-orange"
+    },
+    "out_of_range": "clamped for display only; source values unchanged"
+  },
+  "output": {
+    "file": "planck-pr4-cib-deprojected-y.png",
+    "width": 1024,
+    "height": 512,
+    "format": "PNG RGBA 8-bit",
+    "bytes": 778802
+  },
+  "visual_quality_verified": false,
+  "scientific_interpretation_verified": false
+}
