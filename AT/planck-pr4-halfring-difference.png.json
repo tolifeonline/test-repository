@@ -1,0 +1,71 @@
+{
+  "description": "Planck PR4 half-ring difference diagnostic",
+  "operation": "HALF-RING 1 minus HALF-RING 2",
+  "region": {
+    "x": 245,
+    "y": 250,
+    "width": 101,
+    "height": 101
+  },
+  "projection": {
+    "nside": 2048,
+    "width": 1024,
+    "height": 512,
+    "longitudeDirection": "right-to-left"
+  },
+  "validSamples": 10201,
+  "statistics": {
+    "minimum": -0.000049708797591987836,
+    "maximum": 0.000026299576294399527,
+    "mean": -7.239609780725959e-8,
+    "rms": 0.0000040668772768402915,
+    "median": 0,
+    "p01": -0.000009966567035425776,
+    "p99": 0.000009761189873993847,
+    "absolute": {
+      "median": 0.0000024220571821167605,
+      "p95": 0.00000779664101835486,
+      "p99": 0.000011619935370783085,
+      "maximum": 0.000049708797591987836
+    }
+  },
+  "maskCounts": {
+    "zero": 259,
+    "partial": 534,
+    "full": 9408,
+    "zeroAlpha": 267
+  },
+  "display": {
+    "range": [
+      -0.00005,
+      0.00005
+    ],
+    "asinhSoftening": 0.000002,
+    "negativeColour": [
+      35,
+      80,
+      160
+    ],
+    "neutralColour": [
+      238,
+      235,
+      225
+    ],
+    "positiveColour": [
+      190,
+      48,
+      32
+    ],
+    "darkBackground": "#151923"
+  },
+  "source": {
+    "map": "PR4_CILC_CIB_deprojected_y_map.fits",
+    "masks": "Masks.fits",
+    "mapColumns": {
+      "halfRing1": "HALF-RING 1",
+      "halfRing2": "HALF-RING 2"
+    },
+    "maskColumn": "NILC-MASK"
+  },
+  "interpretation": "Diagnostic comparison only. Not a replacement for the full map."
+}
